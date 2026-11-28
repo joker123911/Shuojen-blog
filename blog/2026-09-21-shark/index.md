@@ -7,6 +7,8 @@ rss_date: '2026-09-21T01:04:39+08:00'
 
 看到 ttheng 的這篇文章[〈大魚吃小魚〉](https://microblog.ttheng.com/feeding-frenzy-game/)，讓我想到小時候超級喜歡玩的一個老遊戲，由於這種類型的遊戲很多，憑記憶找了一下，確定了應該是這款 Shark[^1]。
 
+{/* truncate */}
+
 <img src={require('./001.png').default} width="400" alt="img" /> 
 
 這款的美術設計我很喜歡，簡單不花俏，會隨著分數越來越高可以吃掉更大的魚，BOSS 鯊魚好像可以擊敗，只是小時候從來沒有成功過。

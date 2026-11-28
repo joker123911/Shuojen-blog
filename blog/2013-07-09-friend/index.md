@@ -5,6 +5,8 @@ tags: [friend, movie]
 
 Pretty girl in "The Internship"
 
+{/* truncate */}
+
 ![img](./001.jpg)
 
 ![img](./002.jpg)

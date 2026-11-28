@@ -5,6 +5,8 @@ tags: ['life']
 
 自從寫完[〈只有我這樣嗎？〉](/blog/2026/01/29/really)，又看了 Wiwi 的[〈INFJ〉](https://wiwi.blog/blog/infj)一文，我就在想一件事，為什麼我這個喜歡準時的人，居然一直以來測 MBTI 都是鐵打的 INTP？於是我又測了一次。
 
+{/* truncate */}
+
 ![img](./006.png)
 
 ## 觀察

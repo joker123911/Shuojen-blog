@@ -6,6 +6,8 @@ rss_date: '2026-09-13T21:37:34+08:00'
 ---
 格友[ Alex ](https://alexhsu.com/)的新書出版了，今天吃完晚餐逛松菸誠品，特地來收藏一本。
 
+{/* truncate */}
+
 <img src={require('./001.webp').default} width="600" alt="img" />
 ▲位於大眾心理/新書區
 

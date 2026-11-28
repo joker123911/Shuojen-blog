@@ -7,6 +7,8 @@ rss_date: '2026-05-12T21:53:09+08:00'
 
 今天下班到無印良品找[小物收納盒](https://shop.muji.tw/SalePage/Index/8916860)來收納鍵帽，大小很合適，可惜有點貴，不然想再買兩個來收其他多的軸體。
 
+{/* truncate */}
+
 <div style={{ textAlign: 'left' }}>
   <img src={require('./005.jpg').default} width="360" alt="img" />
 </div>

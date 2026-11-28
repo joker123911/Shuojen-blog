@@ -11,6 +11,8 @@ tags: [friend, life, sport]
 有曬傷的記得擦保護的！
 愛情的年齡？
 
+{/* truncate */}
+
 ![img](./001.jpg)
 
 

@@ -5,6 +5,8 @@ tags: [friend, movie]
 
 整個開心，難得的相聚。
  
+{/* truncate */}
+
 ![img](./001.jpg)
 
 :::note[來自 2025 的感想]

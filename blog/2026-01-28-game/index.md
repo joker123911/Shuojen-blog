@@ -4,6 +4,8 @@ tags: [family, game, tool]
 ---
 我最近忙了好一陣子做出來的文字遊戲「成語迷宮」發佈啦！
 
+{/* truncate */}
+
 連接點我：[成語迷宮](pathname:///game.html)
 
 ## 遊戲範例

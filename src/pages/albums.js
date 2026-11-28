@@ -295,7 +295,7 @@ export default function AlbumsPage() {
         )}
       </main>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{__html: `
         /* --- 6 欄高密度唱片封面牆 CSS Grid 佈局 --- */
         .album-wall-grid {
           display: grid;
@@ -576,7 +576,7 @@ export default function AlbumsPage() {
           .lightbox-close-btn { top: 10px; right: 15px; font-size: 2.5rem; }
           .lightbox-nav-btn { display: none; }
         }
-      `}</style>
+      `}} />
     </Layout>
   );
 }

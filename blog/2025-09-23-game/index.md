@@ -5,6 +5,8 @@ tags: [fun, game]
 ## 決鬥 25（Duel 25）
 這個紙牌遊戲是 [wiwi.blog](https://wiwi.blog/) 今天發行的最新遊戲作品[^1]，規則很簡單但是超級有趣，下班回家後跟蝦波也拿出實體撲克牌玩了幾場，目前我比數 2：1 領先。
 
+{/* truncate */}
+
 以下是遊戲連結：
 
 1. [決鬥 25](https://wiwi.blog/blog/simple-card-battle-game/)：隨機出牌版。

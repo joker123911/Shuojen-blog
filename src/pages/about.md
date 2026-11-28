@@ -8,7 +8,7 @@ import ContributionCalendar from '@site/src/components/ContributionCalendar/Cont
 import SiteStats from '@site/src/components/SiteStats';
 import Link from '@docusaurus/Link';
 
-<style>{`
+<style dangerouslySetInnerHTML={{__html: `
   /* 先放名片（照片、自我介紹、聯絡），再放說明、棋局與細框格子 */
   .abC { max-width: 820px; margin: 0 auto; }
   .abC .abC-muted { color: var(--ifm-color-emphasis-700); }
@@ -75,7 +75,7 @@ import Link from '@docusaurus/Link';
     .abC .abC-tiles, .abC .abC-feeds { grid-template-columns: 1fr; }
     .abC .abC-groups { columns: 1; }
   }
-`}</style>
+`}} />
 
 <div className="site-hero-wrapper">
   <h1 className="site-hero-title">About</h1>

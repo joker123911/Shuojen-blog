@@ -7,6 +7,8 @@ rss_date: '2026-06-12T00:00:01+08:00'
 
 看完 Ivon 的[〈Linux 版 Anime4K 使用教學，一鍵提昇動畫畫質〉](https://ivonblog.com/posts/anime4k-linux/)後，讓我想修復之前用 yt-dlp 載下來的動漫，先看看效果！
 
+{/* truncate */}
+
 <div style={{ display: 'flex', gap: '10px', justifyContent: 'center' }}>
   <img src={require('./006.png').default} alt="對比圖1" style={{ width: '49%', height: 'auto' }} />
   <img src={require('./007.png').default} alt="對比圖2" style={{ width: '49%', height: 'auto' }} />

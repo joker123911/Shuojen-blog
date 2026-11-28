@@ -11,6 +11,8 @@ import Details from '@theme/Details';
 *Photo by <a href="https://unsplash.com/@masonkimbar?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Mason  Kimbarovsky</a> on <a href="https://unsplash.com/photos/woman-in-black-framed-eyeglasses-t5l6CjGPeLQ?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>*
       
 
+{/* truncate */}
+
 最近不停在新增我的[興趣](/docs/intro)頁面裡的[電影推薦清單](/docs/movie_list)，我想要把我看過的所有電影都加進來這個評分制度，這真的是一個大工程阿，今天還找到了維基百科的[各年台灣電影作品列表](https://zh.wikipedia.org/wiki/Category:%E5%90%84%E5%B9%B4%E5%8F%B0%E7%81%A3%E9%9B%BB%E5%BD%B1%E4%BD%9C%E5%93%81%E5%88%97%E8%A1%A8)，把所有我看過的國片也一部一部放進來評分，這個過程很有趣，也讓我有幾個有趣的思考。
 
 現在我還正在調整我的評分機制，慢慢修正我對所有電影的評價。

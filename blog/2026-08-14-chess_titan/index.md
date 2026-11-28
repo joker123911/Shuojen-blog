@@ -7,6 +7,8 @@ rss_date: '2026-08-14T23:05:05+08:00'
 
 我在[〈西洋棋與我〉](/docs/chess/chess_start)中提到過，人生第一次接觸西洋棋這個遊戲，是小時候家裡的 Windows Vista 上內建的遊戲《Chess Titans》，小時候覺得 Vista 的遊戲也太漂亮了吧，遊戲畫面好有質感，尤其是接龍的畫面也比 XP 系統進步好多，真的漂亮，但後來 Vista 被評為數一數二差的版本就是後話了。
 
+{/* truncate */}
+
 今天意外發現一個可以把 Windows 老遊戲裝回來的網站：[ Windows 7 Games for Windows 11 and Windows 10](https://win7games.com/#games)，好有回憶阿，除了[《Chess Titans》](https://zh.wikipedia.org/zh-tw/Chess_Titans)，還有這個[《Purble Place》](https://zh.wikipedia.org/zh-tw/Purble_Place)也很有回憶。
 
 ## Chess Titans Revenge

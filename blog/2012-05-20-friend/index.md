@@ -5,6 +5,8 @@ tags: ['friend','movie']
 
 失戀 33 天
 
+{/* truncate */}
+
 good good see
 
 :::note[來自 2025 的感想]

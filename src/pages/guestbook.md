@@ -3,7 +3,7 @@ title: 留言板
 ---
 import Guestbook from '@site/src/components/Guestbook';
 
-<style>{`
+<style dangerouslySetInnerHTML={{__html: `
   .guestbook-hero-title {
     font-size: 3.5rem;
     font-weight: 400;
@@ -27,7 +27,7 @@ import Guestbook from '@site/src/components/Guestbook';
       font-size: 2.3rem;
     }
   }
-`}</style>
+`}} />
 
 <div style={{ textAlign: 'center', marginBottom: '2.5rem', marginTop: '2rem' }}>
   <h1 className="guestbook-hero-title">Guestbook</h1>

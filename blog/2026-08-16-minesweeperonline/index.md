@@ -6,6 +6,8 @@ rss_date: '2026-08-16T00:41:27+08:00'
 ---
 無聊來練一下[踩地雷](https://minesweeperonline.com/#intermediate)[^1]（Expert 模式等定石練熟一點再來玩）。
 
+{/* truncate */}
+
 <video controls width="320">
     <source src="https://media.shuojen.com/video/minesweeper_80.mp4" type="video/mp4" />
 

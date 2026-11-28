@@ -4,6 +4,8 @@ tags: ['friend']
 ---
 ![img](./001.webp)
 
+{/* truncate */}
+
 ![img](./002.webp)
 
 ![img](./003.webp)

@@ -8,6 +8,8 @@ rss_date: '2026-07-01T17:50:48+08:00'
 瑣碎、沒人在乎，但卻對我很重要的一些人、一些時刻。
 <img src={require('./001.jpg').default} width="300" alt="img" />
 
+{/* truncate */}
+
 import Link from '@docusaurus/Link';
 
 export const renderDesc = (desc) => {
@@ -56,7 +58,7 @@ export const timelineData = [
   { year: "2026", desc: "與蝦波和[嗶寶](/blog/2026/02/12/bpo)同居" }
 ];
 
-<style>{`
+<style dangerouslySetInnerHTML={{__html: `
   .timeline-wrapper {
     position: relative;
     max-width: 800px;
@@ -137,7 +139,7 @@ export const timelineData = [
       transform: translateY(0);
     }
   }
-`}</style>
+`}} />
 
 <div className="timeline-wrapper">
   {timelineData.map((item, index) => (

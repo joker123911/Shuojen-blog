@@ -10,6 +10,8 @@ Inspired by 皮皮[〈手機換電池〉](https://trashposts.com/blog/phone-batt
 
 整理這輩子用過的所有手機意外的有趣，前三隻年代久遠的手機，上網找了好久，靠自己斑駁的記憶，終於鎖定出來應該就是它們了。
 
+{/* truncate */}
+
 * 2009-2010：PHS i96
 * 2010-2012：Samsung d900i
 * 2012-2013：Nokia C7-00

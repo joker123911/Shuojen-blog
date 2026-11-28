@@ -4,6 +4,8 @@ tags: [life]
 ---
 ![img](./001.webp)
 
+{/* truncate */}
+
 ![img](./001.jpg)
 
 經過這條路無數次

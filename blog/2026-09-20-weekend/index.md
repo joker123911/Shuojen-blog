@@ -9,6 +9,8 @@ rss_date: '2026-09-20T23:32:00+08:00'
 
 上週跟蝦波在高雄看到這個扭蛋就好喜歡。
 
+{/* truncate */}
+
 <img src={require('./004.webp').default} width="300" alt="img" /> 
 
 Gibson 的 Les Paul 好漂亮，一次就扭到我最想要的一把，SG 其實也不錯。最喜歡的是吉他架的設計，當桌面擺飾很可愛。

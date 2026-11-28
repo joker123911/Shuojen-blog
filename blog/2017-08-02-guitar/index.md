@@ -5,6 +5,8 @@ tags: [guitar, music]
 ![img](./001.jpg)
 盧廣仲說過，
 
+{/* truncate */}
+
 吉他是兄弟，
 
 因為老婆只能有一個，

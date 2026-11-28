@@ -13,6 +13,8 @@ import ChessDiagram from '@site/src/components/Chess/ChessDiagram';
 
 [西洋棋推坑](/docs/chess/introduce)裡沒有詳細介紹過規則，這篇文章參考維基百科的 [Rules of chess](https://en.wikipedia.org/wiki/Rules_of_chess) 與國際棋聯（FIDE）的規則，每個重點都搭配棋盤說明，看完就能開始自己的第一盤棋了。
 
+{/* truncate */}
+
 ## 棋盤與擺放
 
 棋盤是 8×8 共 64 格，深淺交錯，不管實際是什麼顏色，淺色格都叫**白格**、深色格都叫**黑格**。

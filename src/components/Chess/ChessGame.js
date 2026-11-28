@@ -1,8 +1,8 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import BrowserOnly from '@docusaurus/BrowserOnly';
 import { Chess } from "chess.js";
 import ChessgroundBoard, { COORD_GUTTER } from "./ChessgroundBoard";
-import precomputedEvals from "@site/src/data/chessEvals.json";
+import { loadChessEvals } from "./chessEvals";
 
 const START_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 
@@ -176,11 +176,8 @@ const KNIGHT_PST = [
   [-50,-40,-30,-30,-30,-30,-40,-50],
 ];
 
-/**
- * 優先從預先計算好的 Stockfish 靜態資料庫 (chessEvals.json) 讀取分數，
- * 若為尚未預先計算的新局面，則以 0ms 本地子力位置表保底（完全不載入外部引擎，零資源消耗）
- */
-function evaluateGameLocal(game) {
+/** 將死或和棋的局面直接給結果；其他局面回傳 null */
+function terminalEval(game) {
   try {
     if (game.isCheckmate()) {
       const winner = game.turn() === "w" ? "b" : "w";
@@ -194,15 +191,18 @@ function evaluateGameLocal(game) {
     if (game.isDraw()) {
       return { cp: 0, mate: null, winner: null, source: "terminal" };
     }
+  } catch {
+    // 交給子力粗估
+  }
+  return null;
+}
 
-    const fen = game.fen();
-    if (precomputedEvals && precomputedEvals[fen]) {
-      return {
-        ...precomputedEvals[fen],
-        source: "precomputed",
-      };
-    }
-
+/**
+ * 0ms 本地子力位置表粗估（完全不載入外部引擎）。
+ * 預先算好的 Stockfish 分數（chessEvals.json）載入後會優先使用，見 ChessGameLogic 的 evals。
+ */
+function materialEval(game) {
+  try {
     const board = game.board();
     let score = 0;
     for (let r = 0; r < 8; r++) {
@@ -345,22 +345,34 @@ function ChessGameLogic({ pgn, orientation = "w", showEval = true }) {
   const [moveIndex, setMoveIndex] = useState(0);
   const [history, setHistory] = useState([]);
   const [lastMoves, setLastMoves] = useState([]);
-  const [evals, setEvals] = useState([]);
+  // 每個局面的評估來源：{ fen, terminal, pgn, local }，實際分數見下面的 evals
+  const [positions, setPositions] = useState([]);
   const [moves, setMoves] = useState([]);
+  const [evalTable, setEvalTable] = useState(null);
 
-  // 1. 解析 PGN 與預先算好的 [%eval] 分數
+  // 0. 載入預先算好的 Stockfish 分數（全站共用一份，見 chessEvals.js）
+  useEffect(() => {
+    let alive = true;
+    loadChessEvals().then((table) => alive && setEvalTable(table));
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  // 1. 解析 PGN 與 PGN 內附的 [%eval] 分數
   useEffect(() => {
     if (!pgn) return;
     try {
       const { cleanedTokens, customFen } = normalizePgn(pgn);
       const startFen = customFen || START_FEN;
       const game = new Chess(startFen);
+      const describe = () => ({ fen: game.fen(), terminal: terminalEval(game), pgn: null, local: materialEval(game) });
 
       const fenList = [startFen];
       // 每個局面對應的上一步 [from, to]，供棋盤高亮
       const lastMoveList = [undefined];
       // 起始局面同樣讀取預先計算值（自訂 FEN 的殘局 / 題目才不會固定顯示 +0.2）
-      const evalList = [evaluateGameLocal(game)];
+      const positionList = [describe()];
       const simpleMoveList = [];
 
       for (const token of cleanedTokens) {
@@ -370,13 +382,9 @@ function ChessGameLogic({ pgn, orientation = "w", showEval = true }) {
         const evalMatch = token.match(/^__EVAL_(.+)__$/);
         if (evalMatch) {
           const parsedEval = parseEvalString(evalMatch[1]);
-          if (parsedEval && evalList.length > 0) {
-            const lastEval = evalList[evalList.length - 1];
-            // 若該步已經將死，保留將死狀態 (1-0 / 0-1)
-            if (lastEval.source !== "terminal") {
-              evalList[evalList.length - 1] = parsedEval;
-            }
-          }
+          const last = positionList[positionList.length - 1];
+          // 若該步已經將死，保留將死狀態 (1-0 / 0-1)
+          if (parsedEval && last && !last.terminal) last.pgn = parsedEval;
           continue;
         }
 
@@ -398,31 +406,44 @@ function ChessGameLogic({ pgn, orientation = "w", showEval = true }) {
             fenList.push(game.fen());
             lastMoveList.push([moveResult.from, moveResult.to]);
             simpleMoveList.push(moveResult.san);
-            evalList.push(evaluateGameLocal(game));
+            positionList.push(describe());
           }
         } catch {
           // 忽略非棋步 token
         }
       }
 
-      if (process.env.NODE_ENV !== "production") {
-        const missing = evalList.filter((e) => e.source === "local").length;
-        if (missing > 0) {
-          console.warn(
-            `[ChessGame] ${missing} 個局面不在 chessEvals.json，暫以子力粗估顯示。請執行 npm run gen-chess 產生精確分數。`
-          );
-        }
-      }
-
       setHistory(fenList);
       setLastMoves(lastMoveList);
-      setEvals(evalList);
+      setPositions(positionList);
       setMoves(simpleMoveList);
       setMoveIndex(0);
     } catch (error) {
       console.error("PGN 解析錯誤:", error);
     }
   }, [pgn]);
+
+  // 每個局面的分數：終局 > PGN 內附 [%eval] > chessEvals.json > 子力粗估（分數表載入前先用粗估）
+  const evals = useMemo(
+    () =>
+      positions.map((p) => {
+        if (p.terminal) return p.terminal;
+        if (p.pgn) return p.pgn;
+        const pre = evalTable && evalTable[p.fen];
+        return pre ? { ...pre, source: "precomputed" } : p.local;
+      }),
+    [positions, evalTable]
+  );
+
+  useEffect(() => {
+    if (process.env.NODE_ENV === "production" || !evalTable) return;
+    const missing = evals.filter((e) => e.source === "local").length;
+    if (missing > 0) {
+      console.warn(
+        `[ChessGame] ${missing} 個局面不在 chessEvals.json，暫以子力粗估顯示。請執行 npm run gen-chess 產生精確分數。`
+      );
+    }
+  }, [evals, evalTable]);
 
   // 2. 著法列捲動到目前這一步
   useEffect(() => {

@@ -9,7 +9,7 @@ description: 乾淨自由又無廣告的網頁小工具和小遊戲
 
 這個區塊整理了一些自用的小工具與網頁小遊戲，特色是介面乾淨且完全無廣告。
 
-<style>{`
+<style dangerouslySetInnerHTML={{__html: `
   .interest-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -75,7 +75,7 @@ description: 乾淨自由又無廣告的網頁小工具和小遊戲
   .interest-card:nth-child(6) { animation-delay: 0.6s; }
   .interest-card:nth-child(7) { animation-delay: 0.7s; }
   .interest-card:nth-child(8) { animation-delay: 0.8s; }
-`}</style>
+`}} />
 
 ## 🎮 休閒遊戲
 

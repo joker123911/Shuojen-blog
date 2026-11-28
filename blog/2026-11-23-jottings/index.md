@@ -9,6 +9,8 @@ rss_date: '2026-11-23T23:43:29+08:00'
 
 常看到格友說部落格有宇宙大電波，原本我是半信半疑。但前陳子看到[ shuyu 的留言板](https://shuyulin1127.com/guestbook/)剛翻新成功，接著就馬上看到[ Noa 也開了留言簿](https://noa.bearblog.dev/guestbook/)，然後今天[ Wiwi.love ](https://wiwi.love/)橫空出世。
 
+{/* truncate */}
+
 幸福來的太突然，每次[格友的部落格](/blog/2026/11/08/docusaurus)新增功能，我都會莫名興奮，真的好好玩阿。
 
 看到 Wiwi 在他的留言板回覆
@@ -60,4 +62,4 @@ rss_date: '2026-11-23T23:43:29+08:00'
 
 [^1]:看到[ LQ7 ](https://lq7.tw/reading/five-comics/#%E5%9C%B0-%E9%97%9C%E6%96%BC%E5%9C%B0%E7%90%83%E7%9A%84%E9%81%8B%E5%8B%95-)推了好幾次就直接在 Kobo 上買了一套，我決不會承認買 iPad 就是為了看這套漫畫。
 
-    <img src={require('./地.png').default} width="300" alt="img" />
+    <img src={require('./chi.webp').default} width="300" alt="img" />

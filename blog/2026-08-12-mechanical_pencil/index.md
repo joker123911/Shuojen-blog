@@ -7,6 +7,8 @@ rss_date: '2026-08-12T23:00:30+08:00'
 
 這幾天迷上在 YouTube 看文具介紹，最後在眾多名單中，挑選了三支我感興趣的中價位自動鉛筆來玩（同場加映一支老朋友）。
 
+{/* truncate */}
+
 <img src={require('./002.webp').default} width="800" alt="img" />
 
 1. [TOMBOW MONO graph fine 0.5mm](https://www.tombow.com/products/monograph_fine/)

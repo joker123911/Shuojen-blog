@@ -14,6 +14,8 @@ import PassedPawnBoard from '@site/src/components/Chess/PassedPawnBoard';
 
 下面這個局面，黑王走到 e4 攻擊 f4 兵。
 
+{/* truncate */}
+
 <ChessDiagram fen="8/8/p5p1/3k4/1K3PP1/P7/8/8 b - - 0 1" arrows="Gd5e4" squares="Rf4" caption="黑先：1... Ke4 攻擊 f4" />
 
 

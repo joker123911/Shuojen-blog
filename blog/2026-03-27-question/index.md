@@ -7,6 +7,8 @@ tags: [fun, read, shitpost]
 *Photo by <a href="https://unsplash.com/@towfiqu999999?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Towfiqu barbhuiya</a> on <a href="https://unsplash.com/photos/a-blue-question-mark-on-a-pink-background-oZuBNC-6E2s?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>*
       
 
+{/* truncate */}
+
 今天在 threads 上看到一個很有趣的選擇題。
 
 >1.（    ）你答對本題的機率是多少？

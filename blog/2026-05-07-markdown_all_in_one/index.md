@@ -13,6 +13,8 @@ import Head from '@docusaurus/Head';
 
 這份筆記整理了在 VSCodium 中一個好用插件 [Markdown All in One](https://github.com/yzhang-gh/vscode-markdown) 的小技巧，能快速撰寫 Markdown 格式，真的是太晚發現了，我最愛的就是快速超連結功能，省事超多。
 
+{/* truncate */}
+
 ## 1. 超連結與網址快速貼上
 
 *   **快速建立連結**：複製好網址後，在編輯區選取要作為連結的文字，直接按 `Ctrl + V` 貼上，會自動轉化為 `[選取文字](你的網址)` 格式。

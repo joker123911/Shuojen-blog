@@ -7,6 +7,8 @@ rss_date: '2026-09-18T21:54:31+08:00'
 
 由 jasonwu1994 大大開源的[「Gboard-patches」](https://github.com/jasonwu1994/Gboard-patches)是我最近發現[^1]的好用 Android 輸入法。
 
+{/* truncate */}
+
 以往我都是使用下面這款，早已沒在更新的舊版注音輸入法，只為了注音上下滑動輸入英文的功能，直到我發現了這個專案，保留了過去好用的滑動輸入，並且有了更多新功能，它的安裝使用是基於 Morphe（類似 ReVanced 的應用修補框架）所開發的一組官方 Gboard 增強補丁。
 
 <img src={require('./apk.png').default} width="50" alt="img" />

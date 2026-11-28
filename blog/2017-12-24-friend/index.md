@@ -4,6 +4,8 @@ tags: [food, friend, shitpost]
 ---
 ![img](./001.jpg)
 
+{/* truncate */}
+
 ![img](./002.jpg)
 
 平安夜跟咩咩約會。

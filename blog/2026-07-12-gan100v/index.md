@@ -7,6 +7,8 @@ rss_date: '2026-07-13T00:08:55+08:00'
 
 颱風天手滑買了一個新玩具，好幾年沒買新方塊了，來體驗一下科技的進步。
 
+{/* truncate */}
+
 <div style={{ display: 'flex', gap: '10px', justifyContent: 'center' }}>
   <img src={require('./001.webp').default} style={{ width: '49%', height: 'auto' }} />
   <img src={require('./002.webp').default} style={{ width: '49%', height: 'auto' }} />

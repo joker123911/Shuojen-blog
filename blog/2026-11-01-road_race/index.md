@@ -7,6 +7,8 @@ rss_date: '2026-11-01T12:57:35+08:00'
 
 今天跟蝦波一早六點多就起床，騎車去三重參加《海綿寶寶人生馬拉松》路跑活動，現場人超級多。這是我們第一次參加路跑活動，還滿有趣的。只要一小時內跑完四公里即可，沒什麼壓力就可以完賽了！
 
+{/* truncate */}
+
 <img src={require('./001.webp').default} width="600" alt="img" />
 
 <img src={require('./002.webp').default} width="600" alt="img" />

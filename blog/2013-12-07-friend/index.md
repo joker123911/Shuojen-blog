@@ -8,6 +8,8 @@ tags: ['friend']
 >
 >兩個阿呆 high 不起來根本ㄏ
  
+{/* truncate */}
+
 ![img](./002.jpg)
 
 :::note[來自 2025 的感想]

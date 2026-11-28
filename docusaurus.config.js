@@ -4,6 +4,7 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import autoMeta from './plugins/auto-meta.js';
 import wordCount from './plugins/word-count.js';
+import lazyImages from './plugins/lazy-images.js';
 import {EASTER_EGG_RESTORE_SCRIPT} from './src/components/EasterEggs/constants.js';
 
 /**
@@ -21,6 +22,18 @@ async function createFeedItemsWithRssDate(params) {
       return {...post, metadata: {...post.metadata, date: new Date(customRssDate)}};
     });
   return defaultCreateFeedItems({blogPosts: localizedPosts, ...rest});
+}
+
+/**
+ * 不阻斷畫面的外部樣式表（用於字型 CSS）：先以 media="print" 在背景下載，載完才改成 all 套用，
+ * 頁面不必等它就能先畫出來（文字先用系統字型，字型到了再換上）。沒有 JavaScript 時由 <noscript> 正常載入。
+ * @param {string} href
+ */
+function nonBlockingStylesheet(href) {
+  return [
+    {tagName: 'link', attributes: {rel: 'stylesheet', href, media: 'print', onload: "this.media='all'"}},
+    {tagName: 'noscript', attributes: {}, innerHTML: `<link rel="stylesheet" href="${href}">`},
+  ];
 }
 
 /** @type {import('@docusaurus/types').Config} */
@@ -60,8 +73,10 @@ const config = {
     { tagName: 'link', attributes: { rel: 'preconnect', href: 'https://font.emtech.cc', crossorigin: 'anonymous' } },
     { tagName: 'link', attributes: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },
     { tagName: 'link', attributes: { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: 'anonymous' } },
-    { tagName: 'link', attributes: { rel: 'stylesheet', href: 'https://font.emtech.cc/css/jfOpenHuninn?display=swap' } },
-    { tagName: 'link', attributes: { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Rock+Salt&display=swap' } },
+    // 粉圓直接連到實際的字型 CSS：https://font.emtech.cc/css/jfOpenHuninn 只有一行 @import 這個網址，多繞一層。
+    // （若 emfont 改了網址結構，回頭看 /css/jfOpenHuninn 裡 @import 的是哪個網址。每個 @font-face 都已經是 font-display: swap。）
+    ...nonBlockingStylesheet('https://font.emtech.cc/css/jfOpenHuninn/400'),
+    ...nonBlockingStylesheet('https://fonts.googleapis.com/css2?family=Rock+Salt&display=swap'),
     // 彩蛋模式（src/components/EasterEggs）：重新整理時在繪製前還原模式，避免閃一下原樣式
     {
       tagName: 'script',
@@ -120,6 +135,7 @@ const config = {
       ({
         docs: {
           sidebarPath: './sidebars.js',
+          beforeDefaultRemarkPlugins: [lazyImages.remarkLazyImages],
           remarkPlugins: [remarkMath],
           rehypePlugins: [rehypeKatex],
         },
@@ -138,6 +154,35 @@ const config = {
   ],
 
   plugins: [
+    // Web Worker（例如殘局庫 src/components/Chess/kqk.worker.js）正式建置後會一啟動就崩潰：
+    // Docusaurus 的 ChunkAssetPlugin 會在每個 runtime chunk 開頭加一行 `__webpack_require__.gca = …`，
+    // 但 worker 的程式碼全部內聯、用不到 webpack runtime，webpack 就不宣告 `__webpack_require__`，
+    // 結果 ReferenceError，殘局庫只好退回主執行緒計算，整頁卡住好幾秒。
+    // 這裡讓每個 runtime chunk 都宣告 `var __webpack_require__ = {}`（只多十幾個位元組）。
+    function workerRuntimeScopePlugin() {
+      return {
+        name: 'worker-runtime-scope',
+        configureWebpack() {
+          return {
+            plugins: [
+              {
+                apply(/** @type {any} */ compiler) {
+                  const {RuntimeGlobals} = compiler.webpack;
+                  compiler.hooks.thisCompilation.tap('WorkerRuntimeScope', (/** @type {any} */ compilation) => {
+                    compilation.hooks.additionalTreeRuntimeRequirements.tap(
+                      'WorkerRuntimeScope',
+                      (/** @type {any} */ _chunk, /** @type {Set<string>} */ set) => {
+                        set.add(RuntimeGlobals.requireScope);
+                      },
+                    );
+                  });
+                },
+              },
+            ],
+          };
+        },
+      };
+    },
     // 標籤頁要一次列出該標籤的「全部」文章標題（不受 postsPerPage 分頁限制），
     // 這裡把 blog 的文章整理成精簡索引放進 global data，供 src/theme/BlogTagsPostsPage 使用。
     function tagPostIndexPlugin() {
@@ -235,7 +280,7 @@ const config = {
         blogSidebarCount: 'ALL',
         archiveBasePath: 'archive',
         remarkPlugins: [remarkMath],
-        beforeDefaultRemarkPlugins: [autoMeta.remarkAutoAlt],
+        beforeDefaultRemarkPlugins: [autoMeta.remarkAutoAlt, lazyImages.remarkLazyImages],
         rehypePlugins: [rehypeKatex],
         feedOptions: {
           type: 'all',
@@ -264,7 +309,7 @@ const config = {
         blogTitle: '攝影集',
         blogDescription: '日常紀錄。',
         remarkPlugins: [remarkMath],
-        beforeDefaultRemarkPlugins: [autoMeta.remarkAutoAlt],
+        beforeDefaultRemarkPlugins: [autoMeta.remarkAutoAlt, lazyImages.remarkLazyImages],
         rehypePlugins: [rehypeKatex],
         feedOptions: {
           type: 'all',
@@ -310,7 +355,11 @@ const config = {
         title: '',
         logo: {
           alt: 'My Site Logo',
-          src: 'img/logo.png',
+          // 96×96 WebP（3 KB）：實際顯示約 34～36 px，高解析螢幕也清楚；原圖 img/logo.png 是 192×192、16 KB
+          src: 'img/logo.webp',
+          // 只用來讓瀏覽器預留正方形空間；實際大小跟著導覽列高度走（見 custom.css 的 .navbar__logo img）
+          width: 36,
+          height: 36,
         },
         items: [
           {

@@ -1,12 +1,17 @@
-import React, { useEffect, useRef, useImperativeHandle, forwardRef } from 'react';
+import React, { useEffect, useRef, useState, useImperativeHandle, forwardRef } from 'react';
 
 import commentsConfig from '@site/src/config/comments.json';
 
 const SITE_KEY = commentsConfig.turnstileSiteKey;
 
+// 留言表單捲到距離畫面這麼近時才載入 Turnstile（script 與 iframe 不小，只看文章的讀者不必下載）
+const LOAD_MARGIN = '600px 0px';
+
 const TurnstileWidget = forwardRef(({ onVerify, onExpire }, ref) => {
+  const wrapperRef = useRef(null);
   const containerRef = useRef(null);
   const widgetIdRef = useRef(null);
+  const [near, setNear] = useState(false);
   const onVerifyRef = useRef(onVerify);
   const onExpireRef = useRef(onExpire);
 
@@ -27,7 +32,30 @@ const TurnstileWidget = forwardRef(({ onVerify, onExpire }, ref) => {
     }
   }));
 
+  // 1. 等表單接近畫面
   useEffect(() => {
+    if (near) return undefined;
+    const el = wrapperRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setNear(true);
+      return undefined;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: LOAD_MARGIN },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
+
+  // 2. 載入 Turnstile 並產生驗證元件
+  useEffect(() => {
+    if (!near) return undefined;
     let isMounted = true;
 
     const render = () => {
@@ -91,10 +119,10 @@ const TurnstileWidget = forwardRef(({ onVerify, onExpire }, ref) => {
         widgetIdRef.current = null;
       }
     };
-  }, []);
+  }, [near]);
 
   return (
-    <div style={{ margin: '10px 0', minHeight: '65px' }}>
+    <div ref={wrapperRef} style={{ margin: '10px 0', minHeight: '65px' }}>
       <div ref={containerRef} />
     </div>
   );

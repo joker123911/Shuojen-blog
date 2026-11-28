@@ -9,6 +9,8 @@ rss_date: '2026-05-22T21:26:55+08:00'
 
 ▲用五秒畫一張小像素圖來慶祝成功免費獲得 Aseprite！
 
+{/* truncate */}
+
 ## 前言
 
 由於太喜歡 Shuyu 的作品，在看到[〈LibreSprite 一週使用心得，以及我沒有繼續使用它的原因〉](https://shuyulin1127.com/libresprite-review-and-why-i-quit/)之後，就萌生了使用看看 Aseprite 這個神級像素軟體的想法！雖然也想過先用 LibreSprite 就好了，但還是覺得一步到位最快，減少不必要的學習成本！

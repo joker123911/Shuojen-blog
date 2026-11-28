@@ -7,6 +7,8 @@ rss_date: '2026-07-29T22:21:40+08:00'
 
 強推這部動漫作品[《穹廬下的魔女》](https://zh.wikipedia.org/zh-tw/%E7%A9%B9%E5%BB%AC%E4%B8%8B%E7%9A%84%E9%AD%94%E5%A5%B3)！
 
+{/* truncate */}
+
 <img src={require('./011.jpg').default} width="300" alt="img" />
 
 1. 畫風獨特，很漂亮，我很喜歡。

@@ -6,6 +6,8 @@ rss_date: '2026-06-05T09:04:30+08:00'
 ---
 [畫貓挑戰](https://trashposts.com/blog/draw-a-cat/)：解鎖一筆通關成就！
 
+{/* truncate */}
+
 <img src={require('./001.jpg').default} width="300" alt="img" />
 
 

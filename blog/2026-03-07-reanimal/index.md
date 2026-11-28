@@ -4,6 +4,8 @@ tags: ['game']
 ---
 來推薦一款雙人合作恐怖遊戲，它叫作[《REANIMAL》](https://store.steampowered.com/app/2129530/_/)。
 
+{/* truncate */}
+
 ![img](./003.jpg)
 
 我跟蝦波前幾天玩完[ Demo 版](https://store.steampowered.com/app/4019420/REANIMAL_Demo/)覺得很不錯就直接購入了，可以試玩約 20 分鐘左右的內容。

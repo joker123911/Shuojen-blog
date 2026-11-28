@@ -5,6 +5,8 @@ tags: [fun, shitpost]
 
 我家隔壁一直有人在吹直笛
 
+{/* truncate */}
+
 重點是 好難聽
 
 大隊長留言

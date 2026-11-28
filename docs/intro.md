@@ -18,7 +18,7 @@ import Link from '@docusaurus/Link';
 可以利用左側的選單（手機用戶請按左上角的 ≡ 圖示）選取章節
 :::
 
-<style>{`
+<style dangerouslySetInnerHTML={{__html: `
   .interest-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -74,7 +74,7 @@ import Link from '@docusaurus/Link';
       transform: translateY(0);
     }
   }
-`}</style>
+`}} />
 
 <div class="interest-grid">
 

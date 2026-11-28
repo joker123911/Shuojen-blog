@@ -6,6 +6,8 @@ tags: [life, wedding]
 *Photo by <a href="https://unsplash.com/@fotopettine?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Foto Pettine</a> on <a href="https://unsplash.com/photos/a-bride-and-groom-walking-on-a-hill-IfjHaIoAoqE?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>*
       
 
+{/* truncate */}
+
 快 30 歲這個年紀，已經參加過不少朋友、同事的婚禮了，我覺得參加婚禮很開心，看到認識很久的好朋友、或是交情不錯的同事穿上禮服，在台上笑得很開心，那種為朋友獻上祝福的感覺很美好。但是我一直沒辦法同理「紅包文化」這個荒謬的陋習。
 
 ## 紅包其實是一場民間標會？

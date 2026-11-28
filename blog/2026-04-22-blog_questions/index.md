@@ -8,6 +8,8 @@ rss_date: '2026-04-22T22:31:25+08:00'
 ![img](./019.jpg) 
 *Photo by <a href="https://unsplash.com/@lausteff?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Laurin Steffens</a> on <a href="https://unsplash.com/photos/a-group-of-white-and-orange-objects-IVGZ6NsmyBI?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>*
       
+{/* truncate */}
+
 ## 你當初為什麼開始寫部落格？
 
 在我的[第一篇貼文](/blog/First_blog)中有提到過，某個週末我逛著個人部落格非常入迷，這裡的文章比起社群媒體，實在有趣太多了。當時我先看了 [Wiwi](https://wiwi.blog/) 的網站，然後在 blogroll 頁面中又看了 [Jaron](https://www.jaron.tw/) 的網站，我就想說：「耶，怎麼這兩個網頁看起來版面那麼像？」，後來研究了一下，看到 Jaron 說：

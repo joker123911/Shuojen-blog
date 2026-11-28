@@ -7,6 +7,8 @@ rss_date: '2026-10-02T21:14:52+08:00'
 
 今天看到三篇有關聯的有趣文章，分別是天彥的[《即非善法，是名善法》](https://tianyanfeng.blog/attachment-to-goodness/)丶Wiwi 的[《鄙視鏈》](https://wiwi.blog/blog/contempt-chain)還有 LQ7 的[《星期四晚上打羽球（十六）》](https://lq7.tw/mood/thursday-badminton-16/)，分別以不同的面向討論了執著這件事。
 
+{/* truncate */}
+
 ## 執著光譜
 
 人到底該不該執著？

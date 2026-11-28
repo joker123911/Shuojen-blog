@@ -7,6 +7,8 @@ rss_date: '2026-10-13T23:16:46+08:00'
 
 今天看 RayrrrrrR 的這篇[文章](https://rayrrrrrrr.bearblog.dev/6842/)，其中這句話讓我覺得很有意思
 
+{/* truncate */}
+
 >我今年放假的時候塞滿了行程以至於覺得自己空白時間很零碎，對，我沒放逗號是故意的。我想營造一種沒停頓的感覺。
 
 RayrrrrrR 的部落格寫了不少有關標點符號的文章，像是[〈反省：句讀之不知〉](https://rayrrrrrrr.bearblog.dev/5502/)、[〈逗號、潤稿與部落格好處〉](https://rayrrrrrrr.bearblog.dev/347/)，讓我有不少體悟。

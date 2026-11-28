@@ -8,6 +8,8 @@ rss_date: '2026-08-02T15:49:58+08:00'
 
 這兩天週末窩在家用手機玩 GBA 遊戲，小時候沒有玩過這款節奏天國[^1]，真的很有趣，有點像幾年前玩的[節奏醫生](https://store.steampowered.com/app/774181/Rhythm_Doctor/?l=tchinese)，不過我想肯定是節奏醫生參考節奏天國的吧，都是很優秀的作品，非常值得玩。
 
+{/* truncate */}
+
 <img src={require('./001.jpg').default} width="300" alt="img" />
 ▲終於把前五個小遊戲還有綜合 1 都拿到獎牌了，繼續再接再厲！
 

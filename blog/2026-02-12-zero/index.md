@@ -5,6 +5,8 @@ tags: [anime, fun, shitpost]
 ![img](./004.jpg)
 ▲《我的英雄學院》第 30 話〈英雄殺手污點 VS 雄英學生！〉
 
+{/* truncate */}
+
 當時看到這直接大笑出來：什麼鬼啦。
 
 

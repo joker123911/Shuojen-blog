@@ -4,6 +4,8 @@ tags: [fun, note, tool]
 ---
 由於常聽彥之和虹之的 [podcast ](https://www.youtube.com/playlist?list=PLbdqtzwxnIV3rkKkt12WpRSVQmBSCMUXw)節目，每集的最後都有冷笑話時間，突然想到可以整理看看，於是我就用 [yt-dlp](https://github.com/yt-dlp) 下載每集的最後兩分鐘，然後用 [whisper](https://github.com/openai/whisper) 生成逐字稿來整理當集講了什麼笑話。
 
+{/* truncate */}
+
 ---
 ### 來了！終於換我出國啦，選旅伴就是挑結婚對象｜EP1
 Q：要用什麼把貓趕走？

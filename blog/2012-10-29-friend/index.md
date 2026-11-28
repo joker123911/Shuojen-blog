@@ -12,6 +12,8 @@ tags: [bike, friend, trip]
 > 
 ![img](./001.jpg)
 
+{/* truncate */}
+
 :::note[來自 2025 的感想]
 去淡水玩。
 :::

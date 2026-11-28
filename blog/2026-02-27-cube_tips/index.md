@@ -8,6 +8,8 @@ tags: [fun, note, rubiks, toy]
 
 整理以前的筆記發現有不錯的技巧教學（for 速解玩家），來偷一下自己的筆記。
 
+{/* truncate */}
+
 剛開始想要玩魔術方塊的朋友這篇可能不適合，如果只是想學會，可以參考我之前寫的[學習資源](/docs/rubiks_cube/start#學習資源)，看我最愛的 Jperm 拍的[初心者教學](https://www.youtube.com/watch?v=7Ron6MN45LY&t=113s)一定沒問題的。
 
 ---

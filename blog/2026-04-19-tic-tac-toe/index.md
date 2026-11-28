@@ -8,6 +8,8 @@ rss_date: '2026-04-19T14:34:39+08:00'
 ![img](./018.jpg) 
 *Photo by <a href="https://unsplash.com/@jontyson?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Jon Tyson</a> on <a href="https://unsplash.com/photos/brown-and-white-textile-on-brown-wooden-table-eTjX8xc1in8?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>*
     
+{/* truncate */}
+
 看了電影《我的完美日常》後，就想到小時候玩圈圈叉叉的騙人把戲。
 
 ## 先手

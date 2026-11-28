@@ -6,6 +6,8 @@ rss_date: '2026-08-04T21:08:40+08:00'
 ---
 今天第一次得知台北車站旁忠孝東西路與中山南北路交叉口，設有一個臺灣公路原點的路牌，覺得實在太有趣了，特別過來朝聖以資紀念[^1]，學生時代混了那麼久的台北車站，都不知道有這麼一個地方。
 
+{/* truncate */}
+
 <img src={require('./003.webp').default} width="600" alt="img" />
 
 <img src={require('./001.webp').default} width="600" alt="img" />

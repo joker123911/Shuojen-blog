@@ -5,6 +5,8 @@ tags: ['friend','trip']
 林沅翰 PO 文
 >好好玩
 
+{/* truncate */}
+
 ![img](./001.jpg)
 
 :::note[來自 2025 的感想]

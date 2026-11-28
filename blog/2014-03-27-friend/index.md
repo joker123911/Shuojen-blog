@@ -6,6 +6,8 @@ tags: ['trip','friend']
 
 ![img](./003.jpg)
 
+{/* truncate */}
+
 ![img](./001.jpg)
 
 ![img](./002.jpg)

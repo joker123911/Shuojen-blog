@@ -21,6 +21,8 @@ import { White, Black } from '/src/components/Chess/ChessGame';
 
 繼研究所大專盃後久違的參賽，同事峻寶寶第一次參賽就奪得冠軍，真是太強了，不愧是桌球乙組跟西洋棋雙料冠軍。
 
+{/* truncate */}
+
 這次比賽前三名可以取得段位，下次就只能參賽段位組了（我大概要墊底）。
 
 <Details summary="Standings">

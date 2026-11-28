@@ -9,6 +9,8 @@ rss_date: '2026-10-20T14:57:05+08:00'
 
 看到皮皮[〈雜談 #9〉](https://trashposts.com/blog/small-thoughts-9/)提到[ skyhong 大大](https://skyhong.tw/)，看到他的主頁有一個近況文字雲，覺得很有趣，於是依樣畫葫蘆放了一個在自己的[`/now`](/now)頁面，隨著近況頁面的更新還有新貼文會自動更新內容，滿好玩的。
 
+{/* truncate */}
+
 剛好這裡很久沒更新，都要長灰塵了就順便改了一下。
 
 <img src={require('./001.png').default} width="600" alt="img" />

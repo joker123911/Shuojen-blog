@@ -4,6 +4,8 @@ tags: [fun, read]
 ---
 Marcus 今天的這篇[〈撲克謎題與人生機遇〉](https://immarcus.com/blog/poker-puzzle-and-opportunities)超級有趣的，很喜歡這種有意思的邏輯策略問題，這題的答案真的令我意想不到，歡迎先去看他的文章。
 
+{/* truncate */}
+
 ## Monty Hall
 
 我不禁想到一個電影《決勝 21 點》出現過的經典問題：

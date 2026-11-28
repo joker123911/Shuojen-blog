@@ -9,6 +9,8 @@ rss_date: '2026-05-13T21:17:23+08:00'
 *Photo by <a href="https://unsplash.com/@alexlitvin?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Alex Litvin</a> on <a href="https://unsplash.com/photos/turned-on-led-projector-on-table-MAYsdoYpGuk?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>*
       
 
+{/* truncate */}
+
 「費米推定」指的是用簡單地方法驗證一個假設的估算問題，命名自著名的科學家[恩里科·費米(Enrico Fermi)](https://zh.wikipedia.org/wiki/%E6%81%A9%E9%87%8C%E7%A7%91%C2%B7%E8%B4%B9%E7%B1%B3)，例如費米本人提出過：「在芝加哥有多少鋼琴調琴師」，計算出來差距非常小，有興趣可以參見[維基百科](https://zh.wikipedia.org/zh-tw/%E8%B4%B9%E7%B1%B3%E9%97%AE%E9%A2%98)的說明。
 
 ## 一個人一生能看多少電影？

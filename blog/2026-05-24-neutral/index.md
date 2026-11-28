@@ -7,6 +7,8 @@ rss_date: '2026-05-24T18:00:28+08:00'
 
 感謝 LQ7 推薦[〈Neutral Room Escape Games〉](https://lq7.tw/mood/neutral-room-escape-games/)，先附上[遊戲連結](https://neutralxe.net/room/level/)，我玩的是難度較高的《LEVEL》！他在文章中提到：
 
+{/* truncate */}
+
 >這篇文章特地挑在禮拜五發[^1]，如果對密室逃脫「小品」有興趣的朋友，強烈建議周末將一小段時間留給 Neutral。雖說是小品，我認為至少會花大概三小時以上（如果完全不看提示的話）
 
 ## 遊玩心得

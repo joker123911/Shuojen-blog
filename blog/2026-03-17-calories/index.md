@@ -4,6 +4,8 @@ tags: [life, sport, tool]
 ---
 新工具：[營養攝取終結者](pathname:///calories.html)！
 
+{/* truncate */}
+
 ![img](./001.png)
 
 ## 體檢

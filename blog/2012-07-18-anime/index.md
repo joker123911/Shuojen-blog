@@ -4,6 +4,8 @@ tags: [anime, shitpost]
 ---
 唉~
 
+{/* truncate */}
+
 看完一部漫畫後
 
 真的有一種很爽又有點空虛的感覺呀!!!

@@ -51,7 +51,7 @@ export default function BlogrollGrid() {
 
   return (
     <div style={{ marginTop: '20px' }}>
-      <style>{`
+      <style dangerouslySetInnerHTML={{__html: `
         .blogroll-controls {
           margin-bottom: 25px;
         }
@@ -267,7 +267,7 @@ export default function BlogrollGrid() {
             font-size: 0.8rem;
           }
         }
-      `}</style>
+      `}} />
 
       {/* 控制列：搜尋 */}
       <div className="blogroll-controls">

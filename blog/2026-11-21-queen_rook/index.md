@@ -13,6 +13,8 @@ import { White } from '@site/src/components/Chess/ChessGame';
 
 兩個直線武器對單王，**完全不需要王幫忙**，后跟車輪流將軍，一排一排把黑王往邊線推，就像爬樓梯一樣，所以叫**階梯殺法**（Ladder Mate）。
 
+{/* truncate */}
+
 來試試看吧！
 
 <QueenRookMateBoard />

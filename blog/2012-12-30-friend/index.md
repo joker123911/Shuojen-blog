@@ -4,6 +4,8 @@ tags: [friend, movie]
 ---
 MAN'S TIME
 
+{/* truncate */}
+
 ![img](./001.jpg)
 
 :::note[來自 2025 的感想]

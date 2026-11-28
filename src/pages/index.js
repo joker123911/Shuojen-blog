@@ -26,8 +26,7 @@ export default function Home() {
 
   return (
     <Layout description="Shuo-jen 的個人部落格">
-      <style>
-        {`
+      <style dangerouslySetInnerHTML={{__html: `
           .gallery-wrapper {
             display: flex;
             flex-direction: column;
@@ -126,8 +125,7 @@ export default function Home() {
               transform: scale(1.15);
             }
           }
-        `}
-      </style>
+        `}} />
 
       <main className="gallery-wrapper">
         <div className="gallery-sidebar">

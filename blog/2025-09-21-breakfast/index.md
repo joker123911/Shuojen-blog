@@ -5,6 +5,8 @@ tags: [date, food, life]
 ## 早餐店推薦 
 今天來推薦喜歡的早餐店，通常周末我都會 10~11 點左右吃一頓早午餐，
 
+{/* truncate */}
+
 這樣兩餐一起吃可以省一頓的熱量。
 
 這間是國父紀念館站壹號出口的[壹號出口](https://maps.app.goo.gl/idev52Jw7ssTgvUg7)[^1]

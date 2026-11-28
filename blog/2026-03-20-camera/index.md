@@ -4,6 +4,8 @@ tags: [life, picks, tool]
 ---
 在 Wiwi 的[〈看起來不專業〉](https://wiwi.blog/blog/looking-unprofessional)一文中提到一段話
 
+{/* truncate */}
+
 >有能力用更少、更便宜、更底層、更不精美的工具完成工作的人，通常才是真正專業的人。
 
 ## Canon AE-1

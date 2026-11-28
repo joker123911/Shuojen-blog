@@ -5,6 +5,8 @@ tags: [date, fun, trip]
 
 分享一下國立海洋生物博物館的企鵝卡 bug（說好 You jump I jump 呢？）。
 
+{/* truncate */}
+
 <video controls width="320">
     <source src="https://media.shuojen.com/video/016.mp4" type="video/mp4" />
 

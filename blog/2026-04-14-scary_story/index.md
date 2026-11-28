@@ -12,6 +12,8 @@ rss_date: '2026-04-14T23:18:01+08:00'
 *Photo by <a href="https://unsplash.com/@bkbn?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Backbone</a> on <a href="https://unsplash.com/photos/a-bathroom-with-a-toilet-sink-and-bathtub-L4iRkKL5dng?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>*
       
 
+{/* truncate */}
+
  今天洗澡的時候發生一件恐怖的事。
 
 本人是個重度近視，洗澡的時候幾乎什麼都看不到，大概只能看到前方 30 公分左右。在我洗到大約五分鐘左右，我就感覺不太對勁，一直以來我的嗅覺都滿敏感的，我馬上察覺到有一股「蟑螂味」，我就開始仔細尋找，但是真的都沒有看到。

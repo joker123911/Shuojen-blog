@@ -7,6 +7,8 @@ tags: [life, sketch]
 :::
 翻到十幾年前的素描本，記錄一些讀大安建築科時的塗鴉。
 
+{/* truncate */}
+
 ![img](./001.webp)
 
 ![img](./002.webp)

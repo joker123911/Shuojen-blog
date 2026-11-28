@@ -4,6 +4,8 @@ tags: ['blog']
 ---
 今天在設定部落格的時候，一直無法實現自動部屬，覺得很奇怪就察看一下
 
+{/* truncate */}
+
 ![img](./netlify.png)
 
 > Netlify:

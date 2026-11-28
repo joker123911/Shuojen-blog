@@ -5,6 +5,8 @@ tags: [food, friend]
 
 文青菜蟲出沒 pizza hut。
 
+{/* truncate */}
+
 ![img](./001.jpg)
 
 ![img](./002.jpg)

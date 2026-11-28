@@ -10,6 +10,8 @@ tags: ['friend']
 不過還是很開心(?
 話說快加老師好友~~
 
+{/* truncate */}
+
 戚家榕 PO 文
 > 呵呵大家 long time no see
 雖然我不太會搭話

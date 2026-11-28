@@ -4,6 +4,8 @@ tags: [music, picks]
 ---
 從開始迷上用 [CD 轉檔](/blog/2025/10/24/CD)聽離線音樂後，現在我的音樂庫已經有 121 張專輯了！已經漸漸的越來越少開串流音樂平台了，今天來推薦幾張我愛的復古精選輯吧。
 
+{/* truncate */}
+
 ## 60s
 
 Frank Sinatra 的《Nothing But The Best》，各首經典都有，收錄大家耳熟能詳的

@@ -6,6 +6,8 @@ tags: [anime, friend, movie]
 >航海王劇場版：Z~~
 .......無腦劇情:S
 
+{/* truncate */}
+
 ![img](./002.jpg)
 
 :::note[來自 2025 的感想]

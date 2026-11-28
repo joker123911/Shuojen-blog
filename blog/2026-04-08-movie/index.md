@@ -5,6 +5,8 @@ tags: [fun, movie, tool]
 ![img](./001.jpg) 
 *Photo by <a href="https://unsplash.com/@masonkimbar?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Mason  Kimbarovsky</a> on <a href="https://unsplash.com/photos/woman-holding-white-and-pink-box-E5bGCHzjpr8?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>*
 
+{/* truncate */}
+
 原本在我的[興趣](/docs/intro)頁面裡的電影推薦，只有我覺得好看又值得推薦的電影，但是昨天我和蝦波看了一部超級微妙的電影[《手札情緣》*(The Notebook)*](https://zh.wikipedia.org/zh-tw/%E5%BF%98%E4%BA%86%E3%80%81%E5%BF%98%E4%B8%8D%E4%BA%86)，我不覺得不好看，但是從開始到結尾，吐嘈點實在太多了[^1]，讓我萌生一個念頭，我想把所有我看過的電影都加進我的列表，再由我自己主觀打分數，應該會很有趣。
 
 **這樣我不就有自己專屬的 IMDB 排名了嗎？**

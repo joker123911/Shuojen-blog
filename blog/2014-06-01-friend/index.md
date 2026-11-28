@@ -5,6 +5,8 @@ tags: ['trip','friend']
 
 與正妹店員補習文藝的午後東門。
 
+{/* truncate */}
+
 ![img](./005.jpg)
 
 ![img](./004.jpg)

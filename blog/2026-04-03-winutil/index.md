@@ -5,6 +5,8 @@ tags: [note, tool]
 
 這是在 Windows 系統上一個由大佬 Chris Titus 開發的超好用開源工具：[Winutil](https://github.com/christitustech/winutil)，能一鍵去掉 Windows 煩人的追蹤、內建廣告、以及沒用的預裝軟體，還可以快速安裝很多實用應用，使用超簡易。
 
+{/* truncate */}
+
 ## 如何操作 WinUtil
 
 **不需要下載安裝檔**，直接透過終端機就能執行，將指令完整複製並在 PowerShell 中貼上，然後按下 <kbd>Enter</kbd> 即可。

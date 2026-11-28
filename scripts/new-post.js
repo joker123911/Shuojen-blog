@@ -263,6 +263,10 @@ tags: ${formattedTags}
 draft: true
 ---
 
+在這裡寫下開頭摘要（/blog 列表只顯示這段，其餘按「閱讀更多」才看得到）...
+
+{/* truncate */}
+
 在這裡寫下你的文章內容...
 
 

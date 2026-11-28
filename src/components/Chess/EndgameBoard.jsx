@@ -10,6 +10,9 @@ import { COORD_GUTTER } from './ChessgroundBoard';
 
 const OPPONENT_DELAY = 700; // 對手「思考」時間，也是讓玩家排預走的時間
 const RESULT_DELAY = 700; // 最後一步走完後停一下，再顯示結果
+// 棋盤捲到距離畫面這麼近時才開始算殘局庫（在 Web Worker 算，手機上要好幾秒）：
+// 不一進頁面就搶 CPU，讀者捲到棋盤、按下「開始」時通常已經算好。
+const TABLES_MARGIN = '800px 0px';
 
 const FILES = 'abcdefgh';
 const ROOK_DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]];
@@ -357,6 +360,24 @@ function EndgameBoardLogic({ fen, player = 'w', loadTables, engine = pickAnyMove
     }
     restartRef.current = reset;
 
+    let nearObserver = null;
+    const nearViewport = new Promise((resolve) => {
+      if (typeof IntersectionObserver === 'undefined') {
+        resolve();
+        return;
+      }
+      nearObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            nearObserver.disconnect();
+            resolve();
+          }
+        },
+        { rootMargin: TABLES_MARGIN },
+      );
+      nearObserver.observe(el);
+    });
+
     (async () => {
       const { Chessground } = await import('chessground');
       if (!alive) return;
@@ -369,6 +390,8 @@ function EndgameBoardLogic({ fen, player = 'w', loadTables, engine = pickAnyMove
         drawable: { enabled: false },
         movable: { free: false, color: playerColor, dests: new Map(), events: { after: onBoardMove } },
       });
+      await nearViewport;
+      if (!alive) return;
       tables = await loadTables();
       if (!alive) return;
       sync();
@@ -380,6 +403,7 @@ function EndgameBoardLogic({ fen, player = 'w', loadTables, engine = pickAnyMove
     drawClock();
     return () => {
       alive = false;
+      if (nearObserver) nearObserver.disconnect();
       if (activeReset === reset) activeReset = null;
       clearTimeout(timer);
       clearInterval(clockTimer);

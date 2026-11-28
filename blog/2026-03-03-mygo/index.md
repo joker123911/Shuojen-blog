@@ -4,6 +4,8 @@ tags: [anime, fun, life, read]
 ---
 前陣子在我的 [RSS](/blog/2025/09/16/rss) 裡看到好多 MyGo 文。
 
+{/* truncate */}
+
 * 有 Eo 的[〈觀後感「買夠!!!!!」〉](https://eoiiio.bearblog.dev/9061/)
 
 * 有 Eo 的[〈觀後感「買夠!!!!!」續篇 - 我聯想到.....〉](https://eoiiio.bearblog.dev/2649/)

@@ -7,6 +7,8 @@ rss_date: '2026-10-10T17:02:26+08:00'
 
 [Puzzle Storm](https://lichess.org/storm) 終於突破 40 了！
 
+{/* truncate */}
+
 （還是無法想像破百是吃了幾個棋盤才辦到的）
 
 <video controls width="300">

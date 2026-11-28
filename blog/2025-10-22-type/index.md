@@ -6,6 +6,8 @@ tags: [blog, fun, note, tool, type]
 
 今天是開始練習嘸蝦米打字的第十九天，照慣例來打一篇小王子檢視一下練習成果。
 
+{/* truncate */}
+
 ![img](./type1021.webp)
 
 目前我將公司和家中的電腦都使用嘸蝦米作為日常主力輸入法，只有在需要快速溝通時短暫切換回注音輸入法，照 Wiwi [貼文](https://wiwi.blog/blog/practice-surface-area/)中提到增加練習表面積的效果十分的顯著。

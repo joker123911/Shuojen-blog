@@ -7,6 +7,8 @@ tags: [date, food, life]
 
 好幾個月前就預訂了 [博多味処](https://hakata-iroha.net/cn/about.php)，本店在福岡，水炊鍋與和牛壽喜燒名店。
 
+{/* truncate */}
+
 ## 水炊鍋
 
 ![img](./076.webp)

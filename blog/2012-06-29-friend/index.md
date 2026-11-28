@@ -4,6 +4,8 @@ tags: [friend, shitpost]
 ---
 玩的超開心的:)
 
+{/* truncate */}
+
 算是最後一個爽日子了吧~
 
 九年級的生活

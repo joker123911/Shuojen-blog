@@ -487,7 +487,7 @@ export default function PhotoGallery() {
         )}
       </main>
 
-      <style>{`
+      <style dangerouslySetInnerHTML={{__html: `
         /* --- 等高排版（justified rows） --- */
         .gallery-grid {
           --row-h: 280px;          /* 目標列高，實際列高會略為拉伸以填滿整列 */
@@ -866,7 +866,7 @@ export default function PhotoGallery() {
             transform: none;
           }
         }
-      `}</style>
+      `}} />
     </Layout>
   );
 }

@@ -5,6 +5,8 @@ tags: [friend, life, music]
 
 大安吉他第七屆，大成當天。
 
+{/* truncate */}
+
 ![img](./001.jpg)
 
 ![img](./002.jpg)

@@ -9,6 +9,8 @@ rss_date: '2026-04-16T23:33:29+08:00'
 
 *Photo by <a href="https://unsplash.com/@collab_media?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Collab Media</a> on <a href="https://unsplash.com/photos/a-painting-of-a-man-with-a-surprised-look-on-his-face-g5wo-_XOzJI?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a>*
 
+{/* truncate */}
+
 早上要起床上班的時候都會想，怎麼五分鐘過的那麼快，我還想再多睡一會；
 
 晚上睡前總會驚覺，一小時怎麼一下就過完了，我還想再多休息一下再睡覺；

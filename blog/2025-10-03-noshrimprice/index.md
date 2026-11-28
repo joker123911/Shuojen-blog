@@ -8,6 +8,8 @@ tags: [life, tool, type]
 今天看了 JN 寫的這篇[文章](https://blog.giveanornot.com/trying-boshiamy/)，
 非常好奇於是測試了自己的中打速度，我使用的測試網站是 [Typing.tw](https://typing.tw/app/?action=setting)，使用隨機文章測驗 10 分鐘，比照實際中打測驗[^1]的規則，長時間的結果也會更為準確。
 
+{/* truncate */}
+
 ![img](./resized.jpg)
 
 結果我發現自己注音輸入法用的是出奇的爛。由於題目是散文，內容比較多艱深的生僻字，導致選字異常困難，我打了一分鐘就馬上更改策略，直接略過錯字。但是結果錯誤率暴增，而且速度其實也滿低的，這讓我燃起了對嘸蝦米這種拆字輸入法的興趣。

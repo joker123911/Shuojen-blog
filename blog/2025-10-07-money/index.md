@@ -4,6 +4,8 @@ tags: ['life']
 ---
 今天看到極簡主義 Youtuber 天天的[影片](https://youtu.be/VAjWKbNb11o?si=IWgr85cKSiQ-Ctf4)，我覺得他提到的觀點非常好。
 
+{/* truncate */}
+
 > 買東西花費的不是金錢，而是你賺錢所花費的時間。
 
 以下整理影片中提到的五種，你不應該再花錢買的東西

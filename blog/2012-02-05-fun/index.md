@@ -4,6 +4,8 @@ tags: [fun, shitpost]
 ---
 The more you learn, the more you know.
 
+{/* truncate */}
+
 The more you know,the more you forget.
 
 The more you forget, the less you know.

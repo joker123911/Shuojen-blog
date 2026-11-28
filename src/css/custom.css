@@ -127,6 +127,11 @@ article img {
   margin-right: 1rem;
 }
 
+/* Logo 的 width/height 屬性（docusaurus.config.js）只用來預留空間，寬度跟著高度（2rem）走，避免變形 */
+.navbar__logo img {
+  width: auto;
+}
+
 .navbar__title {
   font-family: 'Rock Salt', cursive !important;
   font-size: 0.85rem;

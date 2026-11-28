@@ -9,6 +9,8 @@ rss_date: '2026-08-28T21:40:26+08:00'
 
 好市多香蕉 + 好市多藍莓 + 好市多牛奶 = 超好喝香蕉藍莓奶昔！
 
+{/* truncate */}
+
 **（公式記起來這題會考）**
 
 <img src={require('./shake.jpg').default} width="600" alt="img" /> 

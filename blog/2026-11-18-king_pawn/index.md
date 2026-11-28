@@ -13,6 +13,8 @@ import PawnEndgameBoard from '@site/src/components/Chess/PawnEndgameBoard';
 
 王＋兵對單王是所有兵殘局的基礎，同一個局面，**輪到誰走**就可能決定勝負。下面這個局面白先可以贏，黑先卻可以守和。
 
+{/* truncate */}
+
 來試試看吧！
 
 **進攻**：你執白，把兵送到底線並殺王。

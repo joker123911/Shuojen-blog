@@ -5,6 +5,8 @@ tags: ['game']
 ![img](./pikachu.webp)
 ## 遊戲介紹
 
+{/* truncate */}
+
 今天介紹一款童年懷舊遊戲[皮卡丘打排球](https://gorisanson.github.io/pikachu-volleyball/zh/)，相信台灣八年級生小時候都玩過的。
 
 這款遊戲的原版是「対戦ぴかちゅ～　ﾋﾞｰﾁﾊﾞﾚｰ編」，由

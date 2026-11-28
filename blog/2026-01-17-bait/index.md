@@ -4,6 +4,8 @@ tags: [blog, life]
 ---
 最近看了 Tian-Yan 的兩篇文章，分別是[〈當問號成為標題的基本配備〉](https://tianyanfeng.blog/question-mark-titles/)和[〈原味蛋撻走入歷史？〉](https://tianyanfeng.blog/kfc-egg-tart/)，實在是忍不住想抨擊這種現代網路文化弊病。
 
+{/* truncate */}
+
 ## 釣魚公式
 
 1. Click bait：Tian-Yan 在文章中提到的屬於這種類型，利用資訊落差（Curiosity Gap）吸引使用者點擊，但內容往往與標題不符或缺乏實質價值，常見於 YouTube丶新聞媒體等。

@@ -6,6 +6,8 @@ tags: [friend, shitpost]
 
 數不清的回憶，笑不完的過往，
 
+{/* truncate */}
+
 各奔東西的旅途上，
 
 總會有那麼一刻，

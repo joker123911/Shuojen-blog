@@ -5,6 +5,8 @@ tags: ['friend']
 大隊長 PO 文
 >教師節....快樂.......
 
+{/* truncate */}
+
 ![img](./010.jpg)
 
 ![img](./007.jpg)

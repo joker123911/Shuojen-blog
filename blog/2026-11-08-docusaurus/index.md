@@ -14,6 +14,8 @@ import BirthdayAnimation from '@site/src/components/BirthdayAnimation/BirthdayAn
 ## 樂樂人生
 今天看到[〈2026, 07, Nov&部落格觀察〉](https://ordinarykuma.bearblog.dev/2026-07-11/)，提到[「樂樂人生」](https://lelelife.bearblog.dev/)的部落格改網址了。我大約在前幾個禮拜注意到這件事，但是一直查不到轉到哪個網址。還好這篇文章幫我解惑，感謝 ordinarykuma，又可以看可愛的[狗狗](https://lelelife.bearblog.dev/1257/)了！
 
+{/* truncate */}
+
 我常常苦惱有些格友換網址後就不知道怎麼找回來，就算記憶還在，但是怎麼 Google 也找不到。雖然不排除也可能是真的把網站關掉了，像是派的部落格、Gou 的部落格，都是我心中失聯的部落格。如果有人知道這些網站在哪裡，希望可以告訴我！
 
 逝去的部落格對我來說就像喜歡的店家關店，再也嚐不到那個熟悉的味道了。不會到難過那麼嚴重，但總有那麼一點遺憾，因為心裡知道，有些東西永遠不會再被復刻了。

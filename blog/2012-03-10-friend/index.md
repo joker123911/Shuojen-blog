@@ -4,6 +4,8 @@ tags: [friend, shitpost]
 ---
 上課好無聊
 
+{/* truncate */}
+
 ![img](./002.jpg)
 
 ![img](./001.jpg)

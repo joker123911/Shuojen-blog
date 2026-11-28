@@ -9,6 +9,8 @@ rss_date: '2026-07-03T14:31:21+08:00'
 
 看到 ikuka 發的[〈大人字體〉](https://blog.ikukaroom.com/adult-font/)時，還沒有產生想跟風[^1]的興致，但[皮皮](https://trashposts.com/blog/adult-font/)丶[侃侃而談](https://microblog.ttheng.com/grown-up-handwriting/)跟 [It's 小白](https://itsxiaobai.github.io/blog/adult-font/)都跟上後，讓我有點急了.jpg。
 
+{/* truncate */}
+
 ## 被遺忘的興趣
 
 看到這個系列文章才想起來，寫字應該也算是我的一個興趣，只是被我忘記了。

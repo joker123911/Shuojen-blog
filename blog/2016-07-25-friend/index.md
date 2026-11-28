@@ -6,6 +6,8 @@ tags: [friend, sport, trip]
 
 我跳水
 
+{/* truncate */}
+
 <video controls width="320">
     <source src="https://media.shuojen.com/video/001.mp4" type="video/mp4" />
 

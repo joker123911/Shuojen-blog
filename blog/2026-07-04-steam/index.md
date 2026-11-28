@@ -7,6 +7,8 @@ rss_date: '2026-07-04T16:26:14+08:00'
 
 每次夏特或冬特就迎來了 Steam 最好玩的遊戲──「買遊戲」。挑選完一堆評價超高又精心製作的高品質遊戲結帳後，~~就可以安心關電腦了~~，就可以好好享受它們了！
 
+{/* truncate */}
+
 ## 本次購物車品項
 
 1. [Timberborn](https://store.steampowered.com/app/1062090/_Timberborn/)

@@ -13,6 +13,8 @@ import { White } from '@site/src/components/Chess/ChessGame';
 
 王＋車對單王是[單后殺王](/blog/2026/11/16/queen_mate)之後的下一個基本殺法，車只能走直線，步數會比較多。
 
+{/* truncate */}
+
 來試試看吧！
 
 <RookMateBoard />

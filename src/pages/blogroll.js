@@ -29,7 +29,7 @@ export default function BlogrollPage() {
   return (
     <Layout title="部落卷" description="個人網頁名冊">
       <main className="container margin-vert--lg" style={{ maxWidth: '1200px', paddingLeft: '16px', paddingRight: '16px' }}>
-        <style>{`
+        <style dangerouslySetInnerHTML={{__html: `
           @media (max-width: 600px) {
             .blogroll-hero-title {
               font-size: 2.3rem !important;
@@ -41,7 +41,7 @@ export default function BlogrollPage() {
               word-break: break-all;
             }
           }
-        `}</style>
+        `}} />
         <div style={{ textAlign: 'center', marginBottom: '2.5rem', marginTop: '1rem' }}>
           <h1 className="blogroll-hero-title" style={blogrollTheme.headerTitle}>
             Blogroll

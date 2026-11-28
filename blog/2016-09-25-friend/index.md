@@ -4,6 +4,8 @@ tags: [friend, trip]
 ---
 ![img](./001.jpg)
 
+{/* truncate */}
+
 ![img](./002.jpg)
 
 :::note[來自 2025 的感想]

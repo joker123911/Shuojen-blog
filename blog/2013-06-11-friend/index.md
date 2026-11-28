@@ -4,6 +4,8 @@ tags: [friend, life, trip]
 ---
 ![img](./003.jpg)
 
+{/* truncate */}
+
 ![img](./004.jpg)
 
 ![img](./005.jpg)
