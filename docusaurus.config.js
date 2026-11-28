@@ -70,9 +70,12 @@ const config = {
       },
     },
     // 全站字型（jf 粉圓、Rock Salt）：用 <link> 讓瀏覽器一開始就平行下載，不放在 custom.css 的 @import
+    // 預先連線：瀏覽器把 CORS 與非 CORS 請求分開連線，所以 font.emtech.cc 要兩條——
+    // 不帶 crossorigin 的給字型 CSS（<link rel="stylesheet">），帶 crossorigin 的給 woff2 字型檔。
+    // fonts.gstatic.com（Rock Salt 字型檔）不預先連線：只有少數頁面的大標題用到，其他頁面會白白多一條連線。
+    { tagName: 'link', attributes: { rel: 'preconnect', href: 'https://font.emtech.cc' } },
     { tagName: 'link', attributes: { rel: 'preconnect', href: 'https://font.emtech.cc', crossorigin: 'anonymous' } },
     { tagName: 'link', attributes: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },
-    { tagName: 'link', attributes: { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: 'anonymous' } },
     // 粉圓直接連到實際的字型 CSS：https://font.emtech.cc/css/jfOpenHuninn 只有一行 @import 這個網址，多繞一層。
     // （若 emfont 改了網址結構，回頭看 /css/jfOpenHuninn 裡 @import 的是哪個網址。每個 @font-face 都已經是 font-display: swap。）
     ...nonBlockingStylesheet('https://font.emtech.cc/css/jfOpenHuninn/400'),
