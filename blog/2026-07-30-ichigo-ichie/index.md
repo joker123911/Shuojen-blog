@@ -8,7 +8,7 @@ rss_date: '2026-07-30T23:14:29+08:00'
 import BirthdayAnimation from '@site/src/components/BirthdayAnimation/BirthdayAnimation';
 
 :::info
-這是我的「[BlogBlog 同樂會 - 2026 年 8 月](https://blogblog.club/party/)」的投稿文章。本月主題是「[一期一會](https://blog.ikukaroom.com/ichigo-ichie/)」，由[ ikuka ](https://blog.ikukaroom.com/)主持。如果你有自己的部落格，歡迎一起來參加！
+這是我的「[BlogBlog 同樂會 - 2026 年 8 月](https://blogblog.club/party/)」的投稿文章。本月主題是「[一期一會](https://ikuka.blog/blog/ichigo-ichie/)」，由[ ikuka ](https://ikuka.blog/)主持。如果你有自己的部落格，歡迎一起來參加！
 :::
 
 ## 同學間的一期一會
@@ -37,7 +37,7 @@ import BirthdayAnimation from '@site/src/components/BirthdayAnimation/BirthdayAn
 
 目前跟所有格友都是「一期無會」的狀態，前陣子的[《格友見面會》](https://lq7.tw/mood/blogger-journey/)，讓我第一次意識到，原來這些文章背後是一個真實的人耶（廢話），但看到兩個真人同時出現的照片，總有那麼一絲感覺不太真實。
 
-同時間我又意識到，能夠這樣藉由各個網址間的連結遇到，就已經算是一種相會了吧，在去年九月開始寫[第一篇部落格文章](/blog/First_blog)前的我絕對想不到，我會在 2026/07/30 這天，因為看了「陌生人」 YangBear 的[投稿文章](https://yangbear.bearblog.dev/ichigo-ichie/)，也臨時決定要來幫「陌生人」 [ ikuka ](https://blog.ikukaroom.com/) 慶生，就只因為
+同時間我又意識到，能夠這樣藉由各個網址間的連結遇到，就已經算是一種相會了吧，在去年九月開始寫[第一篇部落格文章](/blog/First_blog)前的我絕對想不到，我會在 2026/07/30 這天，因為看了「陌生人」 YangBear 的[投稿文章](https://yangbear.bearblog.dev/ichigo-ichie/)，也臨時決定要來幫「陌生人」 [ ikuka ](https://ikuka.blog/) 慶生，就只因為
 
 >沒有比這個更令人開心的投稿日了！
 

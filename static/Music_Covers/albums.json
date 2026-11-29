@@ -246,8 +246,8 @@
   },
   {
     "artist": "MC Hotdog 熱狗",
-    "album": "差不多先生(平裝)",
-    "filename": "MC Hotdog 熱狗 - 差不多先生(平裝).jpg"
+    "album": "差不多先生",
+    "filename": "MC Hotdog 熱狗 - 差不多先生.jpg"
   },
   {
     "artist": "Maria João Pires",
@@ -796,11 +796,6 @@
   },
   {
     "artist": "王若琳",
-    "album": "The Things We Do for Love",
-    "filename": "王若琳 - The Things We Do for Love (2).jpg"
-  },
-  {
-    "artist": "王若琳",
     "album": "午夜劇院",
     "filename": "王若琳 - 午夜劇院.jpg"
   },
@@ -828,6 +823,11 @@
     "artist": "王菲",
     "album": "王菲",
     "filename": "王菲 - 王菲.jpg"
+  },
+  {
+    "artist": "甜蜜的房間",
+    "album": "空中閣樓",
+    "filename": "甜蜜的房間 - 空中閣樓.jpg"
   },
   {
     "artist": "田馥甄",

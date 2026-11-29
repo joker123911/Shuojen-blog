@@ -14,6 +14,7 @@
    * [配合 Git 安全操作建議](#-配合-git-安全操作建議)
 2. [日常寫作與發布工具](#2-日常寫作與發布工具)
    * [連結失效檢查 (`check-broken-links.js`)](#連結失效檢查-check-broken-linksjs)
+   * [外部連結死鏈檢查 (`check-external-links.js`)](#外部連結死鏈檢查-check-external-linksjs)
    * [新增文章範本 (`new-post.js`)](#新增文章範本-new-postjs)
    * [全自動推送發布 (`push.js`)](#全自動推送發布-pushjs)
 3. [資料生成與靜態索引腳本](#3-資料生成與靜態索引腳本)
@@ -168,6 +169,21 @@ npm run check
 # 或自動修正 localhost 與內部絕對網域為相對路徑：
 node scripts/check-broken-links.js --fix
 ```
+
+### 外部連結死鏈檢查 (`check-external-links.js`)
+檢查文章裡連到別人網站的連結是否還連得到（站內連結請用上面的 `check-broken-links.js`）。需要連網、約 30–90 秒，所以不在 push 流程裡，偶爾手動跑一次即可。**只產生報告，不會修改文章。**
+```bash
+npm run check:external                 # 檢查全站
+npm run check:external -- blog/2025    # 只檢查路徑包含 blog/2025 的檔案
+npm run check:external -- --no-archive # 不查網路時光機存檔
+npm run check:external -- --all        # 「可能失效」的連結也查存檔
+```
+報告分三類：
+* **✖ 確定失效**：404／410、網域不存在、YouTube 影片已刪除或轉私人。會附上 archive.org 上最接近文章日期的存檔網址，可改連到存檔。
+* **？ 可能失效**：403、逾時、憑證錯誤等，常是對方擋自動程式或暫時掛掉，請手動點開確認。
+* **↪ 轉址到其他網域**：可能是對方搬家（建議改成新網址），也可能是網域過期被停放。
+
+`<YouTube id="..." />` 元件的影片也會檢查。會擋自動程式的網站（如 Unsplash、lichess）與短網址轉址會略過，清單在腳本開頭的 `BOT_BLOCKED_HOSTS`、`SHORTENER_HOSTS`。
 
 ### 新增文章範本 (`new-post.js`)
 快速互動式建立符合規範的 Markdown 文章目錄與 Frontmatter 標頭。

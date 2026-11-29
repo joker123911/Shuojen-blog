@@ -24,7 +24,7 @@ description: '從小學五年級開始，我和魔術方塊的故事。'
 
 ## 回鍋
 
-大學三年級的某一天在房間，順手拿起了我的舊魔術方塊玩，好奇之下查詢一下過了十年魔術方塊有什麼變革，瞬間排山倒海的資訊，不論是方塊的革新、還有解法的突破、更新好多更順手的公式，讓我驚訝的同時，又重新燃起來熱情，而且過了許多年，教學資源又更豐富了，剛開始回來玩的成績大約跟國中時差不多約 30~40 秒，我開始認真地從頭學習 F2L 技術，並且同時補齊 PLL 和 全部的 57 個 OLL 公式，我很喜歡[鍾以理 Daniel](https://www.youtube.com/@dcube204)的講解，讓我慢慢地融會貫通 F2L，後來我最愛的頻道是 [Jperm](https://www.youtube.com/@JPerm/videos) 的教學，非常的好懂又清楚，非常推薦 [How to be Sub-X](https://www.youtube.com/watch?v=1KfmzTewWyI&list=PLI24ciRbl8BVh6cuX4UMgfbqOTZqb8eNf) 系列，可以按部就班的慢慢突破自己的秒數，~~只是我常常越級看~~。經過一連串的訓練，我漸漸突破到了現在的 15 秒內，並開始試著參加 WCA [比賽](/docs/rubiks_cube/competition)。
+大學三年級的某一天在房間，順手拿起了我的舊魔術方塊玩，好奇之下查詢一下過了十年魔術方塊有什麼變革，瞬間排山倒海的資訊，不論是方塊的革新、還有解法的突破、更新好多更順手的公式，讓我驚訝的同時，又重新燃起來熱情，而且過了許多年，教學資源又更豐富了，剛開始回來玩的成績大約跟國中時差不多約 30~40 秒，我開始認真地從頭學習 F2L 技術，並且同時補齊 PLL 和 全部的 57 個 OLL 公式，我很喜歡[鍾以理 Daniel](https://www.youtube.com/@danielslashie)的講解，讓我慢慢地融會貫通 F2L，後來我最愛的頻道是 [Jperm](https://www.youtube.com/@JPerm/videos) 的教學，非常的好懂又清楚，非常推薦 [How to be Sub-X](https://www.youtube.com/watch?v=1KfmzTewWyI&list=PLI24ciRbl8BVh6cuX4UMgfbqOTZqb8eNf) 系列，可以按部就班的慢慢突破自己的秒數，~~只是我常常越級看~~。經過一連串的訓練，我漸漸突破到了現在的 15 秒內，並開始試著參加 WCA [比賽](/docs/rubiks_cube/competition)。
 
 ## 現在
 
@@ -49,7 +49,7 @@ description: '從小學五年級開始，我和魔術方塊的故事。'
 ## 學習資源
 
 1. [Jperm](https://www.youtube.com/@JPerm/videos)：大學時最喜歡的魔術方塊頻道，我的正階方塊都是從他的頻道學習的，從 20 幾萬訂閱開始追蹤，可惜 2025 的現在停更了。
-2. [鍾以理 Daniel](https://www.youtube.com/@dcube204)：近期沒有新的魔術方塊影片了，但是以前的也很好看。
+2. [鍾以理 Daniel](https://www.youtube.com/@danielslashie)：近期沒有新的魔術方塊影片了，但是以前的也很好看。
 3. [Z3Cubing](https://www.youtube.com/@Z3Cubing)：我看的 skewb 斜轉方塊教學。
 4. [Cube Master](https://www.youtube.com/@CubeMasterYT)：我看的 SQ-1 異形方塊教學。
 

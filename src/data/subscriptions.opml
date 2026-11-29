@@ -2,7 +2,7 @@
 <opml xmlns:frss="https://freshrss.org/opml" version="2.0">
   <head>
     <title>FreshRSS</title>
-    <dateCreated>Tue, 24 Nov 2026 22:59:48 +0800</dateCreated>
+    <dateCreated>Sun, 29 Nov 2026 17:47:19 +0800</dateCreated>
   </head>
   <body>
     <outline text="Blogger">
@@ -16,6 +16,7 @@
       <outline text="Blog on Slownie" type="rss" xmlUrl="https://blog.slownie.com/blog/index.xml" htmlUrl="https://blog.slownie.com/blog/" description="Recent content&#10;    &#10;       in Blog&#10;    &#10;    on Slownie's Blog"/>
       <outline text="Carrot Blog" type="rss" xmlUrl="https://carrot.tw/index.xml" htmlUrl="https://carrot.tw/" description="Recent content on Carrot Blog"/>
       <outline text="Chang,Shih-Ting" type="rss" xmlUrl="https://chang-shih-ting.com/index.xml" htmlUrl="https://chang-shih-ting.com/" description="Recent content on Chang,Shih-Ting"/>
+      <outline text="Cheng-Chih" type="rss" xmlUrl="https://blog.chengchih.me/index.xml" htmlUrl="http://blog.chengchih.me/" description="Cheng-Chih 的所有文章"/>
       <outline text="CHS LI" type="rss" xmlUrl="https://chs-li.com/rss.xml" htmlUrl="https://chs-li.com/" description="本名是李誌軒，可以叫我鴕鳥。前 AI 工程師，現為九州大學研究生。喜歡看電影、讀小說、偶爾去沒去過的地方走走。這個帳號是寫給自己看的地方，記錄一些觀後感、書摘，以及移居異國後各種說不清楚的心情。鴕鳥這個名字有兩個意思。一是跑得最快的兩足動物，一是不願正視現實的人。我還不確定自己是哪一個。"/>
       <outline text="Cytrogen 的个人博客" type="rss" xmlUrl="https://blog.cytrogen.icu/atom.xml" htmlUrl="https://cytrogen.icu/" description="万圣节恶魔的领地"/>
       <outline text="Daisy27.blog🌼" type="rss" xmlUrl="https://daisy27.bearblog.dev/feed/" htmlUrl="https://daisy27.bearblog.dev/" description="27雛菊宇宙｜給靈魂的備忘錄&#13;&#10;&#13;&#10;一個用文字練習誠實、用思考抵抗遺忘的地方。&#13;&#10;給正在學習成為自己的我。&#13;&#10;&#13;&#10;部落格會分享一些個人生活，以及一些探索宇宙的紀錄吧?&#13;&#10;關於我ヾ(•ω•`)o&#13;&#10;&#13;&#10;一個普通女子在鄉下的生活，喜愛閱讀，但只買不看(?)  &#13;&#10;追星~ 音樂~ 旅遊~ 靈性~ 生活~ 社會~ &#13;&#10;&#13;..."/>
@@ -78,7 +79,6 @@
       <outline text="【The Last Child】" type="rss" xmlUrl="https://zuzuthink.blogspot.com/feeds/posts/default" htmlUrl="https://zuzuthink.blogspot.com/" description="追漫　/　創作　/　紀錄　/　音樂"/>
       <outline text="ㄅlog ⟆‧ ͠⎼ ‧⟅" type="rss" xmlUrl="https://plog.bearblog.dev/feed/" htmlUrl="https://plog.bearblog.dev/" description="胡言亂語百變怪 ⟆‧ ͠⎼ ‧⟅"/>
       <outline text="一起和 Yoon 聊心事" type="rss" xmlUrl="https://yoon.club/feed/" htmlUrl="https://yoon.club/" description="這是我的部落格。&#13;&#10;&#13;&#10;有想說的人生故事嗎？寫信給我吧～&#13;&#10;&#13;&#10;✉️ yoonverse.diary@gmail.com &#13;&#10;&#13;&#10;&lt;br&gt;&#13;&#10;&#13;&#10;📡 訂閱 RSS&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;..."/>
-      <outline text="九把刀官方網站" type="rss" xmlUrl="https://giddens.idv.tw/feed/" htmlUrl="https://giddens.idv.tw/" description="網路文學經典製造機"/>
       <outline text="伊果的沒人看筆記本" type="rss" xmlUrl="https://igouist.github.io/index.xml" htmlUrl="https://igouist.github.io/" description="Recent content on 伊果的沒人看筆記本"/>
       <outline text="冰室花园" type="rss" xmlUrl="https://blog.mattuy.top/blog/rss.xml" htmlUrl="https://blog.mattuy.top/blog/" description="冰室花园 - Haven Mattuy"/>
       <outline text="右衣" type="rss" xmlUrl="https://yoe1.bearblog.dev/feed/" htmlUrl="https://yoe1.bearblog.dev/" description="如果歸屬是人性所需，那麼，追求智識是我的必須；因此，達爾文這位上帝，靠著演化之手，把我隨機拋在沒有靈魂的世界，賦予了我使命，把熟悉事物，變得陌生。&#13;&#10;&#13;&#10;我的詩歌已經寫了 20 首以上，如果你不知道該看哪個，可以先入手這些：&#13;&#10;&#13;&#10;〈他死了，但她活了〉&#13;&#10;&#13;&#10;〈那雙在夜晚星空下的眼睛〉&#13;&#10;&#13;&#10;〈我感到疑惑〉&#13;&#10;&#13;..."/>
@@ -182,6 +182,7 @@
     <outline text="News"/>
     <outline text="Tech Blog">
       <outline text="August Blue Games Blog" type="rss" xmlUrl="https://augustblue.games/zh/blog/rss.xml" htmlUrl="https://augustblue.games/zh/blog" description="August Blue Games Blog"/>
+      <outline text="Chongxiの咖啡屋" type="rss" xmlUrl="https://xice.cx/rss.xml" htmlUrl="https://xice.cx/" description="Coffee, Code and Night. 在信息洪流之外，为思想留一张桌子。不追热点，只记录真正想留下的东西。"/>
       <outline text="Code and Me" type="rss" xmlUrl="https://blog.kyomind.tw/atom.xml" htmlUrl="https://blog.kyomind.tw/" description="Kyo 的程式與學習心得"/>
       <outline text="Duran 的技術冶煉廠" type="rss" xmlUrl="https://dog0416.blogspot.com/feeds/posts/default?alt=rss" htmlUrl="https://dog0416.blogspot.com/" description="Program / Fitness / Travel / Photography / Life"/>
       <outline text="Home on ClixTW's Blog" type="rss" xmlUrl="https://clixtw.github.io/index.xml" htmlUrl="https://clixtw.github.io/" description="Recent content in 首頁 on ClixTW's Blog"/>

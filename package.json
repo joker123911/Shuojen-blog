@@ -8,6 +8,7 @@
     "test": "node --test scripts/lib/publish-stamp.test.js",
     "fix": "node scripts/check-typography.js --fix --changed && node scripts/check-broken-links.js --fix",
     "check:text": "node scripts/check-typography.js",
+    "check:external": "node scripts/check-external-links.js",
     "check:text:list": "node scripts/check-typography.js --files-only",
     "fix:all": "node scripts/check-typography.js --fix",
     "pull": "git pull",

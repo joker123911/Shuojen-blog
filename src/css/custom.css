@@ -38,6 +38,10 @@
   /* 增加行高，提升閱讀舒適度 */  
   --ifm-line-height-base: 1.6;
 
+  /* 文章內影片（R2 的 <video> 與 YouTube 元件）統一寬度；直式影片改限高度 */
+  --video-width: 320px;
+  --video-portrait-max-height: 400px;
+
   /* 灰階色票設定 (Primary Colors) */
   --ifm-color-primary: #888888;
   --ifm-color-primary-dark: #7a7a7a;
@@ -371,6 +375,26 @@ input[type="search"]::-webkit-search-results-decoration {
 .markdown video {
   max-width: 100%;
   height: auto;
+}
+
+/* 有播放控制列的影片（R2 上的 mp4）：跟 YouTube 元件同樣寬度（--video-width）的 16:9 黑底圓角框。
+   忽略文章寫死的 width；自動播放的循環短片（像 GIF）不受影響。
+   直式影片由 VideoAspect 元件讀到尺寸後加上 .is-portrait，改用原比例並限制高度。 */
+.markdown video[controls] {
+  display: block;
+  width: var(--video-width);
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #000;
+  border-radius: 8px;
+  margin-bottom: var(--ifm-paragraph-margin-bottom);
+}
+
+.markdown video[controls].is-portrait {
+  width: auto;
+  height: var(--video-portrait-max-height);
+  max-height: 70vh;
 }
 
 /* YouTube 等 iframe 嵌入：寬度隨容器縮放，維持 16:9 */

@@ -5,7 +5,7 @@ date: 2026-09-09
 rss_date: '2026-09-09T23:34:52+08:00'
 ---
 
-今天看了 ikuka 的[《同樂會回顧》](https://blog.ikukaroom.com/ichigo-ichie-matome/)，每個月都期待這個環節，又多收獲了好多新網站。
+今天看了 ikuka 的[《同樂會回顧》](https://ikuka.blog/blog/ichigo-ichie-matome/)，每個月都期待這個環節，又多收獲了好多新網站。
 
 {/* truncate */}
 

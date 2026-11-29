@@ -61,6 +61,7 @@ export const animeList = [
   { title: "全國死刑公投", note: "前面覺得滿好看的，後面越來越爛，虎頭蛇尾", poster: "./img/series/全國死刑公投.webp", tier: "A", tags: ["韓劇", "犯罪"] },
   { title: "怪物：艾德蓋恩的故事", note: "畫面很棒，壓抑的不舒服感加上精神失常的呈現，讓我不太喜歡。覺得有點悶，看了三集棄坑，喜歡的人應該會很喜歡", poster: "./img/series/怪物：艾德蓋恩的故事.webp", tier: "A", tags: ["歐美","驚悚", "傳記"] },
   { title: "怪物：傑弗瑞·達默的故事", note: "拍得很不錯，但看了心情很糟，節奏也偏慢。滿喜歡第一集時間序上的安排，後半有點無力", poster: "./img/series/怪物：傑弗瑞·達默的故事.webp", tier: "A", tags: ["歐美","驚悚", "傳記"] },
+  { title: "末路兼職", note: "隱喻韓國的社會問題，設定滿有趣。但也不太嚴謹，什麼元素都塞進去的感覺。", poster: "./img/series/末路兼職.webp", tier: "A", tags: ["韓劇", "驚悚"] },
   { title: "紙房子S1", note: "非常無言，原本期待的是高智慧犯罪，結果整團都超級不專業，果斷棄了", poster: "./img/series/紙房子.webp", tier: "B", tags: ["歐美", "犯罪","棄坑"] },
   { title: "W－兩個世界", note: "前面不錯，後面越來越爛，看韓孝周撐過去", poster: "./img/series/W－兩個世界.webp", tier: "B", tags: ["韓劇", "戀愛", "奇幻"] },
   { title: "暴君的廚師", note: "劇情超爛又老梗，食物看起來滿好吃的", poster: "./img/series/暴君的廚師.webp", tier: "B", tags: ["韓劇", "戀愛","棄坑"] },

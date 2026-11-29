@@ -6,9 +6,9 @@ tags: [anime, fun, life, read]
 
 {/* truncate */}
 
-* 有 Eo 的[〈觀後感「買夠!!!!!」〉](https://eoiiio.bearblog.dev/9061/)
+* 有 Eo 的〈觀後感「買夠!!!!!」〉
 
-* 有 Eo 的[〈觀後感「買夠!!!!!」續篇 - 我聯想到.....〉](https://eoiiio.bearblog.dev/2649/)
+* 有 Eo 的〈觀後感「買夠!!!!!」續篇 - 我聯想到.....〉
 
 * 也有 Noa 的[〈觀後感『買夠!!!!!』」觀後感〉](https://noa.bearblog.dev/mygo-review%C2%B2/)
 

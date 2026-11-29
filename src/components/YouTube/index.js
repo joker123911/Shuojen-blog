@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import styles from './styles.module.css';
 
 /**
@@ -10,8 +10,26 @@ import styles from './styles.module.css';
  *   import YouTube from '@site/src/components/YouTube';
  *   <YouTube id="影片 ID" title="影片標題" />
  */
+// 播放框寬 320px（--video-width），高解析度螢幕約需 640px 的圖，所以先抓 sddefault（640×480）；
+// 不是每支影片都有，沒有時 YouTube 會回 120×90 的灰色預設圖，就退回 hqdefault（480×360）
+const THUMBS = ['sddefault', 'hqdefault'];
+
 export default function YouTube({ id, title = 'YouTube 影片' }) {
   const [playing, setPlaying] = useState(false);
+  const [thumbIdx, setThumbIdx] = useState(0);
+  const imgRef = useRef(null);
+  const nextThumb = () => setThumbIdx((i) => Math.min(i + 1, THUMBS.length - 1));
+  const checkThumb = (img) => {
+    if (img.complete && img.naturalWidth > 0 && img.naturalWidth <= 120) nextThumb();
+  };
+
+  // 圖片若在 hydration 前就載完，onLoad 不會觸發，掛載後補檢查一次
+  useEffect(() => {
+    const img = imgRef.current;
+    if (!img || !img.complete) return;
+    if (img.naturalWidth === 0) nextThumb(); // 載入失敗
+    else checkThumb(img);
+  }, []);
 
   return (
     <div className={styles.container}>
@@ -33,10 +51,13 @@ export default function YouTube({ id, title = 'YouTube 影片' }) {
         >
           <img
             className={styles.thumb}
-            src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+            src={`https://i.ytimg.com/vi/${id}/${THUMBS[thumbIdx]}.jpg`}
             alt=""
-            width={480}
-            height={360}
+            width={640}
+            height={480}
+            ref={imgRef}
+            onLoad={(e) => checkThumb(e.currentTarget)}
+            onError={nextThumb}
             loading="lazy"
             decoding="async"
           />
