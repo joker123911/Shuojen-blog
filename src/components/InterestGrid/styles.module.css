@@ -1,0 +1,41 @@
+/* 興趣列表：無框格線，只用上方細線分隔，英文小標 + 標題 + 說明 */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  column-gap: 2.5rem;
+  row-gap: 2.25rem;
+  margin-top: 2rem;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ifm-color-emphasis-300);
+  color: inherit !important;
+  text-decoration: none !important;
+  transition: border-color 0.2s ease;
+}
+
+.item:hover {
+  border-top-color: var(--ifm-font-color-base);
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.title {
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.desc {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--ifm-color-emphasis-700);
+}
