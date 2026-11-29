@@ -384,3 +384,36 @@ input[type="search"]::-webkit-search-results-decoration {
   aspect-ratio: 16 / 9;
   border: 0;
 }
+
+/* ===== Footer：只剩一行版權＋瀏覽數 ===== */
+.footer {
+  padding: 1.2rem 0;
+}
+
+.footer__copyright {
+  font-size: 0.85rem;
+}
+
+/* ===== 導覽列 RSS（日夜開關左邊）：桌機只顯示圖示，手機選單裡顯示文字 ===== */
+.navbar-rss {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.navbar-rss::after {
+  display: none; /* 不要下拉箭頭 */
+}
+
+.navbar__items--right .navbar-rss {
+  padding: 0.4rem;
+  border-radius: 50%;
+}
+
+.navbar__items--right .navbar-rss:hover {
+  background: var(--ifm-color-emphasis-200);
+}
+
+.navbar__items--right .navbar-rss__text {
+  display: none;
+}

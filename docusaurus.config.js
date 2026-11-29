@@ -110,7 +110,7 @@ const config = {
       if (!/\/(blog|photoblog)\//.test(normalizedPath)) {
         return result;
       }
-      autoMeta.fillSeoFrontMatter(result);
+      autoMeta.fillSeoFrontMatter(result, filePath);
 
       // 正式建置時草稿不排除，當成一般文章建置並標上 draftPreview：
       // 站長（瀏覽器存有站長金鑰）看到的跟本機一樣；其他人在列表裡看不到、打開也只顯示找不到。
@@ -409,47 +409,22 @@ const config = {
           }, 
           {to: '/blogroll', label: '部落卷', position: 'left'},
           {to: '/guestbook', label: '留言板', position: 'left'},
+          // RSS 訂閱：右側最後一項，會排在日夜開關左邊
+          {
+            type: 'dropdown',
+            position: 'right',
+            className: 'navbar-rss',
+            'aria-label': 'RSS 訂閱',
+            html: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="5" cy="19" r="2.2"/><path d="M3 10.5a10.5 10.5 0 0 1 10.5 10.5h-3A7.5 7.5 0 0 0 3 13.5z"/><path d="M3 3.5A17.5 17.5 0 0 1 20.5 21h-3A14.5 14.5 0 0 0 3 6.5z"/></svg><span class="navbar-rss__text">RSS 訂閱</span>',
+            items: [
+              {href: 'https://shuojen.com/blog/rss.xml', label: '貼文 RSS'},
+              {href: 'https://shuojen.com/photoblog/rss.xml', label: '攝影 RSS'},
+            ],
+          },
         ],
       },
       footer: {
         style: 'light',
-        links: [
-          {
-            title: '站內連結',
-            items: [
-              { label: '興趣', to: '/docs/intro' },
-              { label: '愛用', to: '/use' },
-              { label: '近況', to: '/now' },
-              { label: '貼文', to: '/blog' },
-              { label: '攝影集', to: '/photography' },
-              { label: '關於', to: '/about' },
-              { label: '部落卷', to: '/blogroll' },
-              { label: '留言板', to: '/guestbook' },
-            ],
-          },
-          {
-            title: '當雲端用',
-            items: [
-              {
-                label: 'YouTube',
-                href: 'https://www.youtube.com/@shuojen',
-              },
-            ],
-          },
-          {
-            title: '更多',
-            items: [
-              {
-                label: '貼文 RSS',
-                href: 'https://shuojen.com/blog/rss.xml',
-              },
-              {
-                label: '攝影 RSS',
-                href: 'https://shuojen.com/photoblog/rss.xml',
-              },
-            ],
-          },
-        ],
         // 瀏覽數徽章由 src/theme/Footer/Copyright 加在旁邊（自架計數，見 src/components/VisitCounter）
         copyright: `Copyright © ${new Date().getFullYear()} Shuo-jen Huang`,
       },
