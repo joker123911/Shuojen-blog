@@ -1,18 +1,36 @@
-import React, { useMemo, useState, useRef, useEffect } from 'react';
-import { useColorMode } from '@docusaurus/theme-common';
+import React, { useMemo, useState, useRef, useEffect, useCallback } from 'react';
+import clsx from 'clsx';
+import Link from '@docusaurus/Link';
 import contributionData from '@site/src/data/generated/contribution-data.json';
+import styles from './styles.module.css';
 
+// 每格 12px + 間距 3px
+const CELL = 12;
+const GAP = 3;
+const STEP = CELL + GAP;
+const TOOLTIP_WIDTH = 280;
+const WEEKDAY_LABELS = ['', '一', '', '三', '', '五', ''];
+
+// 以「當地時間」組出 YYYY-MM-DD，與 contribution-data.json 的 key 一致
+function toKey(d) {
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${d.getFullYear()}-${m}-${day}`;
+}
+
+function levelOf(count) {
+  if (count <= 0) return 0;
+  return Math.min(count, 4);
+}
+
+// 發文熱度日曆：上方三個數字以細線分隔（同興趣頁），下方為一年的發文格子
 export default function ContributionCalendar() {
-  const { colorMode } = useColorMode();
-  const isDark = colorMode === 'dark';
-
-  // --- 懸浮視窗 (Tooltip) 的狀態管理 ---
-  const [tooltip, setTooltip] = useState({ show: false, x: 0, y: 0, day: null });
+  const [tooltip, setTooltip] = useState(null); // { day, left, top, arrowX, below }
   const hideTimeout = useRef(null);
   const scrollRef = useRef(null);
+  const tooltipRef = useRef(null);
 
-  // 「今天」只在瀏覽器端決定：建置（SSR）時的日期會被寫死在 HTML 裡，
-  // 若直接在 render 中呼叫 new Date()，與讀者打開時的日期不同就會 hydration mismatch。
+  // 「今天」只在瀏覽器端決定，避免建置時的日期寫死在 HTML 造成 hydration mismatch
   const [today, setToday] = useState(null);
   useEffect(() => {
     const d = new Date();
@@ -20,318 +38,256 @@ export default function ContributionCalendar() {
     setToday(d);
   }, []);
 
-  // 格子畫出來後自動捲動到最右邊（最新日期）
+  // 格子畫出來後捲到最右邊（最新日期）
   useEffect(() => {
     if (today && scrollRef.current) {
       scrollRef.current.scrollLeft = scrollRef.current.scrollWidth;
     }
   }, [today]);
 
-  const handleMouseEnter = (e, day) => {
-    if (!day.posts || day.posts.length === 0) return;
+  const clearHide = () => {
     if (hideTimeout.current) clearTimeout(hideTimeout.current);
+    hideTimeout.current = null;
+  };
 
-    const rect = e.target.getBoundingClientRect();
+  // 卸載時清掉計時器
+  useEffect(() => clearHide, []);
+
+  const close = useCallback(() => {
+    clearHide();
+    setTooltip(null);
+  }, []);
+
+  // 浮窗用 position: fixed，頁面或格子捲動後位置就不對，直接關掉；也支援 Esc 與點外面關閉
+  useEffect(() => {
+    if (!tooltip) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') close(); };
+    const onPointerDown = (e) => {
+      if (tooltipRef.current?.contains(e.target)) return;
+      if (e.target.closest?.('[data-cc-day]')) return;
+      close();
+    };
+    const scroller = scrollRef.current;
+    window.addEventListener('scroll', close, { passive: true });
+    window.addEventListener('resize', close);
+    window.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onPointerDown);
+    scroller?.addEventListener('scroll', close, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', close);
+      window.removeEventListener('resize', close);
+      window.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onPointerDown);
+      scroller?.removeEventListener('scroll', close);
+    };
+  }, [tooltip, close]);
+
+  const open = (el, day) => {
+    if (!day.posts.length) return;
+    clearHide();
+    const rect = el.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const vw = document.documentElement.clientWidth;
+    const width = Math.min(TOOLTIP_WIDTH, vw - 16);
+    // 左右夾在視窗內，箭頭仍對準格子
+    const left = Math.max(8, Math.min(cx - width / 2, vw - width - 8));
+    // 上方空間不夠時改放下方
+    const below = rect.top < 160;
     setTooltip({
-      show: true,
-      x: rect.left + rect.width / 2,
-      y: rect.top - 8,
-      day: day
+      day,
+      left,
+      width,
+      top: below ? rect.bottom + 8 : rect.top - 8,
+      arrowX: cx - left,
+      below,
     });
   };
 
-  const handleMouseLeave = () => {
-    hideTimeout.current = setTimeout(() => {
-      setTooltip(p => ({ ...p, show: false }));
-    }, 250);
-  };
-
-  const handleTooltipMouseEnter = () => {
-    if (hideTimeout.current) clearTimeout(hideTimeout.current);
-  };
-
-  const handleTooltipMouseLeave = () => {
-    setTooltip(p => ({ ...p, show: false }));
+  const scheduleHide = () => {
+    clearHide();
+    hideTimeout.current = setTimeout(() => setTooltip(null), 250);
   };
 
   // --- 統計數據 ---
   const stats = useMemo(() => {
     const data = contributionData || {};
-    const dates = Object.keys(data).sort();
-
+    const dates = Object.keys(data);
     const totalPosts = dates.reduce((sum, date) => sum + (data[date]?.length || 0), 0);
     if (!today) return { totalPosts, yearPosts: null, dailyStreak: null };
 
-    const todayEnd = new Date(today);
-    todayEnd.setHours(23, 59, 59, 999);
     const oneYearAgo = new Date(today);
     oneYearAgo.setDate(today.getDate() - 364);
+    const fromKey = toKey(oneYearAgo);
+    const toKeyStr = toKey(today);
+    const yearPosts = dates.reduce(
+      (sum, date) => (date >= fromKey && date <= toKeyStr ? sum + (data[date]?.length || 0) : sum),
+      0
+    );
 
-    const yearPosts = dates.reduce((sum, date) => {
-      const d = new Date(`${date}T00:00:00`); // 當地時間午夜，避免被當成 UTC 而差一天
-      if (d >= oneYearAgo && d <= todayEnd) return sum + (data[date]?.length || 0);
-      return sum;
-    }, 0);
-
+    // 今天還沒發文不算中斷，從昨天開始往回數
     let dailyStreak = 0;
-    let tempDate = new Date(today);
-    const todayStr = new Date(tempDate.getTime() - tempDate.getTimezoneOffset() * 60000).toISOString().split('T')[0];
-    if (!data[todayStr] || data[todayStr].length === 0) {
-      tempDate.setDate(tempDate.getDate() - 1);
-    }
-    while (true) {
-      const checkDateStr = new Date(tempDate.getTime() - tempDate.getTimezoneOffset() * 60000).toISOString().split('T')[0];
-      if (data[checkDateStr] && data[checkDateStr].length > 0) {
-        dailyStreak++;
-        tempDate.setDate(tempDate.getDate() - 1);
-      } else {
-        break;
-      }
+    const cursor = new Date(today);
+    if (!data[toKey(cursor)]?.length) cursor.setDate(cursor.getDate() - 1);
+    while (data[toKey(cursor)]?.length) {
+      dailyStreak++;
+      cursor.setDate(cursor.getDate() - 1);
     }
 
     return { totalPosts, yearPosts, dailyStreak };
   }, [today]);
 
-  // --- 日曆網格計算（修正：從今天往前推一年，最新在右邊）---
-  const { weeksArray, emptyColor, colorLevels, monthLabels } = useMemo(() => {
+  // --- 日曆網格：從今天往前推一年，最新在右邊 ---
+  const { weeks, monthLabels } = useMemo(() => {
     const data = contributionData || {};
-    const empty = isDark ? '#1e1e1e' : '#ebedf0';
-    const levels = isDark
-      ? ['#0e4429', '#006d32', '#26a641', '#39d353']
-      : ['#9be9a8', '#40c463', '#30a14e', '#216e39'];
-    if (!today) return { weeksArray: [], emptyColor: empty, colorLevels: levels, monthLabels: [] };
+    if (!today) return { weeks: [], monthLabels: [] };
 
-    // 結尾：本週的週六（確保最新格子可見）
-    const endDow = today.getDay(); // 0=日, 6=六
+    // 結尾：本週週六
     const endOfWeek = new Date(today);
-    endOfWeek.setDate(today.getDate() + (6 - endDow));
+    endOfWeek.setDate(today.getDate() + (6 - today.getDay()));
 
-    // 開頭：endOfWeek 往前推一年後，再往前對齊到週日
-    const startOfRange = new Date(endOfWeek);
-    startOfRange.setFullYear(startOfRange.getFullYear() - 1);
-    startOfRange.setDate(startOfRange.getDate() + 1);
-    const startDow = startOfRange.getDay();
-    if (startDow !== 0) {
-      startOfRange.setDate(startOfRange.getDate() - startDow);
-    }
+    // 開頭：往前一年後再對齊到週日
+    const start = new Date(endOfWeek);
+    start.setFullYear(start.getFullYear() - 1);
+    start.setDate(start.getDate() + 1);
+    start.setDate(start.getDate() - start.getDay());
 
     const weeksList = [];
-    const mLabels = [];
-    let lastMonth = -1;
-    const tempDate = new Date(startOfRange);
-    let weekIndex = 0;
+    const labels = [];
+    const cursor = new Date(start);
+    let prevMonth = -1;
 
-    while (tempDate <= endOfWeek) {
+    while (cursor <= endOfWeek) {
       const week = [];
-      let weekStartMonth = -1;
-
       for (let d = 0; d < 7; d++) {
-        const dateObj = new Date(tempDate.getTime() - tempDate.getTimezoneOffset() * 60000);
-        const dateStr = dateObj.toISOString().split('T')[0];
-        if (d === 0) weekStartMonth = dateObj.getMonth();
-
-        const isFuture = tempDate > today;
-        const posts = (!isFuture && data[dateStr]) ? data[dateStr] : [];
-        const count = posts.length;
-
-        let color = empty;
-        if (!isFuture) {
-          if (count === 1) color = levels[0];
-          else if (count === 2) color = levels[1];
-          else if (count === 3) color = levels[2];
-          else if (count >= 4) color = levels[3];
-        } else {
-          color = 'transparent'; // 未來的格子設為透明
-        }
-
-        const displayDate = `${dateObj.getFullYear()}年${dateObj.getMonth() + 1}月${dateObj.getDate()}日`;
-        week.push({ date: dateStr, displayDate, posts, count, color, isFuture });
-        tempDate.setDate(tempDate.getDate() + 1);
+        const isFuture = cursor > today;
+        const key = toKey(cursor);
+        const posts = !isFuture && data[key] ? data[key] : [];
+        week.push({
+          key,
+          displayDate: `${cursor.getFullYear()} 年 ${cursor.getMonth() + 1} 月 ${cursor.getDate()} 日`,
+          posts,
+          level: levelOf(posts.length),
+          isFuture,
+        });
+        cursor.setDate(cursor.getDate() + 1);
       }
 
+      // 以週六的月份為準：月份一換就在這一欄標上新月份
+      const sat = new Date(cursor);
+      sat.setDate(sat.getDate() - 1);
+      const month = sat.getMonth();
+      if (month !== prevMonth) {
+        labels.push({ index: weeksList.length, label: `${month + 1}月` });
+        prevMonth = month;
+      }
       weeksList.push(week);
-
-      if (weekStartMonth !== lastMonth) {
-        if (mLabels.length === 0 || weekIndex - mLabels[mLabels.length - 1].index > 2) {
-          mLabels.push({ index: weekIndex, label: `${weekStartMonth + 1}月` });
-          lastMonth = weekStartMonth;
-        }
-      }
-      weekIndex++;
     }
 
-    return { weeksArray: weeksList, emptyColor: empty, colorLevels: levels, monthLabels: mLabels };
-  }, [isDark, today]);
+    // 第一個標籤只佔一兩欄時會和下一個重疊，拿掉它（GitHub 也是這樣處理）
+    if (labels.length > 1 && labels[1].index - labels[0].index < 3) labels.shift();
+
+    return { weeks: weeksList, monthLabels: labels };
+  }, [today]);
+
+  const fmt = (n) => (n == null ? '–' : n.toLocaleString('en-US'));
+  const gridWidth = weeks.length * STEP - GAP;
+
+  const statItems = [
+    { label: '過去一年', value: stats.yearPosts, unit: '篇' },
+    { label: '累積文章', value: stats.totalPosts, unit: '篇' },
+    { label: '連續發文', value: stats.dailyStreak, unit: '天' },
+  ];
 
   return (
-    <div style={{
-      padding: '20px',
-      background: 'var(--ifm-background-surface-color)',
-      borderRadius: '12px',
-      border: '1px solid var(--ifm-color-emphasis-200)',
-      fontFamily: 'var(--ifm-font-family-base)',
-      margin: '20px 0',
-      boxShadow: '0 4px 12px rgba(0,0,0,0.05)',
-      position: 'relative'
-    }}>
-
-      {/* 上方數據統計卡片 */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '8px', marginBottom: '25px' }}>
-        {[
-          { label: '過去一年文章', value: stats.yearPosts },
-          { label: '累積所有文章', value: stats.totalPosts },
-          { label: '天 連續發文', value: stats.dailyStreak }
-        ].map((stat, idx) => (
-          <div key={idx} style={{
-            background: 'var(--ifm-background-color)', padding: '14px 6px', borderRadius: '8px',
-            textAlign: 'center', border: '1px solid var(--ifm-color-emphasis-200)',
-            display: 'flex', flexDirection: 'column', justifyContent: 'center'
-          }}>
-            <div style={{ fontSize: '28px', fontWeight: '800', color: 'var(--ifm-color-primary)', lineHeight: '1.2' }}>{stat.value ?? '–'}</div>
-            <div style={{ fontSize: '13px', color: 'var(--ifm-color-emphasis-600)', marginTop: '4px', fontWeight: '500' }}>{stat.label}</div>
+    <section className={styles.root} aria-label="發文日曆">
+      <dl className={styles.stats}>
+        {statItems.map((s) => (
+          <div key={s.label} className={styles.stat}>
+            <dt className={styles.statLabel}>{s.label}</dt>
+            <dd className={styles.statValue}>
+              {fmt(s.value)}
+              <span className={styles.statUnit}>{s.unit}</span>
+            </dd>
           </div>
         ))}
-      </div>
+      </dl>
 
-      <div style={{ display: 'flex' }}>
-        {/* 左側星期座標（放在捲動區外，捲到最右時仍看得到） */}
-        <div style={{
-          display: 'flex', flexDirection: 'column', gap: '3px',
-          marginTop: '20px', marginRight: '8px',
-          flexShrink: 0
-        }}>
-          {['', '一', '', '三', '', '五', ''].map((dayStr, i) => (
-            <div key={i} style={{
-              height: '12px', width: '15px', fontSize: '10px',
-              lineHeight: '12px', color: 'var(--ifm-color-emphasis-500)', textAlign: 'right'
-            }}>
-              {dayStr}
-            </div>
+      <div className={styles.calendar}>
+        <div className={styles.weekdays} aria-hidden="true">
+          {WEEKDAY_LABELS.map((d, i) => (
+            <span key={i}>{d}</span>
           ))}
         </div>
 
-      {/* 日曆網格區域（ref 讓 useEffect 能 scroll 到最右；保留細捲軸提示左邊還有更早的日期）*/}
-      <div
-        ref={scrollRef}
-        style={{
-          display: 'flex',
-          overflowX: 'auto',
-          paddingBottom: '10px',
-          scrollbarWidth: 'thin',
-          minWidth: 0,
-          flex: 1
-        }}
-      >
-        {/* 右側日曆格子與月份標籤 */}
-        <div style={{ display: 'flex', flexDirection: 'column', flexShrink: 0, minHeight: '125px' }}>
-
-          {/* 月份標籤 */}
-          <div style={{ height: '20px', position: 'relative', width: `${weeksArray.length * 15}px` }}>
-            {monthLabels.map((m, i) => (
-              <span key={i} style={{
-                position: 'absolute',
-                left: `${m.index * 15}px`,
-                fontSize: '11px',
-                color: 'var(--ifm-color-emphasis-500)',
-                whiteSpace: 'nowrap'
-              }}>
+        <div ref={scrollRef} className={styles.scroller}>
+          <div className={styles.months} style={{ width: gridWidth }} aria-hidden="true">
+            {monthLabels.map((m) => (
+              <span key={m.index} style={{ left: m.index * STEP }}>
                 {m.label}
               </span>
             ))}
           </div>
 
-          {/* 格子本體 */}
-          <div style={{ display: 'flex', gap: '3px' }}>
-            {weeksArray.map((week, wIdx) => (
-              <div key={wIdx} style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                {week.map((day, dIdx) => (
-                  <div
-                    key={dIdx}
-                    onMouseEnter={(e) => handleMouseEnter(e, day)}
-                    onMouseLeave={handleMouseLeave}
-                    style={{
-                      width: '12px', height: '12px',
-                      backgroundColor: day.color,
-                      borderRadius: '2px',
-                      cursor: day.count > 0 ? 'pointer' : 'default',
-                      boxShadow: day.count > 0 ? 'inset 0 0 0 1px rgba(27,31,35,0.06)' : 'none',
-                      flexShrink: 0
-                    }}
-                  />
-                ))}
+          <div className={styles.grid}>
+            {weeks.map((week, wIdx) => (
+              <div key={wIdx} className={styles.week}>
+                {week.map((day) =>
+                  day.posts.length ? (
+                    <button
+                      key={day.key}
+                      type="button"
+                      data-cc-day=""
+                      className={clsx(styles.cell, styles[`l${day.level}`])}
+                      aria-label={`${day.displayDate}，${day.posts.length} 篇`}
+                      aria-expanded={tooltip?.day.key === day.key}
+                      onMouseEnter={(e) => open(e.currentTarget, day)}
+                      onMouseLeave={scheduleHide}
+                      onFocus={(e) => open(e.currentTarget, day)}
+                      onClick={(e) => open(e.currentTarget, day)}
+                    />
+                  ) : (
+                    <span
+                      key={day.key}
+                      className={clsx(styles.cell, day.isFuture ? styles.future : styles.l0)}
+                    />
+                  )
+                )}
               </div>
             ))}
           </div>
         </div>
       </div>
-      </div>
 
-      {/* 底部圖例 */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px', color: 'var(--ifm-color-emphasis-600)', marginTop: '15px', justifyContent: 'flex-end' }}>
-        <span style={{ marginRight: '4px' }}>少</span>
-        <div style={{ width: '12px', height: '12px', backgroundColor: emptyColor, borderRadius: '2px' }} />
-        {colorLevels.map((color, idx) => (
-          <div key={idx} style={{ width: '12px', height: '12px', backgroundColor: color, borderRadius: '2px' }} />
+      <div className={styles.legend} aria-hidden="true">
+        <span>少</span>
+        {[0, 1, 2, 3, 4].map((l) => (
+          <span key={l} className={clsx(styles.cell, styles[`l${l}`])} />
         ))}
-        <span style={{ marginLeft: '4px' }}>多</span>
+        <span>多</span>
       </div>
 
-      {/* Tooltip */}
-      {tooltip.show && tooltip.day && (
+      {tooltip && (
         <div
-          onMouseEnter={handleTooltipMouseEnter}
-          onMouseLeave={handleTooltipMouseLeave}
-          style={{
-            position: 'fixed',
-            left: tooltip.x,
-            top: tooltip.y,
-            transform: 'translate(-50%, -100%)',
-            zIndex: 99999,
-            background: 'var(--ifm-background-color)',
-            border: '1px solid var(--ifm-color-emphasis-300)',
-            borderRadius: '6px',
-            padding: '12px 16px',
-            boxShadow: '0 8px 24px rgba(0,0,0,0.15)',
-            minWidth: '220px',
-            maxWidth: '300px',
-            pointerEvents: 'auto'
-          }}
+          ref={tooltipRef}
+          role="dialog"
+          aria-label={tooltip.day.displayDate}
+          className={clsx(styles.tooltip, tooltip.below && styles.tooltipBelow)}
+          style={{ left: tooltip.left, top: tooltip.top, width: tooltip.width, '--cc-arrow-x': `${tooltip.arrowX}px` }}
+          onMouseEnter={clearHide}
+          onMouseLeave={scheduleHide}
         >
-          <div style={{ fontSize: '12px', color: 'var(--ifm-color-emphasis-500)', marginBottom: '8px' }}>
-            {tooltip.day.displayDate}
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-            {tooltip.day.posts.map((post, i) => (
-              <a
-                key={i}
-                href={post.url}
-                style={{
-                  fontSize: '14px',
-                  color: 'var(--ifm-color-primary)',
-                  textDecoration: 'none',
-                  lineHeight: '1.4',
-                  display: 'block',
-                  fontWeight: '500'
-                }}
-                onMouseOver={(e) => e.target.style.textDecoration = 'underline'}
-                onMouseOut={(e) => e.target.style.textDecoration = 'none'}
-              >
-                {post.title}
-              </a>
+          <div className={styles.tooltipDate}>{tooltip.day.displayDate}</div>
+          <ul className={styles.tooltipList}>
+            {tooltip.day.posts.map((post) => (
+              <li key={post.url}>
+                <Link to={post.url} onClick={close}>
+                  {post.title}
+                </Link>
+              </li>
             ))}
-          </div>
-          <div style={{
-            position: 'absolute',
-            bottom: '-6px',
-            left: '50%',
-            transform: 'translateX(-50%)',
-            borderWidth: '6px 6px 0 6px',
-            borderStyle: 'solid',
-            borderColor: 'var(--ifm-background-color) transparent transparent transparent',
-            filter: 'drop-shadow(0 2px 1px rgba(0,0,0,0.05))'
-          }} />
+          </ul>
         </div>
       )}
-    </div>
+    </section>
   );
 }

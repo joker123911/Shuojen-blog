@@ -1,0 +1,236 @@
+/* 發文日曆：版面跟著全站的細線風格，熱度維持 GitHub 式綠色 */
+.root {
+  --cc-l0: var(--ifm-color-emphasis-200);
+  --cc-l1: #9be9a8;
+  --cc-l2: #40c463;
+  --cc-l3: #30a14e;
+  --cc-l4: #216e39;
+  position: relative;
+  margin: 1.5rem 0;
+}
+
+[data-theme='dark'] .root {
+  --cc-l0: #2a2a2d;
+  --cc-l1: #0e4429;
+  --cc-l2: #006d32;
+  --cc-l3: #26a641;
+  --cc-l4: #39d353;
+}
+
+/* ---------- 數字 ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0 0 1.75rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.statLabel {
+  font-weight: 400;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.statValue {
+  margin: 0;
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ifm-font-color-base);
+  font-variant-numeric: tabular-nums;
+}
+
+.statUnit {
+  margin-left: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--ifm-color-emphasis-600);
+}
+
+/* ---------- 日曆 ---------- */
+.calendar {
+  display: flex;
+}
+
+.weekdays {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 20px 8px 0 0;
+  flex-shrink: 0;
+}
+
+.weekdays span {
+  width: 14px;
+  height: 12px;
+  font-size: 10px;
+  line-height: 12px;
+  text-align: right;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.scroller {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ifm-color-emphasis-300) transparent;
+}
+
+.months {
+  position: relative;
+  height: 20px;
+}
+
+.months span {
+  position: absolute;
+  top: 0;
+  font-size: 11px;
+  line-height: 14px;
+  white-space: nowrap;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.grid {
+  display: flex;
+  gap: 3px;
+  width: max-content;
+}
+
+.week {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cell {
+  display: block;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  flex-shrink: 0;
+  background: var(--cc-l0);
+}
+
+button.cell {
+  cursor: pointer;
+}
+
+button.cell:hover,
+button.cell:focus-visible {
+  outline: 1.5px solid var(--ifm-font-color-base);
+  outline-offset: 1px;
+}
+
+.l0 { background: var(--cc-l0); }
+.l1 { background: var(--cc-l1); }
+.l2 { background: var(--cc-l2); }
+.l3 { background: var(--cc-l3); }
+.l4 { background: var(--cc-l4); }
+.future { background: transparent; }
+
+.legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.legend > span:first-child { margin-right: 4px; }
+.legend > span:last-child { margin-left: 4px; }
+
+/* ---------- 浮窗 ---------- */
+.tooltip {
+  position: fixed;
+  z-index: 1000;
+  transform: translateY(-100%);
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 10px;
+  background: var(--ifm-background-color);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.tooltip::after {
+  content: '';
+  position: absolute;
+  left: var(--cc-arrow-x);
+  bottom: -5px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  background: var(--ifm-background-color);
+  border-right: 1px solid var(--ifm-color-emphasis-300);
+  border-bottom: 1px solid var(--ifm-color-emphasis-300);
+  transform: rotate(45deg);
+}
+
+.tooltipBelow {
+  transform: none;
+}
+
+.tooltipBelow::after {
+  bottom: auto;
+  top: -5px;
+  transform: rotate(-135deg);
+}
+
+.tooltipDate {
+  margin-bottom: 0.4rem;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.75rem;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.tooltipList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tooltipList li + li {
+  border-top: 1px dotted var(--ifm-color-emphasis-300);
+}
+
+.tooltipList a {
+  display: block;
+  padding: 0.3rem 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: inherit;
+  text-decoration: none;
+}
+
+.tooltipList a:hover {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 細線格（同興趣頁）：三個數字各自以上方細線分隔 */
+.stats {
+  column-gap: 2rem;
+}
+
+.stat {
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--ifm-color-emphasis-300);
+}
+
+@media (max-width: 600px) {
+  .statValue { font-size: 1.5rem; }
+  .stats { column-gap: 1rem; }
+  .statLabel { letter-spacing: 0.05em; }
+}

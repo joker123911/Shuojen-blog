@@ -145,6 +145,8 @@ function runDataPreparation() {
   const photoFiles = getAllMarkdownFiles(PHOTOBLOG_DIR);
 
   let totalWords = 0;
+  let blogDraftCount = 0;
+  let photoDraftCount = 0;
   const dateData = {};
 
   const formatWarnings = [];
@@ -177,6 +179,12 @@ function runDataPreparation() {
           message: '未設定文章標題 (title)',
           suggestion: '建議在 Frontmatter 中加入 title: "文章標題"'
         });
+      }
+
+      // 草稿：日曆、字數、篇數都不算（產生的 JSON 會打包進前端，所有訪客都看得到）
+      if (data.draft === true) {
+        blogDraftCount++;
+        return;
       }
 
       // 2. Count words
@@ -273,6 +281,11 @@ function runDataPreparation() {
           }
 
           const { data, content } = parsed;
+          // 草稿不進日曆、攝影集與統計
+          if (data.draft === true) {
+            photoDraftCount++;
+            return;
+          }
           const formattedSlug = rawSlug.replace(/^(\d{4})-(\d{2})-(\d{2})-/, '$1/$2/$3/');
           const link = `/photoblog/${formattedSlug}`;
           const currentPostImages = new Set();
@@ -361,9 +374,9 @@ function runDataPreparation() {
   // 站內統計（about 頁顯示）
   const newStatsContent = JSON.stringify(
     {
-      postCount: blogFiles.length,
+      postCount: blogFiles.length - blogDraftCount,
       wordCount: totalWords,
-      photoPostCount: photoFiles.length,
+      photoPostCount: photoFiles.length - photoDraftCount,
       photoCount: totalPhotos,
     },
     null,
