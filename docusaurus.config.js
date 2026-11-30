@@ -415,7 +415,7 @@ const config = {
             position: 'right',
             className: 'navbar-rss',
             'aria-label': 'RSS 訂閱',
-            html: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="5" cy="19" r="2.2"/><path d="M3 10.5a10.5 10.5 0 0 1 10.5 10.5h-3A7.5 7.5 0 0 0 3 13.5z"/><path d="M3 3.5A17.5 17.5 0 0 1 20.5 21h-3A14.5 14.5 0 0 0 3 6.5z"/></svg><span class="navbar-rss__text">RSS 訂閱</span>',
+            html: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="5" cy="19" r="2.2"/><path d="M3 10.5a10.5 10.5 0 0 1 10.5 10.5h-3A7.5 7.5 0 0 0 3 13.5z"/><path d="M3 3.5A17.5 17.5 0 0 1 20.5 21h-3A14.5 14.5 0 0 0 3 6.5z"/></svg>',
             items: [
               {href: 'https://shuojen.com/blog/rss.xml', label: '貼文 RSS'},
               {href: 'https://shuojen.com/photoblog/rss.xml', label: '攝影 RSS'},

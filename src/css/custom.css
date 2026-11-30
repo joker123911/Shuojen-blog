@@ -418,7 +418,7 @@ input[type="search"]::-webkit-search-results-decoration {
   font-size: 0.85rem;
 }
 
-/* ===== 導覽列 RSS（日夜開關左邊）：桌機只顯示圖示，手機選單裡顯示文字 ===== */
+/* ===== 導覽列 RSS（日夜開關左邊）：桌機與手機都只顯示圖示 ===== */
 .navbar-rss {
   display: inline-flex;
   align-items: center;
@@ -438,6 +438,33 @@ input[type="search"]::-webkit-search-results-decoration {
   background: var(--ifm-color-emphasis-200);
 }
 
-.navbar__items--right .navbar-rss__text {
+/* 手機版：RSS 改放在側邊選單頂端的亮暗開關旁（見 theme/Navbar/MobileSidebar/Header），選單列表裡不重複 */
+.navbar-sidebar .menu__list-item:has(.navbar-rss) {
   display: none;
+}
+
+.navbar-sidebar__brand .navbar-rss-mobile {
+  position: relative;
+  margin-right: var(--ifm-spacing-horizontal);
+}
+
+.navbar-rss-mobile__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  color: var(--ifm-navbar-link-color);
+}
+
+.navbar-rss-mobile__button:hover {
+  background: var(--ifm-color-emphasis-200);
+}
+
+.navbar-rss-mobile .dropdown__menu {
+  left: 0;
+  right: auto;
+  min-width: 8rem;
+  z-index: 10;
 }
