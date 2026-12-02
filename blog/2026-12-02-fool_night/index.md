@@ -1,7 +1,8 @@
 ---
 title: '愚者之夜'
 tags: ["anime"]
-draft: true
+date: 2026-12-02
+rss_date: '2026-12-02T23:00:14+08:00'
 ---
 <img src={require('./fool_night.webp').default} width="600" alt="img" />
 
