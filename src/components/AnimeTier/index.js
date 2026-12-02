@@ -1,6 +1,6 @@
 import React from 'react';
 import RankingList from '@site/src/components/RankingList';
-import { TIER_FILTER_OPTIONS, getTierList, tierBadge } from '@site/src/components/RankingList/tiers';
+import { TIER_FILTER_OPTIONS, getTierListNewestFirst, tierBadge } from '@site/src/components/RankingList/tiers';
 import { animeList } from '@site/src/data/anime';
 
 const badge = tierBadge('Anime');
@@ -10,7 +10,7 @@ export default function AnimeTierApp({ initialFilter = 'all', hideFilterBar = fa
     <RankingList
       items={animeList}
       filterOptions={TIER_FILTER_OPTIONS}
-      getList={getTierList}
+      getList={getTierListNewestFirst}
       badge={badge}
       searchPlaceholder="搜尋動畫標題或心得..."
       countLabel="收錄作品"
