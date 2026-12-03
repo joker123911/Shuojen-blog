@@ -12,12 +12,43 @@ import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
 const SELECTOR = 'del, s, strike';
 
 function undo(el) {
-  const segs = el.querySelectorAll('.strike-seg');
-  for (const seg of segs) {
+  for (const wbr of el.querySelectorAll('.strike-wbr')) wbr.remove();
+  for (const seg of el.querySelectorAll('.strike-seg')) {
     seg.parentNode.replaceChild(document.createTextNode(seg.textContent), seg);
   }
   el.classList.remove('strike-split');
   el.normalize();
+}
+
+// 量出一個文字節點裡每個字在第幾行，回傳每行的 [起點, 終點)（不含行首尾空白）。
+// Firefox 的 offsetTop 在換行的 inline 裡不可靠，所以用 Range 逐字量。
+function measureLines(node, range) {
+  const v = node.nodeValue;
+  const lines = [];
+  let cur = null;
+  let top = 0;
+  let i = 0;
+  while (i < v.length) {
+    const n = v.codePointAt(i) > 0xffff ? 2 : 1;
+    if (!/\s/.test(v.charAt(i))) {
+      range.setStart(node, i);
+      range.setEnd(node, i + n);
+      const rects = range.getClientRects();
+      let r = null;
+      for (let k = rects.length - 1; k >= 0 && !r; k--) {
+        if (rects[k].width > 0) r = rects[k];
+      }
+      if (r && (!cur || r.top > top + r.height / 2)) {
+        cur = { s: i, e: i + n };
+        lines.push(cur);
+        top = r.top;
+      } else if (cur) {
+        cur.e = i + n;
+      }
+    }
+    i += n;
+  }
+  return lines;
 }
 
 function split(el) {
@@ -29,38 +60,32 @@ function split(el) {
   let t;
   while ((t = walker.nextNode())) if (t.nodeValue.trim()) texts.push(t);
 
+  // 先全部量完再動 DOM，免得拆到一半影響後面的量測
+  const range = document.createRange();
+  const plans = texts.map((node) => [node, measureLines(node, range)]);
+
   el.classList.add('strike-split');
-  texts.forEach((node) => {
-    // 先拆成單字 span 量出每個字在哪一行
+  plans.forEach(([node, lines]) => {
+    const v = node.nodeValue;
     const frag = document.createDocumentFragment();
-    const spans = Array.from(node.nodeValue).map((c) => {
-      const s = document.createElement('span');
-      s.textContent = c;
-      frag.appendChild(s);
-      return s;
-    });
-    node.parentNode.replaceChild(frag, node);
-
-    const lines = [];
-    let cur = null;
-    let top = 0;
-    spans.forEach((s) => {
-      if (!cur || s.offsetTop > top + s.offsetHeight / 2) {
-        cur = [];
-        lines.push(cur);
-        top = s.offsetTop;
+    let pos = 0;
+    lines.forEach((l) => {
+      if (l.s > pos) {
+        frag.appendChild(document.createTextNode(v.slice(pos, l.s)));
+      } else if (pos) {
+        // 兩段之間沒有空白（例如中文），補一個換行點讓瀏覽器照樣能在這裡折行
+        const wbr = document.createElement('wbr');
+        wbr.className = 'strike-wbr';
+        frag.appendChild(wbr);
       }
-      cur.push(s);
-    });
-
-    // 同一行的字合併回一個 .strike-seg
-    lines.forEach((line) => {
       const seg = document.createElement('span');
       seg.className = 'strike-seg';
-      seg.textContent = line.map((s) => s.textContent).join('');
-      line[0].parentNode.insertBefore(seg, line[0]);
-      line.forEach((s) => s.remove());
+      seg.textContent = v.slice(l.s, l.e);
+      frag.appendChild(seg);
+      pos = l.e;
     });
+    if (pos < v.length) frag.appendChild(document.createTextNode(v.slice(pos)));
+    node.parentNode.replaceChild(frag, node);
   });
 }
 
