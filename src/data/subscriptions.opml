@@ -2,10 +2,11 @@
 <opml xmlns:frss="https://freshrss.org/opml" version="2.0">
   <head>
     <title>FreshRSS</title>
-    <dateCreated>Sun, 29 Nov 2026 17:47:19 +0800</dateCreated>
+    <dateCreated>Thu, 03 Dec 2026 14:22:38 +0800</dateCreated>
   </head>
   <body>
     <outline text="Blogger">
+      <outline text="4THINK | 為自主思考而閲讀" type="rss" xmlUrl="https://4think.blog/rss/" htmlUrl="https://4think.blog/" description="4THINK 是 Roxas 楊大輝的知識部落格，深度解讀好書與思維方法，主題包括深度學習、深度思考、心理學與理性決策。"/>
       <outline text="13 的部落格" type="rss" xmlUrl="https://www.yishantsai.com/index.xml" htmlUrl="http://www.yishantsai.com/" description="Recent content on 13 的部落格"/>
       <outline text="Andy's Gamma" type="rss" xmlUrl="https://blog.andy-hu.com/feed/?type=rss" htmlUrl="https://blog.andy-hu.com/" description="Life is Long Gamma!"/>
       <outline text="Aster" type="rss" xmlUrl="https://gooseboop.com/index.xml" htmlUrl="https://gooseboop.com/" description="Recent content on Aster"/>
@@ -63,7 +64,9 @@
       <outline text="Sheracaolity" type="rss" xmlUrl="https://sheracaolity.ghost.io/rss/" htmlUrl="https://sheracaolity.ghost.io/" description="凡是自然捲的傢伙都是好人"/>
       <outline text="Skychoapth." type="rss" xmlUrl="https://skyhong.tw/rss/" htmlUrl="https://skyhong.tw/" description="Sky Hong 洪軾凱, a psychopath fallen from the sky. Blogging, backlogging, and exploring things that interest me."/>
       <outline text="StoryinSpirit - 遊樂靈的和平發源地" type="rss" xmlUrl="https://storyinspirit.com/blog/rss.xml" htmlUrl="https://storyinspirit.com/blog" description="分享扭轉世界景氣的核心"/>
+      <outline text="Taxodium" type="rss" xmlUrl="https://taxodium.ink/rss.xml" htmlUrl="https://taxodium.ink/" description="That the powerful play goes on, and you may contribute a verse."/>
       <outline text="Those aren't written down are meant to be forgotten" type="rss" xmlUrl="https://blog.wei-lee.me/feeds/all.atom.xml" htmlUrl="https://blog.wei-lee.me/" description="開源、技術、閱讀，以及日常"/>
+      <outline text="Ting Blog" type="rss" xmlUrl="https://aa10200809-svg.github.io/blog/rss.xml" htmlUrl="https://aa10200809-svg.github.io/blog" description="關於音樂、生活與技術的隨筆"/>
       <outline text="Tobi Asai's blog" type="rss" xmlUrl="https://asai.bearblog.dev/feed/" htmlUrl="https://asai.bearblog.dev/" description="歡迎來到Tobi Asai的部落格，這裡是我發廢文的地方。..."/>
       <outline text="Tommy's blog｜Tommy 的部落格" type="rss" xmlUrl="https://calke.bearblog.dev/feed/" htmlUrl="https://calke.bearblog.dev/" description="哈囉我是 Tommy，歡迎來到我的部落格！&#13;&#10;&#13;&#10;你可以去看看我的YT頻道&#13;&#10;&#13;&#10;一個國中生(國一)創的簡單部落格。&#13;&#10;&#13;&#10;目前的目標在這裡，隨時更新&#13;&#10;&#13;&#10;目前階段：日更(盡量啦)&#13;&#10;&#13;&#10;🛜RSS&#13;&#10;&#13;&#10;..."/>
       <outline text="TzuChun.Blog 全站 RSS Feed" type="rss" xmlUrl="https://tzuchun.com/rss.xml" htmlUrl="https://tzuchun.com/" description="undefined"/>
@@ -104,6 +107,7 @@
       <outline text="蛋餅的競程隨筆" type="rss" xmlUrl="https://omeletwithoutegg.github.io/index.xml" htmlUrl="https://omeletwithoutegg.github.io/" description="Recent content on 蛋餅的競程隨筆"/>
       <outline text="蟬噪林愈靜" type="rss" xmlUrl="https://blog.linyuchin.com/feed/" htmlUrl="https://blog.linyuchin.com/" description="早安 (•ᴗ•)/&#13;&#10;&#13;&#10;這是林育瑨的 blog。&#13;&#10;&#13;&#10;減少使用主流社群網站幾年後，我選擇在這裡留下一些自己想留下的數位足跡。主要是一些生活觀察和想法，希望以後的自己看到會覺得有趣。&#13;&#10;使用說明&#13;&#10;用你最喜歡的裝置[^1] 閱讀此網站&#13;&#10;把這個網站存起來，或把這個網站加入 RSS 訂閱（怎麼做）&#13;&#10;如果讀完文章..."/>
       <outline text="西瓜生長日記 🍉" type="rss" xmlUrl="https://watermelon.bearblog.dev/feed/" htmlUrl="https://watermelon.bearblog.dev/" description="Melon’s blog..."/>
+      <outline text="這裡很多字" type="rss" xmlUrl="https://duajj.me/writing/rss.xml" htmlUrl="https://duajj.me/" description="寫一些我，和我以外的。"/>
       <outline text="達二的基地" type="rss" xmlUrl="https://da2base.com/feed/" htmlUrl="https://da2base.com/"/>
       <outline text="鍵盤美食家週記" type="rss" xmlUrl="https://roakuo.com/feed" htmlUrl="https://roakuo.com/" description="關於Hi-Fi音響、美食、旅行與攝影"/>
       <outline text="鏡想的頭腦反射" type="rss" xmlUrl="https://johnworker.bearblog.dev/feed/" htmlUrl="https://johnworker.bearblog.dev/" description="&lt;marquee&gt;這裡是鏡想的部落格  歡迎你的到來&lt;/marquee&gt;&#13;&#10;關於我的部落格：&#13;&#10;嗨，我是鏡想，平時在國營事業上班做職安衛管理，下班時則是一名業餘小說家，另外也喜歡讀書、玩魔術與花式切牌以及研究心理學。&#13;&#10;&#13;&#10;這裡是本人發布小說和故事以外的讀書筆記、靈感發想或隨言隨語的地方。如果這裡有甚麼內容，能讓..."/>
@@ -148,6 +152,7 @@
       <outline text="RayrrrrrR" type="rss" xmlUrl="https://rayrrrrrrr.bearblog.dev/feed/" htmlUrl="https://rayrrrrrrr.bearblog.dev/" description="在這個宏大宇宙中，如果有人碰巧遇上了我這顆漂流在太空的探測器，&#13;&#10;想向我發射訊號的話，請寄到此信箱: ruidewang546@gmail.com (我不定時會看)..."/>
       <outline text="Shuyu Pixelart" type="rss" xmlUrl="https://shuyulin1127.com/feed/" htmlUrl="https://shuyulin1127.com/" description="這是 Shuyu 的 Bear Blog&#13;&#10;&#13;&#10;&#13;&#10;kusudamered224&#13;&#10;&#13;&#10;&#13;&#10;這是本站的 RSS&#13;&#10;&#13;&#10;&#13;&#10;&lt;br&gt;&#13;&#10;最新文章&#13;&#10;{{ posts|limit:3 }}&#13;&#10;&#13;&#10;&lt;br&gt;&#13;&#10;&#13;&#10;shuyuart_88x31&#13;&#10;shuyulin1127_88x31&#13;&#10;shuyuicons_88x31&#13;..."/>
       <outline text="So!azy" type="rss" xmlUrl="https://blog.solazy.me/feed/" htmlUrl="https://blog.solazy.me/" description="Just a Lazy Sol..."/>
+      <outline text="susushare.com" type="rss" xmlUrl="https://susushare.com/feed/" htmlUrl="https://susushare.com/"/>
       <outline text="Tian-Yan's Blog" type="rss" xmlUrl="https://tianyanfeng.blog/feed/" htmlUrl="https://tianyanfeng.blog/" description="Less is more..."/>
       <outline text="Timo's blog" type="rss" xmlUrl="https://timoblog.com/rss.xml" htmlUrl="https://timoblog.com/" description="Recent content in Home on Timo"/>
       <outline text="tux24 的個人網站" type="rss" xmlUrl="https://tux24.xyz/index.xml" htmlUrl="https://tux24.xyz/" description="tux24 的個人網站"/>
