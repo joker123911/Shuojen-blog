@@ -57,6 +57,9 @@ const config = {
     },
   },
 
+  // 刪除線跨行修正：每次換頁後把折行的 <del> 拆成一行一段
+  clientModules: ['./src/clientModules/strikeSplit.js'],
+
   scripts: [
     // Turnstile 只在留言表單出現時由 src/components/Guestbook/TurnstileWidget.js 按需載入
   ],
