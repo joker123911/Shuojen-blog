@@ -44,7 +44,8 @@ const config = {
   favicon: 'img/favicon.ico',
   future: {
     v4: true,
-    faster: {
+    // Android（Termux）沒有 @docusaurus/faster 的原生套件，在手機上改用一般建置
+    faster: process.platform === 'android' ? false : {
       swcJsLoader: true,
       swcJsMinimizer: true,
       swcHtmlMinimizer: true,
