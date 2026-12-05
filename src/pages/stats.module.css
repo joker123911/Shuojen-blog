@@ -1,0 +1,108 @@
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 1.5rem 0;
+}
+
+.tile {
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.tileLabel {
+  font-size: 13px;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.tileValue {
+  font-size: 26px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+.controls {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 0.75rem;
+}
+
+.readout {
+  min-height: 1.6em;
+  font-size: 14px;
+  color: var(--ifm-color-emphasis-800);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 220px;
+  padding-top: 8px;
+  border-bottom: 1px solid var(--ifm-color-emphasis-300);
+}
+
+/* 水平格線：很淡，不搶長條 */
+.gridline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed var(--ifm-color-emphasis-200);
+  pointer-events: none;
+}
+
+.gridLabel {
+  position: absolute;
+  right: 0;
+  transform: translateY(-100%);
+  font-size: 11px;
+  color: var(--ifm-color-emphasis-600);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 每根長條的感應區是整個欄位高度，比長條本身好點 */
+.col {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  cursor: default;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+.bar {
+  width: 100%;
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+  background: var(--ifm-color-primary);
+  opacity: 0.85;
+}
+
+.col:hover .bar,
+.col:focus-visible .bar,
+.active .bar {
+  opacity: 1;
+  background: var(--ifm-color-primary-darker);
+}
+
+.partial .bar {
+  opacity: 0.4;
+}
+
+.axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ifm-color-emphasis-600);
+  margin-top: 4px;
+}
+
+.table {
+  font-variant-numeric: tabular-nums;
+}

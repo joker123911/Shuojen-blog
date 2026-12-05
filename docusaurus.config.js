@@ -413,6 +413,17 @@ const config = {
           }, 
           {to: '/blogroll', label: '部落卷', position: 'left'},
           {to: '/guestbook', label: '留言板', position: 'left'},
+          // 站長入口：只有存了站長金鑰的瀏覽器看得到（<html data-site-admin>，見 custom.css 的 .navbar-admin）
+          {
+            type: 'dropdown',
+            label: '站長',
+            position: 'right',
+            className: 'navbar-admin',
+            items: [
+              {to: '/drafts', label: '草稿'},
+              {to: '/stats', label: '瀏覽數'},
+            ],
+          },
           // RSS 訂閱：右側最後一項，會排在日夜開關左邊
           {
             type: 'dropdown',

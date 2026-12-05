@@ -418,6 +418,12 @@ input[type="search"]::-webkit-search-results-decoration {
   font-size: 0.85rem;
 }
 
+/* ===== 導覽列「站長」選單：只有存了站長金鑰的瀏覽器看得到（data-site-admin 由 draft-index 外掛的 <head> script 設定） ===== */
+html:not([data-site-admin]) .navbar__item.dropdown:has(> .navbar-admin),
+html:not([data-site-admin]) .navbar-sidebar .menu__list-item:has(.navbar-admin) {
+  display: none;
+}
+
 /* ===== 導覽列 RSS（日夜開關左邊）：桌機與手機都只顯示圖示 ===== */
 .navbar-rss {
   display: inline-flex;
