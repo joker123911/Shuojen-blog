@@ -5,8 +5,8 @@
 // 確認 commit 訊息後，由 scripts/lib/publish-stamp.js 替新文章補上 rss_date（上線時間）。
 //
 // 用法：
-//   npm run push         檢查 → 完整建置 → 提交 → 推送
-//   npm run push:fast    跳過建置（只做檢查與資料生成）
+//   npm run push         檢查 → 資料生成 → 提交 → 推送（不做本機建置，交給 Cloudflare）
+//   npm run push:full    多跑一次本機完整建置，改了 src/ 程式時用
 //   node scripts/push.js -m "訊息"   直接指定 commit 訊息
 const fs = require('fs');
 const { spawnSync } = require('child_process');
