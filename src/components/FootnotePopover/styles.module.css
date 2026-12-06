@@ -3,7 +3,9 @@
   --fn-border: rgba(0, 0, 0, 0.08);
   position: absolute;
   z-index: 300;
-  width: min(420px, calc(100vw - 24px));
+  /* 寬度跟著內容走，長註腳才換行，最多 420px */
+  width: max-content;
+  max-width: min(420px, calc(100vw - 24px));
   padding: 1rem 1.25rem;
   background: var(--fn-bg);
   color: var(--ifm-font-color-base);
