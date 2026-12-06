@@ -2,7 +2,7 @@
 <opml xmlns:frss="https://freshrss.org/opml" version="2.0">
   <head>
     <title>FreshRSS</title>
-    <dateCreated>Thu, 03 Dec 2026 22:01:56 +0800</dateCreated>
+    <dateCreated>Mon, 07 Dec 2026 01:57:22 +0800</dateCreated>
   </head>
   <body>
     <outline text="Blogger">
@@ -26,6 +26,7 @@
       <outline text="Fang Stuff" type="rss" xmlUrl="https://fangstuff.com/index.xml" htmlUrl="https://fangstuff.com/" description="Recent content on Fang Stuff"/>
       <outline text="Feed Me, Haruo" type="rss" xmlUrl="https://haruowang.vercel.app/rss.xml" htmlUrl="https://haruowang.vercel.app/" description="Digital Garden of Haruo Wang"/>
       <outline text="Fengc's Blog" type="rss" xmlUrl="https://rssweball.top/feed/afaf2a3c-e11a-4783-a358-9e2d20d76a69.xml" htmlUrl="https://fengcblog.880200.xyz/" description="Fengc's Photography Blog"/>
+      <outline text="Gou's Blog Blog" type="rss" xmlUrl="https://gou935.blog/blog/rss.xml" htmlUrl="https://gou935.blog/blog/" description="Gou's Blog Blog"/>
       <outline text="HachiZen Blog" type="rss" xmlUrl="https://hachizen.blog/blog/rss.xml" htmlUrl="https://hachizen-blog.vercel.app/blog" description="HachiZen Blog"/>
       <outline text="Harry Chung" type="rss" xmlUrl="https://harrychung.com/rss.xml" htmlUrl="https://harrychung.com/" description="Stories without an expiration date."/>
       <outline text="Hellen Murmur" type="rss" xmlUrl="https://hellenmurmur.bearblog.dev/feed/" htmlUrl="https://hellenmurmur.bearblog.dev/" description="This is Hellen's space where she can shout out loud...."/>
@@ -60,6 +61,7 @@
       <outline text="PuuBlog" type="rss" xmlUrl="https://blog.mounpainter.com/posts_feed" htmlUrl="https://blog.mounpainter.com/"/>
       <outline text="RayShine 的部落格" type="rss" xmlUrl="https://www.rayshineart.com/zh/blog/rss.xml" htmlUrl="https://www.rayshineart.com/zh/blog" description="創作者 / 程式設計師"/>
       <outline text="Ricky 的生活記事本" type="rss" xmlUrl="https://rickyblog.bearblog.dev/feed/" htmlUrl="https://rickyblog.bearblog.dev/" description="分享一些思考和生活方法，或者一些你可能也會喜歡的音樂和文字。&#13;&#10;&#13;&#10;如果你現在剛好感覺很糟，可以在我的自救箱裡翻翻。這裡則有一些我喜歡的音樂、書之類的東西。&#13;&#10;&#13;&#10;這是我的 RSS[^1]: https://rickyblog.bearblog.dev/feed/&#13;&#10;&#10;然後這是我開始寫 Blog 的原因：&#13;&#10;資訊..." frss:unicityCriteria="sha1:link_published"/>
+      <outline text="Sebastian.tw Blog" type="rss" xmlUrl="https://sebastian.tw/blog/rss.xml" htmlUrl="https://sebastian.tw/blog" description="Sebastian.tw Blog"/>
       <outline text="Shen Jing Blog" type="rss" xmlUrl="https://shenjing.me/blog/rss.xml" htmlUrl="https://shen-jing.github.io/blog" description="Shen Jing Blog"/>
       <outline text="Sheracaolity" type="rss" xmlUrl="https://sheracaolity.ghost.io/rss/" htmlUrl="https://sheracaolity.ghost.io/" description="凡是自然捲的傢伙都是好人"/>
       <outline text="Skychoapth." type="rss" xmlUrl="https://skyhong.tw/rss/" htmlUrl="https://skyhong.tw/" description="Sky Hong 洪軾凱, a psychopath fallen from the sky. Blogging, backlogging, and exploring things that interest me."/>
@@ -102,6 +104,7 @@
       <outline text="皆米的記事本" type="rss" xmlUrl="https://jai33snotes.com/feed/" htmlUrl="https://jai33snotes.com/" description="ت Jaime’s Notes"/>
       <outline text="綠橄欖筆記" type="rss" xmlUrl="https://oliveassignment.xyz/rss.xml" htmlUrl="https://oliveassignment.xyz/" description="Hi 我是 YC！正努力在所剩不多的下班時間，探索一些「不實用」的有趣事物，讓生活沒那麼枯燥。&#13;&#10;&#13;&#10;分享我喜愛、受啟發的內容，是探索樂趣時，路上留下的麵包屑。&#13;&#10;&#13;&#10;有任何想法歡迎來信：green.olive.assignment@gmail.com..."/>
       <outline text="羊大的部落格" type="rss" xmlUrl="https://blog.lamb.tw/atom.xml" htmlUrl="http://blog.lamb.tw/" description="一個名為羊大的視障者架設的部落格，記錄著生活瑣事，和可能不曾跟別人說過的小秘密"/>
+      <outline text="羊毛的可愛小窩" type="rss" xmlUrl="https://yomo-kawaii.idv.tw/rss2.xml" htmlUrl="https://yomo-kawaii.idv.tw/" description=".w."/>
       <outline text="范剛哲的部落格" type="rss" xmlUrl="https://fgzblog.com/zh-tw/index.xml" htmlUrl="https://fgzblog.com/zh-tw/" description="Recent content on 范剛哲的部落格"/>
       <outline text="蘇果的部落格" type="rss" xmlUrl="https://soogoino.com/index.xml" htmlUrl="https://soogoino.com/" description="Recent content on 蘇果的部落格"/>
       <outline text="蛋餅的競程隨筆" type="rss" xmlUrl="https://omeletwithoutegg.github.io/index.xml" htmlUrl="https://omeletwithoutegg.github.io/" description="Recent content on 蛋餅的競程隨筆"/>
@@ -114,7 +117,7 @@
       <outline text="閱讀前哨站" type="rss" xmlUrl="https://readingoutpost.com/feed/" htmlUrl="https://readingoutpost.com/" description="Reading Outpost"/>
       <outline text="阿標 ilovemovie" type="rss" xmlUrl="https://ilovemovie.pika.page/posts_feed" htmlUrl="https://ilovemovie.pika.page/"/>
       <outline text="陳依琳 YI-LIN CHEN" type="rss" xmlUrl="https://im1010ioio.dev/rss.xml" htmlUrl="https://im1010ioio.dev/" description="A simple theme for personal blog sites, created for Astro framework"/>
-      <outline text="陳彥宇的部落格" type="rss" xmlUrl="https://polaris2o19.com/rss.xml" htmlUrl="https://www.polaris2o19.com/" description="在人工智慧產出內容的時代筆耕"/>
+      <outline text="陳彥宇的部落格" type="rss" xmlUrl="https://www.polaris2o19.com/rss.xml" htmlUrl="https://www.polaris2o19.com/" description="在人工智慧產出內容的時代筆耕"/>
       <outline text="雪榕 From Taiwan" type="rss" xmlUrl="https://srfromtaiwan.bearblog.dev/feed/" htmlUrl="https://srfromtaiwan.bearblog.dev/" description="Shue-Rong | Born in Taiwan. Shaped by Edinburgh, Frankfurt, Tokyo. Living on stage.&#13;&#10;喜歡彈琴跟漂泊的喜劇女子📍🇹🇼🏴󠁧󠁢󠁳󠁣󠁴󠁿🇩🇪🇯🇵..."/>
       <outline text="點擊此處返回首頁" type="rss" xmlUrl="https://togetoge.cc/feed.xml" htmlUrl="https://togetoge.cc/"/>
       <outline text="１１０號道路" type="rss" xmlUrl="https://route110.blog/index.xml" htmlUrl="https://route110.blog/" description="Recent content on １１０號道路"/>
@@ -142,6 +145,7 @@
       <outline text="Jaron Writes. Blog" type="rss" xmlUrl="https://jaron.tw/blog/rss.xml" htmlUrl="https://www.jaron.tw/blog/" description="Jaron Writes. Blog"/>
       <outline text="KevinOwO" type="rss" xmlUrl="https://kevinowo.com/feed.xml" htmlUrl="https://kevinowo.com/" description="OwO"/>
       <outline text="Leaftechblog" type="rss" xmlUrl="https://blog.xn--i2rt58ao7w.com/rss.xml" htmlUrl="https://www.leaftechblog.cloudns.biz/" description="Leaftechblog"/>
+      <outline text="LemonJ.Blog Blog" type="rss" xmlUrl="https://lemonj.blog/blog/rss.xml" htmlUrl="https://lemonj.blog/blog" description="LemonJ.Blog Blog"/>
       <outline text="LQ7的創作與想像" type="rss" xmlUrl="https://lq7.tw/index.xml" htmlUrl="https://lq7.tw/" description="Recent content on LQ7的創作與想像"/>
       <outline text="ltlnx 的網誌" type="rss" xmlUrl="https://ltlnx.tw/rssfeed.xml" description="All pages on the blog of ltlnx"/>
       <outline text="Noa's Blog" type="rss" xmlUrl="https://noa.bearblog.dev/feed/" htmlUrl="https://noa.bearblog.dev/" description="用來記錄腦袋裡飛來飛去的小想法。\&#13;&#10;至少週更、至多日更。&#13;&#10;&#13;&#10;這個是我的RSS。\&#13;&#10;這篇文章是開始寫的原因。&#13;&#10;&#13;&#10;加了未來碎念的文章們：&#13;&#10; 〈段考完〉&#13;&#10; 〈無奈出門〉&#13;&#10; 〈第一次 pixelart〉&#13;&#10; 〈黃麗群！！〉&#13;&#10; 〈畫畫作品集〉&#13;&#10; 〈腦袋好吵〉&#13;&#10; 〈美術課〉&#13;&#10; 〈日常的英文〉&#13;&#10; 〈..."/>

@@ -155,9 +155,16 @@ export default function Stats() {
   };
 
   const firstDay = data?.days[0]?.day;
+  // 已有紀錄的天數；範圍按鈕只留「會比上一個範圍多看到資料」的，資料不夠時切換沒有差別
+  const recordedDays = useMemo(
+    () => (data ? fillDays(data.days, data.today, 366).length : 0),
+    [data]
+  );
+  const ranges = RANGES.filter((r, i) => i === 0 || RANGES[i - 1] < recordedDays);
+  const effectiveRange = ranges.includes(range) ? range : ranges[ranges.length - 1];
   const days = useMemo(
-    () => (data ? fillDays(data.days, data.today, range) : []),
-    [data, range]
+    () => (data ? fillDays(data.days, data.today, effectiveRange) : []),
+    [data, effectiveRange]
   );
 
   // 摘要只算完整的日子（排除今天和開始記錄的第一天）
@@ -214,18 +221,21 @@ export default function Stats() {
               </div>
             </div>
 
-            <div className={styles.controls} role="group" aria-label="時間範圍">
-              {RANGES.map((r) => (
-                <button
-                  key={r}
-                  type="button"
-                  className={`button button--sm ${r === range ? 'button--primary' : 'button--secondary'}`}
-                  onClick={() => setRange(r)}
-                >
-                  {r} 天
-                </button>
-              ))}
-            </div>
+            {ranges.length > 1 && (
+              <div className={styles.controls} role="group" aria-label="時間範圍">
+                {ranges.map((r) => (
+                  <button
+                    key={r}
+                    type="button"
+                    className={`button button--sm ${r === effectiveRange ? 'button--primary' : 'button--secondary'}`}
+                    aria-pressed={r === effectiveRange}
+                    onClick={() => setRange(r)}
+                  >
+                    {r} 天
+                  </button>
+                ))}
+              </div>
+            )}
 
             <DailyChart days={days} today={data.today} firstDay={firstDay} />
 
