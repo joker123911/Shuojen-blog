@@ -27,7 +27,7 @@ import BirthdayAnimation from '@site/src/components/BirthdayAnimation/BirthdayAn
 恭喜格友[ ikuka ](https://ikuka.blog/blog/)搬家成功！一起成為 Docusaurus 的一份子！（[老梗新用](/blog/2026/07/30/ichigo-ichie#%E7%B6%B2%E5%8F%8B%E9%96%93%E7%9A%84%E4%B8%80%E6%9C%9F%E4%B8%80%E6%9C%83)）
 
 <BirthdayAnimation 
-  text="恭喜喬遷之喜！" 
+  text="恭祝喬遷之喜！" 
   message="祝新部落格使用順利，耶嘿" 
   showInput={false} 
 />
