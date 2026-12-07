@@ -545,19 +545,19 @@
     "filename": "動力火車 - 背叛情歌.jpg"
   },
   {
-    "artist": "吕士軒",
-    "album": "好聲豪氣",
-    "filename": "吕士軒 - 好聲豪氣.jpg"
-  },
-  {
-    "artist": "吕士軒",
-    "album": "市井小明",
-    "filename": "吕士軒 - 市井小明.jpg"
-  },
-  {
     "artist": "吳克群",
     "album": "將軍令",
     "filename": "吳克群 - 將軍令.jpg"
+  },
+  {
+    "artist": "呂士軒",
+    "album": "好聲豪氣",
+    "filename": "呂士軒 - 好聲豪氣.jpg"
+  },
+  {
+    "artist": "呂士軒",
+    "album": "市井小明",
+    "filename": "呂士軒 - 市井小明.jpg"
   },
   {
     "artist": "周杰倫",
@@ -728,6 +728,16 @@
     "artist": "李宗盛",
     "album": "生命中的精靈",
     "filename": "李宗盛 - 生命中的精靈.jpg"
+  },
+  {
+    "artist": "李權哲",
+    "album": "愛情一陣風",
+    "filename": "李權哲 - 愛情一陣風.jpg"
+  },
+  {
+    "artist": "李權哲",
+    "album": "醒著不醉 Stay Sober",
+    "filename": "李權哲 - 醒著不醉 Stay Sober.jpg"
   },
   {
     "artist": "林俊傑",
@@ -986,6 +996,11 @@
   },
   {
     "artist": "蛋堡",
+    "album": "Single",
+    "filename": "蛋堡 - Single.jpg"
+  },
+  {
+    "artist": "蛋堡",
     "album": "Winter Sweet",
     "filename": "蛋堡 - Winter Sweet.jpg"
   },
@@ -1023,6 +1038,11 @@
     "artist": "許茹芸",
     "album": "北緯66度",
     "filename": "許茹芸 - 北緯66度.jpg"
+  },
+  {
+    "artist": "趙翊帆",
+    "album": "ZHAOYIFAN - LUNARFACE Full Album",
+    "filename": "趙翊帆 - ZHAOYIFAN - LUNARFACE Full Album.jpg"
   },
   {
     "artist": "陳奕迅",

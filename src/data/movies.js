@@ -73,6 +73,7 @@ export const westernMovies = [
   { title: "飛躍奇蹟", score: 8.1, note: "英國跳台滑雪選手 Eddie 的奮鬥電影，刺激好看", poster: "./img/movie/飛躍奇蹟.webp", tags: ["2016", "運動", "傳記"] },
   { title: "變人", score: 8.1, note: "羅賓威廉斯的經典電影，溫馨感人的科幻愛情電影", poster: "./img/movie/變人.webp", tags: ["1999", "科幻", "愛情", "經典"] },
   { title: "F1", score: 8.1, note: "小布的賽車爽片，畫面美，流暢過癮", poster: "./img/movie/F1.webp", tags: ["2025", "動作"] },
+  { title: "年少時代", score: 8.1, note: "經歷12年拍攝的電影，很有意思，好看的家庭成長之旅", poster: "./img/movie/年少時代.webp", tags: ["2014", "劇情"] },
   { title: "樂來越愛你", score: 8.0, note: "音樂太出色，我很喜歡的一部愛情電影", poster: "./img/movie/樂來越愛你.webp", tags: ["2016", "愛情"] },
   { title: "卡特教頭", score: 8.0, note: "經典的勵志片，會對人生充滿力量", poster: "./img/movie/卡特教頭.webp", tags: ["2005", "運動", "勵志", "傳記"] },
   { title: "野生狂廚", score: 8.0, note: "很棒的一部廚師傳記片，一點荒唐加上一點感動的成長故事", poster: "./img/movie/野生狂廚.webp", tags: ["2026", "傳記"] },
