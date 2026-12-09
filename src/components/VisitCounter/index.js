@@ -7,7 +7,8 @@ import styles from './styles.module.css';
 const VISITS_URL = `${commentsConfig.apiUrl}/visits`;
 const COUNTED_KEY = 'site_visit_counted';
 // 只有正式網域才加一；本機 npm start / serve 只讀數字
-const COUNTED_HOSTS = ['shuojen.com', 'www.shuojen.com', 'shuojen.site', 'www.shuojen.site'];
+// （每頁瀏覽數 src/clientModules/pageViews.js 也用這份清單）
+export const COUNTED_HOSTS = ['shuojen.com', 'www.shuojen.com', 'shuojen.site', 'www.shuojen.site'];
 
 // 同一個分頁（session）只算一次；之後換頁、重新整理只讀數字不加一
 function alreadyCounted() {

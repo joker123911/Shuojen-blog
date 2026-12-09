@@ -59,7 +59,8 @@ const config = {
   },
 
   // 刪除線跨行修正：每次換頁後把折行的 <del> 拆成一行一段
-  clientModules: ['./src/clientModules/strikeSplit.js'],
+  // 每頁瀏覽數：每次換頁後回報給 Worker（/stats 的頁面分佈）
+  clientModules: ['./src/clientModules/strikeSplit.js', './src/clientModules/pageViews.js'],
 
   scripts: [
     // Turnstile 只在留言表單出現時由 src/components/Guestbook/TurnstileWidget.js 按需載入

@@ -70,7 +70,7 @@
   height: 100%;
   display: flex;
   align-items: flex-end;
-  cursor: default;
+  cursor: pointer;
   background: none;
   border: 0;
   padding: 0;
@@ -93,6 +93,78 @@
 
 .partial .bar {
   opacity: 0.4;
+}
+
+/* 點選的那天：用文字色畫實心，深淺模式都跟其他長條對比明顯，滑走也不會消失 */
+.selected .bar,
+.selected.partial .bar,
+.selected:hover .bar {
+  opacity: 1;
+  background: var(--ifm-font-color-base);
+}
+
+/* --- 頁面分佈 --- */
+.pages {
+  margin: 2rem 0 1.5rem;
+}
+
+.pagesTitle {
+  font-size: 1.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.pagesNote {
+  font-size: 13px;
+  color: var(--ifm-color-emphasis-700);
+  margin-bottom: 0.5rem;
+}
+
+.pageTable {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+
+.pageTable th,
+.pageTable td {
+  padding: 6px 10px;
+  text-align: left;
+}
+
+.pageTable th:nth-child(2),
+.pageTable th:nth-child(3) {
+  width: 5.5em;
+}
+
+.pageTable .num {
+  text-align: right;
+}
+
+/* 路徑後面墊一條淡色長條，長度是跟第一名比的相對量 */
+.pathCell {
+  position: relative;
+  overflow: hidden;
+}
+
+.pathBar {
+  position: absolute;
+  left: 0;
+  top: 3px;
+  bottom: 3px;
+  border-radius: 3px;
+  background: var(--ifm-color-primary);
+  opacity: 0.14;
+  pointer-events: none;
+}
+
+.pathLink {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .axis {

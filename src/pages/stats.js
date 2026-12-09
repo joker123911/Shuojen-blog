@@ -51,10 +51,10 @@ function niceMax(value) {
   return Math.ceil(value / step) * step;
 }
 
-function DailyChart({ days, today, firstDay }) {
+function DailyChart({ days, today, firstDay, selectedDay, onSelect }) {
   const [active, setActive] = useState(null);
   const max = niceMax(Math.max(...days.map((d) => d.count), 1));
-  const shown = active ?? days[days.length - 1];
+  const shown = active ?? days.find((d) => d.day === selectedDay) ?? days[days.length - 1];
   const isPartial = (day) => day === today || day === firstDay;
 
   return (
@@ -81,9 +81,12 @@ function DailyChart({ days, today, firstDay }) {
             className={[
               styles.col,
               active?.day === d.day ? styles.active : '',
+              selectedDay === d.day ? styles.selected : '',
               isPartial(d.day) ? styles.partial : '',
             ].join(' ')}
             aria-label={`${d.day} ${d.count} 人次`}
+            aria-pressed={selectedDay === d.day}
+            onClick={() => onSelect(selectedDay === d.day ? null : d.day)}
             onMouseEnter={() => setActive(d)}
             onFocus={() => setActive(d)}
             onBlur={() => setActive(null)}
@@ -100,6 +103,95 @@ function DailyChart({ days, today, firstDay }) {
   );
 }
 
+// 路徑存的是網址編碼過的樣子（中文 slug 會是 %E4...），顯示時解回中文
+function displayPath(path) {
+  try {
+    return decodeURIComponent(path);
+  } catch {
+    return path;
+  }
+}
+
+/**
+ * 頁面分佈：某一天（點長條選的）或目前範圍內，各頁面被看了幾次。
+ * 資料來自 Worker 的 /visits/pages（site_daily_page_views 表），由 src/clientModules/pageViews.js 記錄。
+ */
+function PageBreakdown({ adminKey, from, to, label }) {
+  const [state, setState] = useState({ status: 'loading' });
+
+  useEffect(() => {
+    let alive = true;
+    setState({ status: 'loading' });
+    const qs = new URLSearchParams({ from, to, limit: '100' });
+    fetch(`${commentsConfig.apiUrl}/visits/pages?${qs}`, { headers: { Authorization: adminKey } })
+      .then((res) => {
+        // Worker 還沒更新時，這個路徑會落到「留言列表」或 404，拿不到 pages
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((json) => {
+        if (!alive) return;
+        if (!Array.isArray(json?.pages)) throw new Error('format');
+        setState({ status: 'ok', data: json });
+      })
+      .catch(() => alive && setState({ status: 'error' }));
+    return () => {
+      alive = false;
+    };
+  }, [adminKey, from, to]);
+
+  return (
+    <section className={styles.pages}>
+      <h2 className={styles.pagesTitle}>頁面分佈 · {label}</h2>
+      {state.status === 'loading' && <p>載入中…</p>}
+      {state.status === 'error' && (
+        <p>讀不到頁面分佈。如果剛加上這個功能，要先更新 Worker 並建立 site_daily_page_views 表。</p>
+      )}
+      {state.status === 'ok' && <PageTable data={state.data} />}
+    </section>
+  );
+}
+
+function PageTable({ data }) {
+  const { pages, total, pathCount, firstDay } = data;
+  if (!pages.length) {
+    return <p>{firstDay ? '這段期間沒有頁面紀錄。' : '還沒有頁面紀錄，部署後開始累積。'}</p>;
+  }
+  const top = pages[0].count;
+  return (
+    <>
+      <p className={styles.pagesNote}>
+        共 {fmt(total)} 次、{fmt(pathCount)} 個頁面
+        {pathCount > pages.length && `（列出前 ${pages.length} 名）`}
+        {firstDay && data.from < firstDay && `；頁面紀錄從 ${firstDay} 開始`}
+      </p>
+      <table className={styles.pageTable}>
+        <thead>
+          <tr>
+            <th>頁面</th>
+            <th className={styles.num}>次數</th>
+            <th className={styles.num}>佔比</th>
+          </tr>
+        </thead>
+        <tbody>
+          {pages.map((p) => (
+            <tr key={p.path}>
+              <td className={styles.pathCell}>
+                <span className={styles.pathBar} style={{ width: `${(p.count / top) * 100}%` }} aria-hidden="true" />
+                <a href={p.path} className={styles.pathLink}>
+                  {displayPath(p.path)}
+                </a>
+              </td>
+              <td className={styles.num}>{fmt(p.count)}</td>
+              <td className={styles.num}>{((p.count / total) * 100).toFixed(1)}%</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  );
+}
+
 /**
  * 每日瀏覽數（站長模式）。
  * 資料來自留言 API 的 /visits/daily（Cloudflare Worker + D1 的 site_daily_visits 表），只有帶站長金鑰才拿得到。
@@ -109,6 +201,7 @@ export default function Stats() {
   const [adminKey, setAdminKey] = useState(null);
   const [data, setData] = useState(null);
   const [range, setRange] = useState(30);
+  const [selectedDay, setSelectedDay] = useState(null);
   const [message, setMessage] = useState('');
 
   useEffect(() => {
@@ -166,6 +259,8 @@ export default function Stats() {
     () => (data ? fillDays(data.days, data.today, effectiveRange) : []),
     [data, effectiveRange]
   );
+  // 換範圍後，選的那天可能已經不在圖上了，就當作沒選
+  const activeDay = days.some((d) => d.day === selectedDay) ? selectedDay : null;
 
   // 摘要只算完整的日子（排除今天和開始記錄的第一天）
   const summary = useMemo(() => {
@@ -237,12 +332,27 @@ export default function Stats() {
               </div>
             )}
 
-            <DailyChart days={days} today={data.today} firstDay={firstDay} />
+            <DailyChart
+              days={days}
+              today={data.today}
+              firstDay={firstDay}
+              selectedDay={activeDay}
+              onSelect={setSelectedDay}
+            />
 
             <p style={{ fontSize: 13, marginTop: '1rem', color: 'var(--ifm-color-emphasis-700)' }}>
               每日紀錄從 {firstDay} 開始；淡色長條是不完整的日子（今天、開始記錄的第一天）。
-              同一個瀏覽器分頁只算一次，爬蟲不算。
+              同一個瀏覽器分頁只算一次，爬蟲不算。點長條可以看那一天的頁面分佈，再點一次取消。
             </p>
+
+            {days.length > 0 && (
+              <PageBreakdown
+                adminKey={adminKey}
+                from={activeDay ?? days[0].day}
+                to={activeDay ?? data.today}
+                label={activeDay ?? `近 ${days.length} 天`}
+              />
+            )}
 
             <details>
               <summary>表格</summary>
