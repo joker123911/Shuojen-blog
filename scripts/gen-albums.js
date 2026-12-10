@@ -3,35 +3,30 @@ const path = require('path');
 
 const ROOT_DIR = path.join(__dirname, '..');
 const COVERS_DIR = path.join(ROOT_DIR, 'static/Music_Covers');
-const STATIC_JSON_FILE = path.join(ROOT_DIR, 'static/Music_Covers/albums.json');
 const SRC_JSON_FILE = path.join(ROOT_DIR, 'src/data/albumsData.json');
 
 const IMAGE_EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif']);
 
+// 讀回既有的 albumsData.json，保留手動修正過的歌手、專輯名稱
 function loadExistingAlbums() {
   const map = new Map();
+  if (!fs.existsSync(SRC_JSON_FILE)) return map;
 
-  const candidateFiles = [STATIC_JSON_FILE, SRC_JSON_FILE];
-  for (const jsonPath of candidateFiles) {
-    if (fs.existsSync(jsonPath)) {
-      try {
-        const raw = fs.readFileSync(jsonPath, 'utf8');
-        const list = JSON.parse(raw);
-        if (Array.isArray(list)) {
-          for (const item of list) {
-            if (item && item.filename && !map.has(item.filename)) {
-              map.set(item.filename, {
-                artist: String(item.artist || '').trim(),
-                album: String(item.album || '').trim(),
-                filename: item.filename,
-              });
-            }
-          }
+  try {
+    const list = JSON.parse(fs.readFileSync(SRC_JSON_FILE, 'utf8'));
+    if (Array.isArray(list)) {
+      for (const item of list) {
+        if (item && item.filename && !map.has(item.filename)) {
+          map.set(item.filename, {
+            artist: String(item.artist || '').trim(),
+            album: String(item.album || '').trim(),
+            filename: item.filename,
+          });
         }
-      } catch (err) {
-        console.warn(`[專輯資料] 警告：讀取 ${jsonPath} 失敗：`, err.message);
       }
     }
+  } catch (err) {
+    console.warn(`[專輯資料] 警告：讀取 ${SRC_JSON_FILE} 失敗：`, err.message);
   }
 
   return map;
@@ -103,9 +98,6 @@ function generateAlbumsData() {
   const srcDir = path.dirname(SRC_JSON_FILE);
   if (!fs.existsSync(srcDir)) fs.mkdirSync(srcDir, { recursive: true });
   fs.writeFileSync(SRC_JSON_FILE, formattedJson, 'utf8');
-
-  // 寫入 static/Music_Covers/albums.json（保持兩者一致）
-  fs.writeFileSync(STATIC_JSON_FILE, formattedJson, 'utf8');
 
   console.log(`[專輯資料] 完成：${albumsList.length} 張封面（新增 ${addedCount}、移除 ${deletedCount}）`);
 }

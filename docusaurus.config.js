@@ -62,10 +62,6 @@ const config = {
   // 每頁瀏覽數：每次換頁後回報給 Worker（/stats 的頁面分佈）
   clientModules: ['./src/clientModules/strikeSplit.js', './src/clientModules/pageViews.js'],
 
-  scripts: [
-    // Turnstile 只在留言表單出現時由 src/components/Guestbook/TurnstileWidget.js 按需載入
-  ],
-
   headTags: [
     {
       tagName: 'meta',
@@ -97,9 +93,6 @@ const config = {
   baseUrl: '/',
   // 建議將 trailingSlash 設定為 false，避免產生帶有結尾斜線的重複 URL 或導致 RSS 解析路徑問題
   trailingSlash: false,
-
-  organizationName: 'joker123911',
-  projectName: 'Shuojen-blog',
 
   // 有死連結時直接讓 build 失敗，避免壞連結被部署上線
   onBrokenLinks: 'throw',
@@ -144,8 +137,6 @@ const config = {
         docs: {
           sidebarPath: './sidebars.js',
           beforeDefaultRemarkPlugins: [lazyImages.remarkLazyImages],
-          remarkPlugins: [remarkMath],
-          rehypePlugins: [rehypeKatex],
         },
         blog: false, // 禁用預設 blog 以使用下方的多重 blog 外掛
         theme: {
@@ -287,6 +278,7 @@ const config = {
         blogSidebarTitle: '全部貼文',
         blogSidebarCount: 'ALL',
         archiveBasePath: 'archive',
+        // 數學公式（$…$）只有貼文用到，docs 與 photoblog 沒掛；要在那邊寫公式時再加回去
         remarkPlugins: [remarkMath],
         beforeDefaultRemarkPlugins: [autoMeta.remarkAutoAlt, lazyImages.remarkLazyImages],
         rehypePlugins: [rehypeKatex],
@@ -316,9 +308,7 @@ const config = {
         archiveBasePath: 'photo-archive',
         blogTitle: '攝影集',
         blogDescription: '日常紀錄。',
-        remarkPlugins: [remarkMath],
         beforeDefaultRemarkPlugins: [autoMeta.remarkAutoAlt, lazyImages.remarkLazyImages],
-        rehypePlugins: [rehypeKatex],
         feedOptions: {
           type: 'all',
           title: 'Shuo-jen Photography',

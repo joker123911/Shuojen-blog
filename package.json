@@ -5,7 +5,7 @@
   "scripts": {
     "docusaurus": "docusaurus",
     "check": "node scripts/check-broken-links.js && node scripts/check-typography.js --changed",
-    "test": "node --test scripts/lib/publish-stamp.test.js",
+    "test": "node --test scripts/lib/publish-stamp.test.js scripts/lib/text-fragment-links.test.js",
     "fix": "node scripts/check-typography.js --fix --changed && node scripts/check-broken-links.js --fix",
     "check:text": "node scripts/check-typography.js",
     "check:external": "node scripts/check-external-links.js",
@@ -23,9 +23,7 @@
     "new": "node scripts/new-post.js",
     "gen-chess": "node scripts/gen-chess-eval.js",
     "clear": "docusaurus clear",
-    "serve": "docusaurus serve",
-    "write-translations": "docusaurus write-translations",
-    "write-heading-ids": "docusaurus write-heading-ids"
+    "serve": "docusaurus serve"
   },
   "dependencies": {
     "@docusaurus/core": "^3.10.1",

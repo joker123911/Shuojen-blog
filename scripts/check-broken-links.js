@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { findTextFragmentLinks, rewriteTextFragmentLinks } = require('./lib/text-fragment-links');
 
 const WORKSPACE = path.resolve(__dirname, '..');
 const BLOG_DIR = path.join(WORKSPACE, 'blog');
@@ -10,7 +11,7 @@ const PAGES_DIR = path.join(WORKSPACE, 'src', 'pages');
 const STATIC_DIRS = ['static', 'photoblog'];
 const OWN_DOMAINS = ['shuojen.com', 'www.shuojen.com', 'shuojen.site', 'www.shuojen.site'];
 
-// CLI 參數：支援 --fix 自動修正網域與 localhost 為相對根路徑
+// CLI 參數：支援 --fix 自動修正網域與 localhost 為相對根路徑，並把站內 #:~:text= 的 Markdown 連結改寫成 <a href>
 const args = process.argv.slice(2);
 const AUTO_FIX = args.includes('--fix');
 
@@ -27,6 +28,17 @@ try {
  */
 function maskKeepNewlines(str) {
   return str.replace(/[^\r\n]/g, ' ');
+}
+
+/**
+ * 將 Frontmatter、Fenced Code Blocks (3+ 反引號/波浪號)、Inline Code (支援多反引號) 與註解遮罩為空白，長度不變
+ */
+function maskNonContent(content) {
+  return content
+    .replace(/^\uFEFF?---\r?\n[\s\S]*?\r?\n---/, maskKeepNewlines)
+    .replace(/(`{3,}|~{3,})[\s\S]*?\1/g, maskKeepNewlines)
+    .replace(/(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)/g, (m) => (/\r?\n[ \t]*\r?\n/.test(m) ? m : maskKeepNewlines(m)))
+    .replace(/<!--[\s\S]*?-->|\{\/\*[\s\S]*?\*\/\}/g, maskKeepNewlines);
 }
 
 /**
@@ -481,6 +493,35 @@ allMarkdownFiles.forEach(file => {
     let rawContent = fs.readFileSync(file, 'utf8');
     const relativeFile = path.relative(WORKSPACE, file);
 
+    // 站內「捲到指定文字」連結（#:~:text=）要寫成 <a href>，原因見 scripts/lib/text-fragment-links.js。
+    // 先改寫內容，下面的行號、遮罩與連結驗證都以改寫後的內容為準（改寫後的 <a href> 一樣會被驗證路徑）。
+    let contentChanged = false;
+    const fragmentLinks = findTextFragmentLinks(rawContent, maskNonContent(rawContent), OWN_DOMAINS);
+    for (const link of fragmentLinks) {
+      const tag = `${relativeFile}:${rawContent.slice(0, link.index).split('\n').length}`;
+      if (link.replacement === null) {
+        console.warn(
+          `\x1b[33m警告\x1b[0m ${tag} -> [${link.label}] 是相對路徑的「捲到指定文字」連結，無法自動改寫；請改用 /blog/... 網址並寫成 <a href="網址">文字</a>`
+        );
+        warningCount++;
+      } else if (AUTO_FIX) {
+        console.log(`\x1b[32m已自動修正\x1b[0m ${tag} -> 將 [${link.label}] 改寫成 <a href>（捲到指定文字的站內連結）`);
+        fixedCount++;
+      } else {
+        console.warn(
+          `\x1b[33m警告\x1b[0m ${tag} -> [${link.label}] 是站內「捲到指定文字」連結，Markdown 寫法點了不會捲到文字、建置會報錨點警告，請寫成 <a href> (可加 --fix 自動改寫)`
+        );
+        warningCount++;
+      }
+    }
+    if (AUTO_FIX) {
+      const rewritten = rewriteTextFragmentLinks(rawContent, fragmentLinks);
+      if (rewritten !== rawContent) {
+        rawContent = rewritten;
+        contentChanged = true;
+      }
+    }
+
     // 建立每行起始 index 陣列，用於快速反查行號與欄號
     const lineStarts = [0];
     for (let i = 0; i < rawContent.length; i++) {
@@ -491,12 +532,7 @@ allMarkdownFiles.forEach(file => {
 
     const { data: frontmatterData, rawFrontmatter } = parseFrontMatter(rawContent);
 
-    // 將 Frontmatter、Fenced Code Blocks (3+ 反引號/波浪號)、Inline Code (支援多反引號) 與註解遮罩為空白
-    const maskedContent = rawContent
-      .replace(/^\uFEFF?---\r?\n[\s\S]*?\r?\n---/, maskKeepNewlines)
-      .replace(/(`{3,}|~{3,})[\s\S]*?\1/g, maskKeepNewlines)
-      .replace(/(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)/g, (m) => (/\r?\n[ \t]*\r?\n/.test(m) ? m : maskKeepNewlines(m)))
-      .replace(/<!--[\s\S]*?-->|\{\/\*[\s\S]*?\*\/\}/g, maskKeepNewlines);
+    const maskedContent = maskNonContent(rawContent);
 
     const extractedLinks = [];
 
@@ -742,7 +778,7 @@ allMarkdownFiles.forEach(file => {
       errorCount++;
     });
 
-    if (pendingReplacements.length > 0) {
+    if (pendingReplacements.length > 0 || contentChanged) {
       // 由後往前依精準座標替換，絕不污染程式碼區塊或連結文字
       pendingReplacements
         .sort((a, b) => b.index - a.index)

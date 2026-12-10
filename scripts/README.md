@@ -50,7 +50,7 @@
 >   ```bash
 >   npm run fix
 >   ```
->   一秒自動完成**修正 localhost 連結**與**修復新文章中文排版**！
+>   一秒自動完成**修正 localhost 連結**、**站內「捲到指定文字」連結改寫成 `<a href>`** 與**修復新文章中文排版**！
 
 ---
 
@@ -166,9 +166,11 @@ git checkout -- blog/2012* blog/2013* blog/2014*
 檢查全站內部相對連結、圖片參照、靜態資源路由是否存在，避免出現 404。
 ```bash
 npm run check
-# 或自動修正 localhost 與內部絕對網域為相對路徑：
+# 或自動修正 localhost 與內部絕對網域為相對路徑、改寫站內文字片段連結：
 node scripts/check-broken-links.js --fix
 ```
+
+**站內「捲到指定文字」連結**：在 Chrome 對選取文字按「複製醒目顯示連結」會得到結尾是 `#:~:text=…` 的網址。連到自己網站時要寫成 `<a href="網址">文字</a>`，不能用 `[文字](網址)`：Markdown 連結在站內換頁不會重新載入整頁，點了不會捲到那段文字，建置時 Docusaurus 也會報「broken anchors」警告。直接用 Markdown 寫也沒關係，`npm run check` 會跳警告（不擋推送），`npm run fix` 會自動改寫成 `<a href>` 並去掉 `https://shuojen.com`。外站連結不受影響，維持 Markdown 寫法即可。少見的 `./xxx.md#:~:text=` 相對路徑無法自動改寫，只會提醒。
 
 ### 外部連結死鏈檢查 (`check-external-links.js`)
 檢查文章裡連到別人網站的連結是否還連得到（站內連結請用上面的 `check-broken-links.js`）。需要連網、約 30–90 秒，所以不在 push 流程裡，偶爾手動跑一次即可。**只產生報告，不會修改文章。**
@@ -226,7 +228,7 @@ node scripts/push.js -m "訊息"   # 不跑檢查，直接提交推送
 | `npm run data` | 產生前台所需資料、縮圖與搜尋索引（輸出到 `src/data/generated/`、`static/`） |
 | `npm run gen-chess` | 西洋棋局 evaluation 靜態分析計算 (`scripts/gen-chess-eval.js`) |
 | `node scripts/gen-search-index.js` | 產生搜尋引擎靜態索引檔案 |
-| `node scripts/optimize-images.js` | 圖片批次無損壓縮最佳化 |
+| `node scripts/optimize-images.js` | 把 `blog/` 裡的 JPG/PNG 縮到寬 600px、轉成 WebP（品質 80）並改寫文章連結。**會刪除原圖**，執行前先確認已提交 |
 
 ### 排名清單維護工具（Python，`scripts/rankings/`）
 
@@ -238,6 +240,13 @@ node scripts/push.js -m "訊息"   # 不跑檢查，直接提交推送
 | `rankings/score_adjuster.py` | 以 Elo 兩兩比對調整電影分數（視窗介面，進度存在 `rankings/progress.json`） |
 | `rankings/year.py` | 補齊 `movies.js` 的年份 |
 
-依賴安裝：`pip install -r scripts/requirements.txt`（`score_adjuster.py` 另需系統內建的 tkinter）。
+### 其他手動工具（Python）
+
+| 腳本 | 說明 |
+| :--- | :--- |
+| `blog_tag/main.py` | 視窗化的標籤管理器，列出全站標籤，逐篇檢視、修改 `blog/`、`photoblog/` 文章的 tags |
+| `crop-letterbox.py` | 偵測並裁掉照片上下的 2.39:1 電影黑邊。預設只預演，加 `--execute` 才覆寫檔案；`--dirs` 指定掃描目錄（預設 `photoblog blog`） |
+
+依賴安裝：`pip install -r scripts/requirements.txt`（`score_adjuster.py` 與 `blog_tag/main.py` 另需系統內建的 tkinter）。
 
 > RSS 發佈時間（`rss_date`）由 `npm run push` 自動補上（見上方「推送發布」），原本的手動工具 `sync-build-time.js` 已移除。
