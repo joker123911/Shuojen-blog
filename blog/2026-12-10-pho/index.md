@@ -1,7 +1,8 @@
 ---
 title: '河粉與 Pixel Area'
 tags: ["food","blog"]
-draft: true
+date: 2026-12-10
+rss_date: '2026-12-10T08:29:47+08:00'
 ---
 ## 1.
 看到這篇[台北市河粉必修](https://travlog.wei-lee.me/posts/review/2026/07/pho-tam/)一段時間了。
