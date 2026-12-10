@@ -4,7 +4,7 @@
 // 再呼叫 subscription/export。輸出的 OPML 跟網頁「匯出」的檔案格式相同，
 // 所以 scripts/prepare-data.js 不用改。
 //
-// 需要在專案根目錄的 .env 設定（參考 .env.example）：
+// 需要在專案根目錄的 .env 設定：
 //   FRESHRSS_URL=http://140.238.34.63
 //   FRESHRSS_USER=帳號
 //   FRESHRSS_API_PASSWORD=「設定 → 個人資料 → API 密碼」那一組（不是登入密碼）

@@ -26,10 +26,7 @@ const STAGE_PATHS = [
   'sidebars.js',
   'package.json',
   'package-lock.json',
-  'frontmatter.json',
-  '.frontmatter',
   '.gitignore',
-  '.env.example',
   '.gitattributes',
   '.node-version',
 ];
