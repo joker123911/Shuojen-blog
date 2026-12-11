@@ -281,8 +281,8 @@
 .note {
   font-size: 0.9rem;
   line-height: 1.6;
-  color: var(--ifm-font-color-base);
-  opacity: 0.8;
+  /* 用顏色淡化而非 opacity：opacity < 1 會讓心得疊到撐滿卡片的 ::after 之上，點心得就開不了海報 */
+  color: color-mix(in srgb, var(--ifm-font-color-base) 80%, transparent);
   margin: 0 0 8px;
 }
 
