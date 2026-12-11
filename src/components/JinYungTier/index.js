@@ -15,7 +15,7 @@ export default function JinYungTierApp({ initialFilter = 'all', hideFilterBar = 
       searchPlaceholder="搜尋小說書名或簡評..."
       countLabel="收錄作品"
       unit="部"
-      emptyNoun="金庸小說 📖"
+      emptyNoun="金庸小說"
       initialFilter={initialFilter}
       hideFilterBar={hideFilterBar}
       initialSearch={initialSearch}

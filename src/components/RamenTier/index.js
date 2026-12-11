@@ -21,7 +21,7 @@ export default function RamenTierApp({ initialFilter = 'all', hideFilterBar = fa
       searchPlaceholder="搜尋拉麵店名、地區或短評..."
       countLabel="收錄店鋪"
       unit="間"
-      emptyNoun="拉麵店 🍜"
+      emptyNoun="拉麵店"
       initialFilter={initialFilter}
       hideFilterBar={hideFilterBar}
       initialSearch={initialSearch}

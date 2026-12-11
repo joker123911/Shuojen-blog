@@ -6,6 +6,7 @@ import autoMeta from './plugins/auto-meta.js';
 import wordCount from './plugins/word-count.js';
 import lazyImages from './plugins/lazy-images.js';
 import {EASTER_EGG_RESTORE_SCRIPT} from './src/components/EasterEggs/constants.js';
+import {createBlogFeedFiles} from '@docusaurus/plugin-content-blog/lib/feed.js';
 
 /**
  * RSS：frontmatter 有 rss_date 時，以它作為該篇的發布時間（兩個 blog 實例共用）
@@ -254,6 +255,63 @@ const config = {
         },
       };
     },
+    // 全站 RSS（/rss.xml）：貼文與攝影兩個 blog 的文章合併、依上線時間排序，
+    // 再交給 Docusaurus 產生各自 feed 的同一支程式（createBlogFeedFiles），格式與內文處理都跟原本兩份一樣。
+    // 不直接合併 /blog/rss.xml 與 /photoblog/rss.xml：各外掛的 postBuild 是同時跑的，讀的時候它們可能還沒寫完。
+    function siteFeedPlugin(context) {
+      const feedOptions = {
+        type: /** @type {const} */ (['rss']),
+        title: 'Shuo-jen 全站',
+        description: '貼文與攝影的所有更新',
+        copyright: `Copyright © ${new Date().getFullYear()} Shuo-jen Huang`,
+        language: 'zh-TW',
+        limit: 20,
+        createFeedItems: createFeedItemsWithRssDate,
+        xslt: {},
+      };
+      /** @param {any} post 有 rss_date 時以它為上線時間（同 createFeedItemsWithRssDate） */
+      const publishedAt = (post) =>
+        new Date(post.metadata.frontMatter.rss_date ?? post.metadata.date).getTime();
+      /** @type {any[]} */
+      let posts = [];
+      return {
+        name: 'site-feed',
+        async allContentLoaded({allContent}) {
+          // 草稿（draft、draftPreview）與 unlisted 不進 RSS；先排除再取前 limit 篇，才不會少於 limit
+          posts = Object.values(allContent['docusaurus-plugin-content-blog'] ?? {})
+            .flatMap((/** @type {any} */ c) => c?.blogPosts ?? [])
+            .filter(({metadata}) => !metadata.frontMatter.draftPreview && !metadata.unlisted)
+            .sort((a, b) => publishedAt(b) - publishedAt(a));
+        },
+        injectHtmlTags() {
+          // 讓 RSS 閱讀器從任何一頁都能自動找到全站 feed（貼文、攝影的 feed 由 blog 外掛各自加）
+          return {
+            headTags: [
+              {
+                tagName: 'link',
+                attributes: {
+                  rel: 'alternate',
+                  type: 'application/rss+xml',
+                  href: `${context.siteConfig.baseUrl}rss.xml`,
+                  title: `${feedOptions.title} RSS Feed`,
+                },
+              },
+            ],
+          };
+        },
+        async postBuild({outDir}) {
+          await createBlogFeedFiles({
+            blogPosts: posts,
+            // routeBasePath 空字串 → 輸出到網站根目錄的 rss.xml
+            options: /** @type {any} */ ({feedOptions, routeBasePath: ''}),
+            siteConfig: context.siteConfig,
+            outDir,
+            locale: context.i18n.currentLocale,
+            contentPaths: /** @type {any} */ (undefined),
+          });
+        },
+      };
+    },
     // 讓 MDX 可以直接 import Lichess 匯出的 .pgn 檔（以純文字字串載入）
     function pgnLoaderPlugin() {
       return {
@@ -423,6 +481,7 @@ const config = {
             'aria-label': 'RSS 訂閱',
             html: '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="5" cy="19" r="2.2"/><path d="M3 10.5a10.5 10.5 0 0 1 10.5 10.5h-3A7.5 7.5 0 0 0 3 13.5z"/><path d="M3 3.5A17.5 17.5 0 0 1 20.5 21h-3A14.5 14.5 0 0 0 3 6.5z"/></svg>',
             items: [
+              {href: 'https://shuojen.com/rss.xml', label: '全站 RSS'},
               {href: 'https://shuojen.com/blog/rss.xml', label: '貼文 RSS'},
               {href: 'https://shuojen.com/photoblog/rss.xml', label: '攝影 RSS'},
             ],

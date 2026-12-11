@@ -24,7 +24,9 @@
 
 .searchIcon {
   position: absolute;
-  left: 15px;
+  left: 16px;
+  display: block;
+  color: var(--ifm-color-emphasis-600);
   pointer-events: none;
 }
 
@@ -98,6 +100,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 7px;
   min-width: 0;
   height: 38px;
   padding: 0 10px;
@@ -111,9 +114,52 @@
   line-height: 1;
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
   cursor: pointer;
   transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.filterLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 篩選按鈕前的標記：顏色跟著文字走（currentColor），選中反白時一起反白 */
+.dotMark,
+.ringMark {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.ringMark {
+  border: 1.5px solid currentColor;
+}
+
+/* Tier 刻度：5 格由低到高，亮起的格數代表等級 */
+.levelMark {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+.levelMark > span {
+  width: 3px;
+  border-radius: 1px;
+  background: color-mix(in srgb, currentColor 25%, transparent);
+}
+
+.levelMark > span:nth-child(1) { height: 4px; }
+.levelMark > span:nth-child(2) { height: 6px; }
+.levelMark > span:nth-child(3) { height: 8px; }
+.levelMark > span:nth-child(4) { height: 10px; }
+.levelMark > span:nth-child(5) { height: 12px; }
+
+.levelMark > .levelOn {
+  background: currentColor;
 }
 
 .filterBtn:hover {

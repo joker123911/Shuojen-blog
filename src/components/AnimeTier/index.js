@@ -15,7 +15,7 @@ export default function AnimeTierApp({ initialFilter = 'all', hideFilterBar = fa
       searchPlaceholder="搜尋動畫標題或心得..."
       countLabel="收錄作品"
       unit="部"
-      emptyNoun="動畫 📺"
+      emptyNoun="動畫"
       initialFilter={initialFilter}
       hideFilterBar={hideFilterBar}
       initialSearch={initialSearch}

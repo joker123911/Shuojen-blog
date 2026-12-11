@@ -32,6 +32,45 @@ function matchesSearch(item, lowerSearch) {
   );
 }
 
+// 篩選按鈕前的小標記：level → 刻度、dot → 色點、ring → 空心圈，都沒有就不顯示
+const LEVEL_STEPS = 5;
+function FilterMark({ option }) {
+  if (option.level) {
+    return (
+      <span className={styles.levelMark} aria-hidden="true">
+        {Array.from({ length: LEVEL_STEPS }, (_, i) => (
+          <span key={i} className={i < option.level ? styles.levelOn : undefined} />
+        ))}
+      </span>
+    );
+  }
+  if (option.dot) {
+    return <span className={styles.dotMark} style={{ background: option.dot }} aria-hidden="true" />;
+  }
+  if (option.ring) return <span className={styles.ringMark} aria-hidden="true" />;
+  return null;
+}
+
+function SearchIcon() {
+  return (
+    <svg
+      className={styles.searchIcon}
+      viewBox="0 0 24 24"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="11" cy="11" r="8" />
+      <line x1="21" y1="21" x2="16.65" y2="16.65" />
+    </svg>
+  );
+}
+
 function Poster({ item, baseUrl }) {
   return (
     <img
@@ -90,7 +129,8 @@ function PosterModal({ item, onClose }) {
 /**
  * @param {object} props
  * @param {Array} props.items 全部資料
- * @param {Array<{value: string, label: string}>} props.filterOptions 篩選按鈕
+ * @param {Array<{value: string, label: string, level?: number, dot?: string, ring?: boolean}>} props.filterOptions
+ *   篩選按鈕；level（1–5）顯示刻度、dot（顏色）顯示色點、ring 顯示空心圈
  * @param {(filter: string, items: Array) => Array} props.getList 依篩選回傳「排序後」的清單
  * @param {(item: object, rank: number, filter: string) => string} props.badge 左上角徽章文字
  * @param {(item: object) => string} [props.linkOf] 有值時整張卡片為外部連結（例如 Google 地圖）
@@ -98,7 +138,7 @@ function PosterModal({ item, onClose }) {
  * @param {string} props.searchPlaceholder
  * @param {string} props.countLabel 例如「收錄電影」
  * @param {string} props.unit 例如「部」「間」
- * @param {string} props.emptyNoun 搜尋無結果時的名詞，例如「電影 🎬」
+ * @param {string} props.emptyNoun 搜尋無結果時的名詞，例如「電影」
  */
 export default function RankingList({
   items,
@@ -153,7 +193,7 @@ export default function RankingList({
       {/* 搜尋列與數量 */}
       <div className={styles.searchRow}>
         <div className={styles.searchBox}>
-          <span className={styles.searchIcon} aria-hidden="true">🔍</span>
+          <SearchIcon />
           <input
             type="search"
             placeholder={searchPlaceholder}
@@ -185,7 +225,8 @@ export default function RankingList({
               onClick={() => handleFilterChange(opt.value)}
               aria-pressed={filter === opt.value}
             >
-              {opt.label}
+              <FilterMark option={opt} />
+              <span className={styles.filterLabel}>{opt.label}</span>
             </button>
           ))}
         </div>

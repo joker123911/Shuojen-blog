@@ -25,13 +25,14 @@ const YEAR_SORTED = [...MOVIES].sort(
 // 全部電影的評分名次（年份排序時顯示這個，而不是列表位置）
 const OVERALL_RANK = new Map(SCORE_SORTED.map((m, i) => [m, i + 1]));
 
+// 排序用空心圈（ring），分類用色點（dot）；色點取中間色階，深淺色模式都看得清楚
 const FILTER_OPTIONS = [
-  { value: 'top100', label: '🎬 評分排序' }, // value 沿用舊名，文章內嵌時會用到
-  { value: 'all', label: '📅 年份排序' },
-  { value: 'western', label: '🌎 歐美電影' },
-  { value: 'asia', label: '🥢 華語日韓' },
-  { value: 'hongkong', label: '🎞️ 童年港片' },
-  { value: 'anime', label: '🎨 動畫電影' },
+  { value: 'top100', label: '評分排序', ring: true }, // value 沿用舊名，文章內嵌時會用到
+  { value: 'all', label: '年份排序', ring: true },
+  { value: 'western', label: '歐美電影', dot: '#378add' },
+  { value: 'asia', label: '華語日韓', dot: '#e24b4a' },
+  { value: 'hongkong', label: '童年港片', dot: '#ef9f27' },
+  { value: 'anime', label: '動畫電影', dot: '#1d9e75' },
 ];
 
 function getList(filter) {
@@ -54,7 +55,7 @@ export default function MovieListApp({ initialFilter = 'top100', hideFilterBar =
       searchPlaceholder="搜尋電影標題或心得..."
       countLabel="收錄電影"
       unit="部"
-      emptyNoun="電影 🎬"
+      emptyNoun="電影"
       initialFilter={initialFilter}
       hideFilterBar={hideFilterBar}
       initialSearch={initialSearch}

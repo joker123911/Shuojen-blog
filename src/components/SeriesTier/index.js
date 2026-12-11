@@ -15,7 +15,7 @@ export default function SeriesTierApp({ initialFilter = 'all', hideFilterBar = f
       searchPlaceholder="搜尋劇集標題或心得..."
       countLabel="收錄作品"
       unit="部"
-      emptyNoun="劇集 📺"
+      emptyNoun="劇集"
       initialFilter={initialFilter}
       hideFilterBar={hideFilterBar}
       initialSearch={initialSearch}

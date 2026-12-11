@@ -1,11 +1,12 @@
 // Tier 制排名（動畫、影集、拉麵、金庸）共用的篩選選項與邏輯
+// level：按鈕前的刻度格數（5 格制，SSS 全滿）
 export const TIER_FILTER_OPTIONS = [
-  { value: 'all', label: '🌈 全部等級' },
-  { value: 'SSS', label: '💎 SSS Tier' },
-  { value: 'SS', label: '🔥 SS Tier' },
-  { value: 'S', label: '✨ S Tier' },
-  { value: 'A', label: '👍 A Tier' },
-  { value: 'B', label: '🆗 B Tier' },
+  { value: 'all', label: '全部等級' },
+  { value: 'SSS', label: 'SSS', level: 5 },
+  { value: 'SS', label: 'SS', level: 4 },
+  { value: 'S', label: 'S', level: 3 },
+  { value: 'A', label: 'A', level: 2 },
+  { value: 'B', label: 'B', level: 1 },
 ];
 
 // 維持資料原始順序，只依 Tier 篩選
