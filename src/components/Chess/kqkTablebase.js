@@ -15,7 +15,6 @@ export const ILLEGAL = -2;
 const UNKNOWN = -3;
 
 const N = 64 * 64 * 64;
-const FILES = 'abcdefgh';
 
 // 前 4 個是直線方向（車），8 個全部是后
 const KING_STEPS = [
@@ -61,8 +60,6 @@ for (let s = 0; s < 64; s++) {
   RAYS.push(rays);
 }
 
-export const sqName = (s) => FILES[s & 7] + ((s >> 3) + 1);
-export const sqIndex = (name) => (name.charCodeAt(1) - 49) * 8 + (name.charCodeAt(0) - 97);
 export const idx = (wk, wq, bk) => (wk * 64 + wq) * 64 + bk;
 
 const adjacent = (a, b) => ADJ[a * 64 + b] === 1;
@@ -199,54 +196,4 @@ export function buildTablebase(piece = 'q') {
     if (b[i] === UNKNOWN) b[i] = DRAW;
   }
   return { w, b };
-}
-
-/** 從 FEN 讀出白王、白后（或白車）、黑王的位置；不是 KQK／KRK 局面時回傳 null。 */
-export function kqkFromFen(fen) {
-  const board = fen.split(' ')[0];
-  let wk = -1;
-  let wq = -1;
-  let bk = -1;
-  let extra = false;
-  const rows = board.split('/');
-  for (let r = 0; r < 8; r++) {
-    let f = 0;
-    for (const ch of rows[r]) {
-      if (/\d/.test(ch)) {
-        f += Number(ch);
-        continue;
-      }
-      const s = (7 - r) * 8 + f;
-      if (ch === 'K') wk = s;
-      else if ((ch === 'Q' || ch === 'R') && wq < 0) wq = s;
-      else if (ch === 'k') bk = s;
-      else extra = true;
-      f++;
-    }
-  }
-  if (extra || wk < 0 || wq < 0 || bk < 0) return null;
-  return { wk, wq, bk };
-}
-
-/** 組出 FEN（不含易位、吃過路兵）。 */
-export function kqkToFen(wk, wq, bk, turn = 'w', pieceType = 'q') {
-  const rows = [];
-  for (let r = 7; r >= 0; r--) {
-    let row = '';
-    let empty = 0;
-    for (let f = 0; f < 8; f++) {
-      const s = r * 8 + f;
-      const piece = s === wk ? 'K' : s === wq ? pieceType.toUpperCase() : s === bk ? 'k' : null;
-      if (piece) {
-        if (empty) row += empty;
-        empty = 0;
-        row += piece;
-      } else {
-        empty++;
-      }
-    }
-    if (empty) row += empty;
-    rows.push(row);
-  }
-  return `${rows.join('/')} ${turn} - - 0 1`;
 }

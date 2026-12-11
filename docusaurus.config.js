@@ -353,7 +353,7 @@ const config = {
         title: '',
         logo: {
           alt: 'My Site Logo',
-          // 96×96 WebP（3 KB）：實際顯示約 34～36 px，高解析螢幕也清楚；原圖 img/logo.png 是 192×192、16 KB
+          // 96×96 WebP（3 KB）：實際顯示約 34～36 px，高解析螢幕也清楚
           src: 'img/logo.webp',
           // 只用來讓瀏覽器預留正方形空間；實際大小跟著導覽列高度走（見 custom.css 的 .navbar__logo img）
           width: 36,

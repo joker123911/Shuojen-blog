@@ -282,10 +282,6 @@ export default function ChessStudy(props) {
   );
 }
 
-export function ChessStudyWhite(props) {
-  return <ChessStudy {...props} orientation="w" />;
-}
-
 export function ChessStudyBlack(props) {
   return <ChessStudy {...props} orientation="b" />;
 }

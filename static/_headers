@@ -3,6 +3,6 @@
 #
 # /assets/ 底下是 Docusaurus 產生的 JS、CSS、圖片，檔名都帶內容雜湊（例如 main.f0ec5adc.js），
 # 內容一改檔名就變，所以可以讓瀏覽器快取一年、不必再回來確認。
-# 沒有雜湊的檔案（HTML、/img/logo.png 等）維持 Pages 預設，換了同名檔案讀者才會馬上看到新版。
+# 沒有雜湊的檔案（HTML、/img/logo.webp 等）維持 Pages 預設，換了同名檔案讀者才會馬上看到新版。
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
