@@ -2,7 +2,7 @@
 <opml xmlns:frss="https://freshrss.org/opml" version="2.0">
   <head>
     <title>FreshRSS</title>
-    <dateCreated>Thu, 10 Dec 2026 15:49:14 +0800</dateCreated>
+    <dateCreated>Mon, 14 Dec 2026 15:44:58 +0800</dateCreated>
   </head>
   <body>
     <outline text="Blogger">
@@ -57,6 +57,7 @@
       <outline text="PJ Wu" type="rss" xmlUrl="https://pjwu.me/rss.xml" htmlUrl="https://pjwu.me/" description="Hi 我是 PJ，這是我的個人網站，我會在這裡分享我好奇與感興趣的事、我的各種想法、以及我體驗不同事物後的心得。"/>
       <outline text="Posts on chihyang.cc &gt;_" type="rss" xmlUrl="https://chihyang.cc/posts/index.xml" htmlUrl="https://chihyang.cc/posts/" description="Recent content in Posts on chihyang.cc &gt;_"/>
       <outline text="Poya.School Blog" type="rss" xmlUrl="https://poya.school/blog/rss.xml" htmlUrl="https://poya.school/blog" description="Poya.School Blog"/>
+      <outline text="Probably a Blog." type="rss" xmlUrl="https://blog.h2schen.com/rss.xml" htmlUrl="https://blog.h2schen.com/" description="物理、數學、科技、ACG，以及一些沒人問的東西。"/>
       <outline text="Pront Log" type="rss" xmlUrl="https://prontlin.com/index.xml" htmlUrl="https://prontlin.com/" description="Recent content on Pront Log"/>
       <outline text="PuuBlog" type="rss" xmlUrl="https://blog.mounpainter.com/posts_feed" htmlUrl="https://blog.mounpainter.com/"/>
       <outline text="RayShine 的部落格" type="rss" xmlUrl="https://www.rayshineart.com/zh/blog/rss.xml" htmlUrl="https://www.rayshineart.com/zh/blog" description="創作者 / 程式設計師"/>
