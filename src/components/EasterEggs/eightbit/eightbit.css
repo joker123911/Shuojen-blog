@@ -41,7 +41,7 @@ html[data-easter-egg='eightbit'][data-theme] {
   --8b-pale: #e8f8e0;
   --8b-shadow: rgba(24, 56, 32, 0.35);
   --8b-ground-h: 32px;
-  --8b-font: 'Cubic11', 'jfOpenHuninn', 'Huninn', monospace;
+  --8b-font: 'Cubic11', 'Huninn', monospace;
   /* 九宮格外框：素材 11×11、每邊切 5 點，放大兩倍 → 10px 寬的邊 */
   --8b-frame-img: url('./sprites/frame.svg') 5 fill / 10px / 0 stretch;
   --8b-sign-img: url('./sprites/sign.svg') 5 / 10px / 0 stretch;

@@ -2,7 +2,7 @@
 <opml xmlns:frss="https://freshrss.org/opml" version="2.0">
   <head>
     <title>FreshRSS</title>
-    <dateCreated>Mon, 14 Dec 2026 15:44:58 +0800</dateCreated>
+    <dateCreated>Tue, 15 Dec 2026 00:47:48 +0800</dateCreated>
   </head>
   <body>
     <outline text="Blogger">
@@ -62,6 +62,7 @@
       <outline text="PuuBlog" type="rss" xmlUrl="https://blog.mounpainter.com/posts_feed" htmlUrl="https://blog.mounpainter.com/"/>
       <outline text="RayShine 的部落格" type="rss" xmlUrl="https://www.rayshineart.com/zh/blog/rss.xml" htmlUrl="https://www.rayshineart.com/zh/blog" description="創作者 / 程式設計師"/>
       <outline text="Ricky 的生活記事本" type="rss" xmlUrl="https://rickyblog.bearblog.dev/feed/" htmlUrl="https://rickyblog.bearblog.dev/" description="分享一些思考和生活方法，或者一些你可能也會喜歡的音樂和文字。&#13;&#10;&#13;&#10;如果你現在剛好感覺很糟，可以在我的自救箱裡翻翻。這裡則有一些我喜歡的音樂、書之類的東西。&#13;&#10;&#13;&#10;這是我的 RSS[^1]: https://rickyblog.bearblog.dev/feed/&#13;&#10;&#10;然後這是我開始寫 Blog 的原因：&#13;&#10;資訊..." frss:unicityCriteria="sha1:link_published"/>
+      <outline text="ROO Blog" type="rss" xmlUrl="https://fujizr.github.io/ROO-BLOG/blog/atom.xml" htmlUrl="https://fujizr.github.io/ROO-BLOG/blog" description="ROO Blog Blog"/>
       <outline text="Sebastian.tw Blog" type="rss" xmlUrl="https://sebastian.tw/blog/rss.xml" htmlUrl="https://sebastian.tw/blog" description="Sebastian.tw Blog"/>
       <outline text="Shen Jing Blog" type="rss" xmlUrl="https://shenjing.me/blog/rss.xml" htmlUrl="https://shen-jing.github.io/blog" description="Shen Jing Blog"/>
       <outline text="Sheracaolity" type="rss" xmlUrl="https://sheracaolity.ghost.io/rss/" htmlUrl="https://sheracaolity.ghost.io/" description="凡是自然捲的傢伙都是好人"/>

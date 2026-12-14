@@ -30,6 +30,46 @@ export default function BlogrollPage() {
     <Layout title="部落卷" description="個人網頁名冊">
       <main className="container margin-vert--lg" style={{ maxWidth: '1200px', paddingLeft: '16px', paddingRight: '16px' }}>
         <style dangerouslySetInnerHTML={{__html: `
+          .blogroll-intro-card {
+            max-width: 820px;
+            margin: 0 auto 2.5rem;
+            padding: 2rem;
+            border: 1px solid var(--ifm-color-emphasis-300);
+            border-radius: 14px;
+          }
+          .blogroll-badge {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--ifm-color-emphasis-200);
+          }
+          .blogroll-badge img {
+            border-radius: 0;
+            flex-shrink: 0;
+          }
+          .blogroll-badge p {
+            margin: 0 0 0.4rem;
+            font-size: 0.85rem;
+            color: var(--ifm-color-emphasis-600);
+          }
+          .blogroll-badge pre {
+            display: inline-block;
+            max-width: 100%;
+            margin: 0;
+            padding: 6px 14px;
+            font-size: 0.85rem;
+          }
+          @media (max-width: 700px) {
+            .blogroll-intro-card {
+              padding: 1.6rem 1.2rem;
+            }
+            .blogroll-badge {
+              flex-direction: column;
+              align-items: flex-start;
+            }
+          }
           @media (max-width: 600px) {
             .blogroll-hero-title {
               font-size: 2.3rem !important;
@@ -49,28 +89,23 @@ export default function BlogrollPage() {
           <p style={blogrollTheme.headerSub}>
             {blogrollLinks.length} Feeds • Oh My Web
           </p>
-
-          <div style={{ display: 'inline-block', textAlign: 'center', margin: '1.5rem 0 0.5rem 0', maxWidth: '100%' }}>
-            <img src="/img/blogroll_logo.png" style={{ borderRadius: '0', maxWidth: '100%', height: 'auto' }} alt="logo" />
-            <div style={{ marginTop: '0.8rem' }}>
-              <pre className="blogroll-code-block" style={{ display: 'inline-block', padding: '6px 16px', margin: 0, fontSize: '0.85rem' }}>
-                <code>![shuojen的徽章](https://shuojen.com/logo.png)</code>
-              </pre>
-              <p style={{ fontSize: '0.85rem', color: 'var(--ifm-color-emphasis-600)', marginTop: '0.5rem' }}>
-                ▲ 我的部落格徽章，歡迎自行取用或直連
-              </p>
-            </div>
-          </div>
         </div>
 
-        <div className="theme-admonition theme-admonition-info alert alert--info margin-bottom--lg" role="alert">
-          <div className="admonition-heading">
-            <h5><span className="admonition-icon">ℹ️</span> 資訊</h5>
-          </div>
-          <div className="admonition-content">
-            <p style={{ margin: 0 }}>
-              本頁面自動同步我的 <Link to="/blog/2025/09/16/rss">RSS</Link> 訂閱名冊。來源就是到處在各個網站連來連去，只要看到有趣的就加進來；讀著讀著，那些令人驚豔的文章總會讓我不知不覺記住作者，然後忍不住也寫一篇帶原文連結的文章來表達支持，對我來說，這就是部落格最純粹、迷人之處吧。
-            </p>
+        {/* 與 /about 開頭的名片同一個樣式（細框、圓角 14px） */}
+        <div className="blogroll-intro-card">
+          <p style={{ margin: 0 }}>
+            本頁面自動同步我的 <Link to="/blog/2025/09/16/rss">RSS</Link> 訂閱名冊。來源就是到處在各個網站連來連去，只要看到有趣的就加進來；讀著讀著，那些令人驚豔的文章總會讓我不知不覺記住作者，然後忍不住也寫一篇帶原文連結的文章來表達支持，對我來說，這就是部落格最純粹、迷人之處吧。
+          </p>
+
+          {/* 部落格徽章 */}
+          <div className="blogroll-badge">
+            <img src="/img/blogroll_logo.png" alt="shuojen 的徽章" />
+            <div style={{ minWidth: 0 }}>
+              <p>我的部落格徽章，歡迎自行取用或直連：</p>
+              <pre className="blogroll-code-block">
+                <code>![shuojen的徽章](https://shuojen.com/logo.png)</code>
+              </pre>
+            </div>
           </div>
         </div>
 

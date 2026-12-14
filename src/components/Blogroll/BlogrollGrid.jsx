@@ -65,25 +65,25 @@ export default function BlogrollGrid() {
 
         .blogroll-search-input {
           width: 100%;
-          padding: 14px 48px 14px 20px;
+          padding: 8px 32px 8px 2px;
+          font: inherit;
           font-size: 1rem;
-          border-radius: 30px;
-          border: 1px solid var(--ifm-color-emphasis-300);
-          background: var(--ifm-background-surface-color);
+          border: none;
+          border-bottom: 1px solid var(--ifm-color-emphasis-300);
+          border-radius: 0;
+          background: none;
           color: var(--ifm-font-color-base);
           outline: none;
-          transition: all 0.3s ease;
-          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+          transition: border-color 0.2s ease;
         }
 
         .blogroll-search-input:focus {
-          border-color: var(--ifm-color-primary);
-          box-shadow: 0 4px 16px rgba(var(--ifm-color-primary-rgb), 0.2);
+          border-bottom-color: var(--ifm-font-color-base);
         }
 
         .blogroll-search-clear {
           position: absolute;
-          right: 16px;
+          right: 0;
           top: 50%;
           transform: translateY(-50%);
           background: none;
@@ -246,7 +246,7 @@ export default function BlogrollGrid() {
             margin-bottom: 20px;
           }
           .blogroll-search-input {
-            padding: 12px 40px 12px 16px;
+            padding: 8px 32px 8px 2px;
             font-size: 16px;
           }
           .blogroll-grid {
@@ -275,7 +275,7 @@ export default function BlogrollGrid() {
           <input
             type="text"
             className="blogroll-search-input"
-            placeholder="🔍 搜尋部落格名稱、網址或簡介..."
+            placeholder="搜尋部落格名稱、網址或簡介"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />

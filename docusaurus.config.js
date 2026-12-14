@@ -72,16 +72,11 @@ const config = {
       },
     },
     // 全站字型（jf 粉圓、Rock Salt）：用 <link> 讓瀏覽器一開始就平行下載，不放在 custom.css 的 @import
-    // 預先連線：瀏覽器把 CORS 與非 CORS 請求分開連線，所以 font.emtech.cc 要兩條——
-    // 不帶 crossorigin 的給字型 CSS（<link rel="stylesheet">），帶 crossorigin 的給 woff2 字型檔。
-    // fonts.gstatic.com（Rock Salt 字型檔）不預先連線：只有少數頁面的大標題用到，其他頁面會白白多一條連線。
-    { tagName: 'link', attributes: { rel: 'preconnect', href: 'https://font.emtech.cc' } },
-    { tagName: 'link', attributes: { rel: 'preconnect', href: 'https://font.emtech.cc', crossorigin: 'anonymous' } },
+    // 兩個字型都從 Google Fonts 載入，合併成一個 CSS 請求（粉圓在 Google Fonts 叫 Huninn，依 unicode-range 分片）。
+    // 預先連線：fonts.googleapis.com 給字型 CSS，fonts.gstatic.com 給 woff2 字型檔（字型檔是 CORS 請求，要帶 crossorigin）。
     { tagName: 'link', attributes: { rel: 'preconnect', href: 'https://fonts.googleapis.com' } },
-    // 粉圓直接連到實際的字型 CSS：https://font.emtech.cc/css/jfOpenHuninn 只有一行 @import 這個網址，多繞一層。
-    // （若 emfont 改了網址結構，回頭看 /css/jfOpenHuninn 裡 @import 的是哪個網址。每個 @font-face 都已經是 font-display: swap。）
-    ...nonBlockingStylesheet('https://font.emtech.cc/css/jfOpenHuninn/400'),
-    ...nonBlockingStylesheet('https://fonts.googleapis.com/css2?family=Rock+Salt&display=swap'),
+    { tagName: 'link', attributes: { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: 'anonymous' } },
+    ...nonBlockingStylesheet('https://fonts.googleapis.com/css2?family=Huninn&family=Rock+Salt&display=swap'),
     // 彩蛋模式（src/components/EasterEggs）：重新整理時在繪製前還原模式，避免閃一下原樣式
     {
       tagName: 'script',

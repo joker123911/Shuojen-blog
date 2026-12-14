@@ -329,6 +329,7 @@ export const asiaMovies = [
   { title: "臥虎藏龍", score: 7.5, note: "拍的非常美，武打動作配下獲奧斯卡最佳原創電影配樂的鼓聲，真的很棒", poster: "./img/movie/臥虎藏龍.webp", tags: ["2000", "劇情"] },
   { title: "雞不可失", score: 7.5, note: "真的滿好笑的警匪搞笑片", poster: "./img/movie/雞不可失.webp", tags: ["2019", "喜劇"] },
   { title: "KANO", score: 7.5, note: "日治時代背景的熱血運動電影，拍得很棒", poster: "./img/movie/KANO.webp", tags: ["2014", "劇情"] },
+  { title: "暴雪", score: 7.5, note: "滿有意思的推理劇情，畫面好、氣氛也棒，如果再更深刻，驚喜感再強一點就更好了", poster: "./img/movie/暴雪.webp", tags: ["2026", "劇情"] },
   { title: "人孔", score: 7.4, note: "很特別的一部懸疑電影，雖然有點小說不通，但是瑕不掩瑜，也是一部低成本的好片，值得一看", poster: "./img/movie/人孔.webp", tags: ["1958", "懸疑"] },
   { title: "雙瞳", score: 7.4, note: "結合科學真的很特別，大戰那段超級精采，印象深刻", poster: "./img/movie/雙瞳.webp", tags: ["2002", "驚悚"] },
   { title: "魯冰花", score: 7.4, note: "經典臺灣電影，必看", poster: "./img/movie/魯冰花.webp", tags: ["1989", "經典"] },

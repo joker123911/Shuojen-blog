@@ -501,7 +501,7 @@
 }
 
 .asciiArt {
-  font-family: "Cascadia Code", Consolas, "Courier New", "jfOpenHuninn", "Huninn", monospace;
+  font-family: "Cascadia Code", Consolas, "Courier New", "Huninn", monospace;
   white-space: pre;
   overflow-x: auto;
   line-height: 1.25;

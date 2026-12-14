@@ -2,10 +2,14 @@ import React, { useState, useEffect } from 'react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
+import ChristmasGarland, { ChristmasSpacer, useChristmasSeason } from '@site/src/components/ChristmasGarland';
 
 export default function Home() {
   const { siteConfig: { baseUrl } } = useDocusaurusContext();
   
+  // 聖誕季（12/1～1/6）：改成掛在聖誕掛飾下面的英文歡迎字（不用打字機效果、不加顏文字）
+  const christmas = useChristmasSeason();
+
   // 打字機動畫 State
   const [typedTitle, setTypedTitle] = useState('');
   const fullTitle = " ▼・ᴥ・▼ 歡迎來到 Shuo-Jen 的部落格 ▼・ᴥ・▼ ";
@@ -23,6 +27,13 @@ export default function Home() {
 
     return () => clearInterval(typingInterval);
   }, []);
+
+  const title = (
+    <div className="gallery-title">
+      {typedTitle}
+      <span className="typewriter-cursor"></span>
+    </div>
+  );
 
   return (
     <Layout description="Shuo-jen 的個人部落格">
@@ -53,7 +64,7 @@ export default function Home() {
           .gallery-title {
             font-size: clamp(1.2rem, 2.5vw, 1.6rem);
             font-weight: 500;
-            font-family: "jfOpenHuninn", "Huninn", var(--ifm-font-family-base); 
+            font-family: "Huninn", var(--ifm-font-family-base); 
             line-height: 1.5;
             color: var(--ifm-font-color-base);
             margin: 0;
@@ -128,12 +139,11 @@ export default function Home() {
         `}} />
 
       <main className="gallery-wrapper">
-        <div className="gallery-sidebar">
-          <div className="gallery-title">
-            {typedTitle}
-            <span className="typewriter-cursor"></span>
-          </div>
-        </div>
+        {christmas ? (
+          <ChristmasGarland title="welcome to shuo-jen’s blog" />
+        ) : (
+          <div className="gallery-sidebar">{title}</div>
+        )}
 
         <div className="gallery-content">
           <Link to="/about">
@@ -148,6 +158,8 @@ export default function Home() {
             />
           </Link>
         </div>
+
+        {christmas && <ChristmasSpacer />}
       </main>
     </Layout>
   );
