@@ -109,6 +109,9 @@ export default function Guestbook({ readOnly = false, postSlug }) {
   const [editContent, setEditContent] = useState('');     
   const [expandedComments, setExpandedComments] = useState({});
   const [pendingDeleteId, setPendingDeleteId] = useState(null);
+  const [highlightId, setHighlightId] = useState(null);
+  const highlightTimerRef = useRef(null);
+  useEffect(() => () => clearTimeout(highlightTimerRef.current), []);
 
   // --- 站內提示訊息（取代 alert）：scope 決定顯示位置 'form' | 'reply' | 'list' ---
   const [notice, setNotice] = useState(null);
@@ -430,6 +433,7 @@ export default function Guestbook({ readOnly = false, postSlug }) {
           const immediateParent = map[String(c.parentId)];
           if (immediateParent && String(immediateParent.id) !== String(rootParent.id)) {
             mapped.replyToName = immediateParent.name;
+            mapped.replyToId = immediateParent.id;
           }
           
           map[String(rootParent.id)].children.push(mapped);
@@ -683,6 +687,19 @@ export default function Guestbook({ readOnly = false, postSlug }) {
     }
   };
 
+  // --- 點 @名稱 跳回被回覆的那則留言，並短暫高亮 ---
+  const jumpToComment = (id) => {
+    if (id == null) return;
+    const el = document.getElementById(`gb-comment-${id}`);
+    if (!el) return;
+    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+    setHighlightId(null);
+    requestAnimationFrame(() => setHighlightId(String(id)));
+    clearTimeout(highlightTimerRef.current);
+    highlightTimerRef.current = setTimeout(() => setHighlightId(null), 2000);
+  };
+
   // --- 遞迴渲染留言組件（最多至兩層） ---
   const renderCommentNode = (c, isChild = false) => {
     const isExpanded = expandedComments[c.id];
@@ -691,7 +708,10 @@ export default function Guestbook({ readOnly = false, postSlug }) {
 
     return (
       <div key={c.id} className={isChild ? styles.childNode : styles.threadNode}>
-        <div className={styles.commentItemInner}>
+        <div
+          id={`gb-comment-${c.id}`}
+          className={`${styles.commentItemInner} ${highlightId === String(c.id) ? styles.commentHighlight : ''}`}
+        >
           <div className={styles.commentHeader}>
             <span className={styles.commentName}>
               {safeUrl ? (
@@ -755,7 +775,16 @@ export default function Guestbook({ readOnly = false, postSlug }) {
             </div>
           ) : (
             <div className={styles.commentBody}>
-              {c.replyToName && <span className={styles.replyToName}>@{c.replyToName}</span>}
+              {c.replyToName && (
+                <button
+                  type="button"
+                  className={styles.replyToName}
+                  onClick={() => jumpToComment(c.replyToId)}
+                  title={`跳到 @${c.replyToName} 的留言`}
+                >
+                  @{c.replyToName}
+                </button>
+              )}
               {renderMarkdown(c.content)}
             </div>
           )}

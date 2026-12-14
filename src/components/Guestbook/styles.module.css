@@ -443,6 +443,43 @@
   font-weight: 700;
   margin-right: 8px;
   user-select: none;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.replyToName:hover,
+.replyToName:focus-visible {
+  color: var(--ifm-color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.commentHighlight {
+  animation: gbCommentFlash 2s ease-out;
+}
+
+@keyframes gbCommentFlash {
+  0%,
+  30% {
+    background-color: color-mix(in srgb, var(--ifm-color-primary) 18%, transparent);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--ifm-color-primary) 18%, transparent);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .commentHighlight {
+    animation: none;
+    outline: 2px solid var(--ifm-color-primary);
+    outline-offset: 4px;
+  }
 }
 
 .contentLink {
