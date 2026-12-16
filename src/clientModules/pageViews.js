@@ -11,7 +11,7 @@ import { COUNTED_HOSTS } from '@site/src/components/VisitCounter';
 
 const COUNTED_KEY = 'page_views_counted';
 // 站長頁面不算，不然自己看統計也會被算進去
-const SKIPPED_PATHS = ['/stats'];
+const SKIPPED_PATHS = ['/stats', '/drafts'];
 
 function readCounted() {
   try {

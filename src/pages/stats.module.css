@@ -175,6 +175,114 @@
   margin-top: 4px;
 }
 
-.table {
+/* 長條很多時（90 天）間距縮小，長條才不會細到看不見 */
+.dense {
+  gap: 1px;
+}
+
+.dense .bar {
+  border-radius: 2px 2px 0 0;
+}
+
+/* --- 月曆 --- */
+.calendar {
+  margin: 2rem 0 1rem;
+}
+
+.calHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0.75rem;
+}
+
+.calTitle {
+  font-size: 1.25rem;
+  margin: 0;
+  min-width: 7.5em;
+  text-align: center;
+}
+
+.calTotal {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--ifm-color-emphasis-700);
   font-variant-numeric: tabular-nums;
+}
+
+.calGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.calWeekday {
+  text-align: center;
+  font-size: 12px;
+  color: var(--ifm-color-emphasis-600);
+  padding-bottom: 2px;
+}
+
+/* 底色深淺 = 當天人次 / 當月最高（--heat 由程式給 0%～70%） */
+.calCell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 58px;
+  padding: 5px 7px;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--ifm-color-primary) var(--heat, 0%), transparent);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.calCell:hover,
+.calCell:focus-visible {
+  border-color: var(--ifm-color-primary);
+}
+
+.calDay {
+  font-size: 12px;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.calCount {
+  align-self: flex-end;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 還沒開始記錄、或還沒到的日子 */
+.calEmpty {
+  cursor: default;
+  opacity: 0.35;
+  background: none;
+}
+
+.calPartial .calCount {
+  opacity: 0.6;
+}
+
+.calSelected {
+  border: 2px solid var(--ifm-font-color-base);
+}
+
+.calInRange {
+  border-color: var(--ifm-font-color-base);
+  border-style: dashed;
+}
+
+@media (max-width: 500px) {
+  .calCell {
+    min-height: 46px;
+    padding: 3px 4px;
+  }
+
+  .calCount {
+    font-size: 12px;
+  }
 }

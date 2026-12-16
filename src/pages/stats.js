@@ -51,55 +51,196 @@ function niceMax(value) {
   return Math.ceil(value / step) * step;
 }
 
-function DailyChart({ days, today, firstDay, selectedDay, onSelect }) {
+// 該天所在那一週的星期一（一週從星期一開始）
+function weekStart(day) {
+  const dow = (new Date(`${day}T00:00:00Z`).getUTCDay() + 6) % 7;
+  return addDays(day, -dow);
+}
+
+// 長條圖的資料：天數不多時一天一根；超過 WEEKLY_AFTER 天就改成一週一根，免得長條細到點不到
+const WEEKLY_AFTER = 90;
+
+function toBuckets(days, weekly) {
+  if (!weekly) return days.map((d) => ({ from: d.day, to: d.day, count: d.count, size: 1 }));
+  const map = new Map();
+  for (const d of days) {
+    const key = weekStart(d.day);
+    const b = map.get(key) ?? { from: d.day, to: d.day, count: 0, size: 0 };
+    b.to = d.day;
+    b.count += d.count;
+    b.size += 1;
+    map.set(key, b);
+  }
+  return [...map.values()];
+}
+
+// 2026-12-08 ～ 12-14；跨年才把年份寫出來
+function rangeLabel(from, to) {
+  if (from === to) return from;
+  return `${from} ～ ${from.slice(0, 4) === to.slice(0, 4) ? to.slice(5) : to}`;
+}
+
+const sameRange = (a, b) => a && b && a.from === b.from && a.to === b.to;
+
+function BarChart({ buckets, weekly, today, firstDay, selection, onSelect }) {
   const [active, setActive] = useState(null);
-  const max = niceMax(Math.max(...days.map((d) => d.count), 1));
-  const shown = active ?? days.find((d) => d.day === selectedDay) ?? days[days.length - 1];
-  const isPartial = (day) => day === today || day === firstDay;
+  const max = niceMax(Math.max(...buckets.map((b) => b.count), 1));
+  const shown = active ?? buckets.find((b) => sameRange(b, selection)) ?? buckets[buckets.length - 1];
+  const includes = (b, day) => b.from <= day && day <= b.to;
+  // 不完整：含今天或開始記錄的第一天，或（週模式）不滿七天的週
+  const isPartial = (b) => includes(b, today) || includes(b, firstDay) || (weekly && b.size < 7);
 
   return (
     <>
       <div className={styles.readout} aria-live="polite">
         {shown && (
           <>
-            {shown.day}：<strong>{fmt(shown.count)}</strong> 人次
-            {shown.day === today && '（今天，尚未結束）'}
-            {shown.day === firstDay && shown.day !== today && '（開始記錄的第一天，不完整）'}
+            {rangeLabel(shown.from, shown.to)}：<strong>{fmt(shown.count)}</strong> 人次
+            {weekly && `（${shown.size < 7 ? `${shown.size} 天` : '一週'}合計）`}
+            {!weekly && shown.from === today && '（今天，尚未結束）'}
+            {!weekly && shown.from === firstDay && shown.from !== today && '（開始記錄的第一天，不完整）'}
           </>
         )}
       </div>
-      <div className={styles.chart} onMouseLeave={() => setActive(null)}>
+      <div
+        className={`${styles.chart} ${buckets.length > 60 ? styles.dense : ''}`}
+        onMouseLeave={() => setActive(null)}
+      >
         {[0.5, 1].map((f) => (
           <div key={f} className={styles.gridline} style={{ bottom: `${f * 100}%` }}>
             <span className={styles.gridLabel}>{fmt(max * f)}</span>
           </div>
         ))}
-        {days.map((d) => (
-          <button
-            key={d.day}
-            type="button"
-            className={[
-              styles.col,
-              active?.day === d.day ? styles.active : '',
-              selectedDay === d.day ? styles.selected : '',
-              isPartial(d.day) ? styles.partial : '',
-            ].join(' ')}
-            aria-label={`${d.day} ${d.count} 人次`}
-            aria-pressed={selectedDay === d.day}
-            onClick={() => onSelect(selectedDay === d.day ? null : d.day)}
-            onMouseEnter={() => setActive(d)}
-            onFocus={() => setActive(d)}
-            onBlur={() => setActive(null)}
-          >
-            <span className={styles.bar} style={{ height: `${(d.count / max) * 100}%` }} />
-          </button>
-        ))}
+        {buckets.map((b) => {
+          const selected = sameRange(b, selection);
+          return (
+            <button
+              key={b.from}
+              type="button"
+              className={[
+                styles.col,
+                sameRange(active, b) ? styles.active : '',
+                selected ? styles.selected : '',
+                isPartial(b) ? styles.partial : '',
+              ].join(' ')}
+              aria-label={`${rangeLabel(b.from, b.to)} ${b.count} 人次`}
+              aria-pressed={selected}
+              onClick={() => onSelect(selected ? null : { from: b.from, to: b.to })}
+              onMouseEnter={() => setActive(b)}
+              onFocus={() => setActive(b)}
+              onBlur={() => setActive(null)}
+            >
+              <span className={styles.bar} style={{ height: `${(b.count / max) * 100}%` }} />
+            </button>
+          );
+        })}
       </div>
       <div className={styles.axis}>
-        <span>{days[0]?.day}</span>
-        <span>{days[days.length - 1]?.day}</span>
+        <span>{buckets[0]?.from}</span>
+        <span>{weekly ? '每根長條是一週（週一到週日）' : ''}</span>
+        <span>{buckets[buckets.length - 1]?.to}</span>
       </div>
     </>
+  );
+}
+
+const WEEKDAYS = ['一', '二', '三', '四', '五', '六', '日'];
+
+// YYYY-MM 加減月數
+function addMonths(month, n) {
+  const [y, m] = month.split('-').map(Number);
+  const d = new Date(Date.UTC(y, m - 1 + n, 1));
+  return d.toISOString().slice(0, 7);
+}
+
+/**
+ * 月曆：一格一天，顏色深淺是那天的人次（在當月最少到最多之間比）。
+ * 點一天就在下面看那天的頁面分佈，再點一次取消；長條圖選的是一整週時，那幾天會框起來。
+ */
+function MonthCalendar({ counts, firstDay, today, selection, onSelect, month, onMonthChange }) {
+  const [y, m] = month.split('-').map(Number);
+  const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const lead = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
+  const monthDays = Array.from({ length: daysInMonth }, (_, i) => `${month}-${String(i + 1).padStart(2, '0')}`);
+  const recorded = (day) => day >= firstDay && day <= today;
+  const values = monthDays.filter(recorded).map((d) => counts.get(d) ?? 0);
+  const max = Math.max(...values, 1);
+  const min = Math.min(...values, max);
+  // 深淺在當月最低到最高之間拉開（8%～70%），每天人次差不多時也看得出起伏
+  const heat = (count) => (max === min ? 40 : Math.round(8 + ((count - min) / (max - min)) * 62));
+  const total = values.reduce((s, v) => s + v, 0);
+  const canPrev = month > firstDay.slice(0, 7);
+  const canNext = month < today.slice(0, 7);
+
+  return (
+    <section className={styles.calendar}>
+      <div className={styles.calHeader}>
+        <button
+          type="button"
+          className="button button--sm button--secondary"
+          disabled={!canPrev}
+          onClick={() => onMonthChange(addMonths(month, -1))}
+          aria-label="上個月"
+        >
+          ‹
+        </button>
+        <h2 className={styles.calTitle}>
+          {y} 年 {m} 月
+        </h2>
+        <button
+          type="button"
+          className="button button--sm button--secondary"
+          disabled={!canNext}
+          onClick={() => onMonthChange(addMonths(month, 1))}
+          aria-label="下個月"
+        >
+          ›
+        </button>
+        <span className={styles.calTotal}>本月 {fmt(total)} 人次</span>
+      </div>
+      <div className={styles.calGrid}>
+        {WEEKDAYS.map((w) => (
+          <div key={w} className={styles.calWeekday}>
+            {w}
+          </div>
+        ))}
+        {Array.from({ length: lead }, (_, i) => (
+          <div key={`lead-${i}`} />
+        ))}
+        {monthDays.map((day) => {
+          const dayNum = Number(day.slice(8));
+          if (!recorded(day)) {
+            return (
+              <div key={day} className={`${styles.calCell} ${styles.calEmpty}`}>
+                <span className={styles.calDay}>{dayNum}</span>
+              </div>
+            );
+          }
+          const count = counts.get(day) ?? 0;
+          const single = selection && selection.from === day && selection.to === day;
+          const inRange = selection && !single && selection.from <= day && day <= selection.to;
+          return (
+            <button
+              key={day}
+              type="button"
+              className={[
+                styles.calCell,
+                single ? styles.calSelected : '',
+                inRange ? styles.calInRange : '',
+                day === today || day === firstDay ? styles.calPartial : '',
+              ].join(' ')}
+              style={{ '--heat': `${heat(count)}%` }}
+              aria-label={`${day} ${count} 人次`}
+              aria-pressed={single}
+              onClick={() => onSelect(single ? null : { from: day, to: day })}
+            >
+              <span className={styles.calDay}>{dayNum}</span>
+              <span className={styles.calCount}>{fmt(count)}</span>
+            </button>
+          );
+        })}
+      </div>
+    </section>
   );
 }
 
@@ -201,7 +342,9 @@ export default function Stats() {
   const [adminKey, setAdminKey] = useState(null);
   const [data, setData] = useState(null);
   const [range, setRange] = useState(30);
-  const [selectedDay, setSelectedDay] = useState(null);
+  // 選取的範圍 { from, to }：點長條（一天或一週）或點月曆上的一天；null 是沒選
+  const [selection, setSelection] = useState(null);
+  const [month, setMonth] = useState(null); // 月曆顯示的月份 YYYY-MM，null 是今天所在的月
   const [message, setMessage] = useState('');
 
   useEffect(() => {
@@ -259,8 +402,15 @@ export default function Stats() {
     () => (data ? fillDays(data.days, data.today, effectiveRange) : []),
     [data, effectiveRange]
   );
-  // 換範圍後，選的那天可能已經不在圖上了，就當作沒選
-  const activeDay = days.some((d) => d.day === selectedDay) ? selectedDay : null;
+  const weekly = effectiveRange > WEEKLY_AFTER;
+  const buckets = useMemo(() => toBuckets(days, weekly), [days, weekly]);
+  const counts = useMemo(() => new Map((data?.days ?? []).map((d) => [d.day, d.count])), [data]);
+
+  // 從長條圖選了某一天或某一週，月曆跟著翻到那個月
+  const select = (next) => {
+    setSelection(next);
+    if (next) setMonth(next.to.slice(0, 7));
+  };
 
   // 摘要只算完整的日子（排除今天和開始記錄的第一天）
   const summary = useMemo(() => {
@@ -332,47 +482,40 @@ export default function Stats() {
               </div>
             )}
 
-            <DailyChart
-              days={days}
+            <BarChart
+              buckets={buckets}
+              weekly={weekly}
               today={data.today}
               firstDay={firstDay}
-              selectedDay={activeDay}
-              onSelect={setSelectedDay}
+              selection={selection}
+              onSelect={select}
             />
 
             <p style={{ fontSize: 13, marginTop: '1rem', color: 'var(--ifm-color-emphasis-700)' }}>
-              每日紀錄從 {firstDay} 開始；淡色長條是不完整的日子（今天、開始記錄的第一天）。
-              同一個瀏覽器分頁只算一次，爬蟲不算。點長條可以看那一天的頁面分佈，再點一次取消。
+              每日紀錄從 {firstDay} 開始；淡色是不完整的日子或週（今天、開始記錄的第一天）。
+              同一個瀏覽器分頁只算一次，爬蟲不算。點長條或月曆上的日子，下面會列出那段期間的頁面分佈，再點一次取消。
             </p>
+
+            {firstDay && (
+              <MonthCalendar
+                counts={counts}
+                firstDay={firstDay}
+                today={data.today}
+                selection={selection}
+                onSelect={setSelection}
+                month={month ?? data.today.slice(0, 7)}
+                onMonthChange={setMonth}
+              />
+            )}
 
             {days.length > 0 && (
               <PageBreakdown
                 adminKey={adminKey}
-                from={activeDay ?? days[0].day}
-                to={activeDay ?? data.today}
-                label={activeDay ?? `近 ${days.length} 天`}
+                from={selection?.from ?? days[0].day}
+                to={selection?.to ?? data.today}
+                label={selection ? rangeLabel(selection.from, selection.to) : `近 ${days.length} 天`}
               />
             )}
-
-            <details>
-              <summary>表格</summary>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    <th>日期</th>
-                    <th>人次</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {[...days].reverse().map((d) => (
-                    <tr key={d.day}>
-                      <td>{d.day}</td>
-                      <td>{fmt(d.count)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </details>
           </>
         )}
       </main>
