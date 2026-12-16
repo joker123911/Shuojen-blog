@@ -2,19 +2,60 @@
 <opml xmlns:frss="https://freshrss.org/opml" version="2.0">
   <head>
     <title>FreshRSS</title>
-    <dateCreated>Tue, 15 Dec 2026 00:47:48 +0800</dateCreated>
+    <dateCreated>Wed, 16 Dec 2026 22:21:36 +0800</dateCreated>
   </head>
   <body>
+    <outline text="未分類"/>
     <outline text="Blogger">
+      <outline text="【The Last Child】" type="rss" xmlUrl="https://zuzuthink.blogspot.com/feeds/posts/default" htmlUrl="https://zuzuthink.blogspot.com/" description="追漫　/　創作　/　紀錄　/　音樂"/>
       <outline text="4THINK | 為自主思考而閲讀" type="rss" xmlUrl="https://4think.blog/rss/" htmlUrl="https://4think.blog/" description="4THINK 是 Roxas 楊大輝的知識部落格，深度解讀好書與思維方法，主題包括深度學習、深度思考、心理學與理性決策。"/>
       <outline text="13 的部落格" type="rss" xmlUrl="https://www.yishantsai.com/index.xml" htmlUrl="http://www.yishantsai.com/" description="Recent content on 13 的部落格"/>
+      <outline text="１１０號道路" type="rss" xmlUrl="https://route110.blog/index.xml" htmlUrl="https://route110.blog/" description="Recent content on １１０號道路"/>
+      <outline text="一起和 Yoon 聊心事" type="rss" xmlUrl="https://yoon.club/feed/" htmlUrl="https://yoon.club/" description="這是我的部落格。&#13;&#10;&#13;&#10;有想說的人生故事嗎？寫信給我吧～&#13;&#10;&#13;&#10;✉️ yoonverse.diary@gmail.com &#13;&#10;&#13;&#10;&lt;br&gt;&#13;&#10;&#13;&#10;📡 訂閱 RSS&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;..."/>
+      <outline text="小空間" type="rss" xmlUrl="https://mia.piccina.casa/atom.xml" htmlUrl="https://mia.piccina.casa/" description="我偏愛牢記此一可能——存在的理由不假外求"/>
+      <outline text="小麥的第二世界 Blog" type="rss" xmlUrl="https://my-blog.worldofwheat.cc/feed.xml" htmlUrl="https://blog2.worldofwheat.cc/blog" description="小麥的第二世界 Blog"/>
+      <outline text="水壺翔" type="rss" xmlUrl="https://water-bottle-fly.bearblog.dev/feed/" htmlUrl="https://water-bottle-fly.bearblog.dev/" description="部落卷 過度速成班&#13;&#10;&#10;各位平安，我是愛喝水的「水壺翔」，也是個先天失明的視障者！&#13;&#10;為甚麼叫「水壺翔」？ #&#13;&#10;&#13;&#10; 水：常見。 地球 70% 的組成，也是人體 70% 的成分。 此外，水也是聖經中，第一個提到的有形物件！&#13;&#10; 壺：樸實。 相對來說，大家更愛喝飲料，有時唾手可得（裝）的水，反而不受青睞。 但我不..."/>
+      <outline text="右衣" type="rss" xmlUrl="https://yoe1.bearblog.dev/feed/" htmlUrl="https://yoe1.bearblog.dev/" description="如果歸屬是人性所需，那麼，追求智識是我的必須；因此，達爾文這位上帝，靠著演化之手，把我隨機拋在沒有靈魂的世界，賦予了我使命，把熟悉事物，變得陌生。&#13;&#10;&#13;&#10;我的詩歌已經寫了 20 首以上，如果你不知道該看哪個，可以先入手這些：&#13;&#10;&#13;&#10;〈他死了，但她活了〉&#13;&#10;&#13;&#10;〈那雙在夜晚星空下的眼睛〉&#13;&#10;&#13;&#10;〈我感到疑惑〉&#13;&#10;&#13;..."/>
+      <outline text="生活中的心理學博士" type="rss" xmlUrl="https://psylifephd.com/feed/" htmlUrl="https://psylifephd.com/" description="這個網站是由輔仁大學心理學系副教授黃揚名維護的，希望透過這個網站來跟大家談論怎麼用心理學讓生活更美好"/>
+      <outline text="伊果的沒人看筆記本" type="rss" xmlUrl="https://igouist.github.io/index.xml" htmlUrl="https://igouist.github.io/" description="Recent content on 伊果的沒人看筆記本"/>
+      <outline text="冰室花园" type="rss" xmlUrl="https://blog.mattuy.top/blog/rss.xml" htmlUrl="https://blog.mattuy.top/blog/" description="冰室花园 - Haven Mattuy"/>
+      <outline text="安娜的自我探索與成長筆記" type="rss" xmlUrl="https://blog.anna-yufeng.com/rss.xml" htmlUrl="https://blog.anna-yufeng.com/" description="這裡會紀錄我復原自律神經、探索日常、偶爾回顧職場經驗和心情的過程。如果你偶爾想知道怎麼慢慢恢復生活，也歡迎一起來這裡晃晃。"/>
+      <outline text="羊大的部落格" type="rss" xmlUrl="https://blog.lamb.tw/atom.xml" htmlUrl="http://blog.lamb.tw/" description="一個名為羊大的視障者架設的部落格，記錄著生活瑣事，和可能不曾跟別人說過的小秘密"/>
+      <outline text="羊毛的可愛小窩" type="rss" xmlUrl="https://yomo-kawaii.idv.tw/rss2.xml" htmlUrl="https://yomo-kawaii.idv.tw/" description=".w."/>
+      <outline text="西瓜生長日記 🍉" type="rss" xmlUrl="https://watermelon.bearblog.dev/feed/" htmlUrl="https://watermelon.bearblog.dev/" description="Melon’s blog..."/>
+      <outline text="极客死亡计划 ｜ 極客死亡計劃" type="rss" xmlUrl="https://www.geedea.pro/index.xml" htmlUrl="https://www.geedea.pro/" description="極客死亡計劃：在「极客死亡计划」分区下的最新内容"/>
+      <outline text="沒事BlogBlogBlog" type="rss" xmlUrl="https://nfbbb.ddns.net/index.xml" htmlUrl="https://nfbbb.ddns.net/" description="Recent content in 首頁 on 沒事BlogBlogBlog"/>
+      <outline text="阿標 ilovemovie" type="rss" xmlUrl="https://ilovemovie.pika.page/posts_feed" htmlUrl="https://ilovemovie.pika.page/"/>
+      <outline text="幽星隨想" type="rss" xmlUrl="https://yuusei.bearblog.dev/feed/" htmlUrl="https://yuusei.bearblog.dev/" description="只是我的一點不知所云。&#13;&#10;我的貼文&#13;&#10;詩歌隨筆&#13;&#10;筆記區&#13;&#10;聯絡方式        &#13;&#10;Email: Divibear&#13;&#10;Signal: &lt;kbd&gt;yuusei2024.10&lt;/kbd&gt;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;..."/>
+      <outline text="皆米的記事本" type="rss" xmlUrl="https://jai33snotes.com/feed/" htmlUrl="https://jai33snotes.com/" description="ت Jaime’s Notes"/>
+      <outline text="范剛哲的部落格" type="rss" xmlUrl="https://fgzblog.com/zh-tw/index.xml" htmlUrl="https://fgzblog.com/zh-tw/" description="Recent content on 范剛哲的部落格"/>
+      <outline text="唐宋的數位工坊 - TSDY Lab - 全部更新" type="rss" xmlUrl="https://tsdylab.com/feed/all/" htmlUrl="https://tsdylab.com/" description="唐宋的數位工坊，記錄生活、技術、興趣與各種支線。"/>
+      <outline text="家醫科 陳文學醫師" type="rss" xmlUrl="https://fm-chen.tw/index.xml" htmlUrl="https://fm-chen.tw/" description="Recent content on 家醫科 陳文學醫師"/>
+      <outline text="烏龜漫遊 2.0" type="rss" xmlUrl="https://lankudot.airfishlab.com/feed.xml" htmlUrl="https://lankudot.airfishlab.com/" description="記錄分享在 Unity 上製作遊戲的筆記與心得"/>
+      <outline text="蛋餅的競程隨筆" type="rss" xmlUrl="https://omeletwithoutegg.github.io/index.xml" htmlUrl="https://omeletwithoutegg.github.io/" description="Recent content on 蛋餅的競程隨筆"/>
+      <outline text="這裡很多字" type="rss" xmlUrl="https://duajj.me/writing/rss.xml" htmlUrl="https://duajj.me/" description="寫一些我，和我以外的。"/>
+      <outline text="陳依琳 YI-LIN CHEN" type="rss" xmlUrl="https://im1010ioio.dev/rss.xml" htmlUrl="https://im1010ioio.dev/" description="A simple theme for personal blog sites, created for Astro framework"/>
+      <outline text="陳彥宇的部落格" type="rss" xmlUrl="https://www.polaris2o19.com/rss.xml" htmlUrl="https://www.polaris2o19.com/" description="在人工智慧產出內容的時代筆耕"/>
+      <outline text="雪榕 From Taiwan" type="rss" xmlUrl="https://srfromtaiwan.bearblog.dev/feed/" htmlUrl="https://srfromtaiwan.bearblog.dev/" description="Shue-Rong | Born in Taiwan. Shaped by Edinburgh, Frankfurt, Tokyo. Living on stage.&#13;&#10;喜歡彈琴跟漂泊的喜劇女子📍🇹🇼🏴󠁧󠁢󠁳󠁣󠁴󠁿🇩🇪🇯🇵..."/>
+      <outline text="朝八晚八 Blog" type="rss" xmlUrl="https://from8to8.com/happy/rss.xml" htmlUrl="https://from8to8.com/happy" description="朝八晚八 Blog"/>
+      <outline text="無糧殿" type="rss" xmlUrl="https://wuliangdian.com/index.xml" htmlUrl="https://wuliang.netlify.app/" description="無糧殿"/>
+      <outline text="綠橄欖筆記" type="rss" xmlUrl="https://oliveassignment.xyz/rss.xml" htmlUrl="https://oliveassignment.xyz/" description="Hi 我是 YC！正努力在所剩不多的下班時間，探索一些「不實用」的有趣事物，讓生活沒那麼枯燥。&#13;&#10;&#13;&#10;分享我喜愛、受啟發的內容，是探索樂趣時，路上留下的麵包屑。&#13;&#10;&#13;&#10;有任何想法歡迎來信：green.olive.assignment@gmail.com..."/>
+      <outline text="閱讀前哨站" type="rss" xmlUrl="https://readingoutpost.com/feed/" htmlUrl="https://readingoutpost.com/" description="Reading Outpost"/>
+      <outline text="樹懶得小天地" type="rss" xmlUrl="https://sloth-nook.bearblog.dev/feed/" htmlUrl="https://sloth-nook.bearblog.dev/" description="大家好！我是樹懶，一位全盲的視障者，也是一名中樞聽覺處理障礙（CAPD）個案，同時也患有相對嚴重的氣喘。在這裡，我會分享我對CAPD的理解、視障者在醫療與用藥上的實際經驗，以及生活中那些真實又有趣的片段。&#13;&#10;為什麼要開始寫這個部落格呢？ #&#13;&#10;因為在學習、研究和生活中，我發現許多議題似乎長期被忽視，例如，聽覺處理..." frss:unicityCriteria="sha1:link_published"/>
+      <outline text="鍵盤美食家週記" type="rss" xmlUrl="https://roakuo.com/feed" htmlUrl="https://roakuo.com/" description="關於Hi-Fi音響、美食、旅行與攝影"/>
+      <outline text="點擊此處返回首頁" type="rss" xmlUrl="https://togetoge.cc/feed.xml" htmlUrl="https://togetoge.cc/"/>
+      <outline text="蟬噪林愈靜" type="rss" xmlUrl="https://blog.linyuchin.com/feed/" htmlUrl="https://blog.linyuchin.com/" description="早安 (•ᴗ•)/&#13;&#10;&#13;&#10;這是林育瑨的 blog。&#13;&#10;&#13;&#10;減少使用主流社群網站幾年後，我選擇在這裡留下一些自己想留下的數位足跡。主要是一些生活觀察和想法，希望以後的自己看到會覺得有趣。&#13;&#10;使用說明&#13;&#10;用你最喜歡的裝置[^1] 閱讀此網站&#13;&#10;把這個網站存起來，或把這個網站加入 RSS 訂閱（怎麼做）&#13;&#10;如果讀完文章..."/>
+      <outline text="鏡想的頭腦反射" type="rss" xmlUrl="https://johnworker.bearblog.dev/feed/" htmlUrl="https://johnworker.bearblog.dev/" description="&lt;marquee&gt;這裡是鏡想的部落格  歡迎你的到來&lt;/marquee&gt;&#13;&#10;關於我的部落格：&#13;&#10;嗨，我是鏡想，平時在國營事業上班做職安衛管理，下班時則是一名業餘小說家，另外也喜歡讀書、玩魔術與花式切牌以及研究心理學。&#13;&#10;&#13;&#10;這裡是本人發布小說和故事以外的讀書筆記、靈感發想或隨言隨語的地方。如果這裡有甚麼內容，能讓..."/>
+      <outline text="蘇果的部落格" type="rss" xmlUrl="https://soogoino.com/index.xml" htmlUrl="https://soogoino.com/" description="Recent content on 蘇果的部落格"/>
+      <outline text="歡迎來到我的部落格 on PuzeLee" type="rss" xmlUrl="https://puzelee.cc/index.xml" htmlUrl="https://puzelee.cc/" description="Recent content in 歡迎來到我的部落格 on PuzeLee"/>
+      <outline text="ㄅlog ⟆‧ ͠⎼ ‧⟅" type="rss" xmlUrl="https://plog.bearblog.dev/feed/" htmlUrl="https://plog.bearblog.dev/" description="胡言亂語百變怪 ⟆‧ ͠⎼ ‧⟅"/>
+      <outline text="A吉胖的部落格 on FatApple's blog" type="rss" xmlUrl="https://fatapple0406.github.io/index.xml" htmlUrl="https://fatapple0406.github.io/" description="Recent content in A吉胖的部落格 on FatApple's blog"/>
       <outline text="Andy's Gamma" type="rss" xmlUrl="https://blog.andy-hu.com/feed/?type=rss" htmlUrl="https://blog.andy-hu.com/" description="Life is Long Gamma!"/>
       <outline text="Aster" type="rss" xmlUrl="https://gooseboop.com/index.xml" htmlUrl="https://gooseboop.com/" description="Recent content on Aster"/>
-      <outline text="A吉胖的部落格 on FatApple's blog" type="rss" xmlUrl="https://fatapple0406.github.io/index.xml" htmlUrl="https://fatapple0406.github.io/" description="Recent content in A吉胖的部落格 on FatApple's blog"/>
       <outline text="Bin'bin ㄟ跤跡" type="rss" xmlUrl="https://trail.bearblog.dev/feed/" htmlUrl="https://trail.bearblog.dev/" description="我&#13;&#10;上班族，喜歡旅遊、數位資訊，有一個寫了18年的 Blogger，由於出了一點問題，目前停止更新。對於IT資訊略懂，喜歡去別人活膩的地方，環保愛好盡量者。&#13;&#10;網站走向&#13;&#10;目前隨寫，邊走邊思考…重新定位中。&#13;&#10;聯絡方式&#13;&#10;Email&#13;&#10;tzyb8yvt6@mozmail.com..."/>
-      <outline text="blog.dm4.tw" type="rss" xmlUrl="https://blog.dm4.tw/feed.xml" htmlUrl="https://blog.dm4.tw/"/>
       <outline text="Blog on Boring Game" type="rss" xmlUrl="https://boringgameofficial.github.io/blog/index.xml" htmlUrl="https://boringgameofficial.github.io/blog/" description="Recent content in 貼文 on Boring Game"/>
       <outline text="Blog on Slownie" type="rss" xmlUrl="https://blog.slownie.com/blog/index.xml" htmlUrl="https://blog.slownie.com/blog/" description="Recent content&#10;    &#10;       in Blog&#10;    &#10;    on Slownie's Blog"/>
+      <outline text="blog.dm4.tw" type="rss" xmlUrl="https://blog.dm4.tw/feed.xml" htmlUrl="https://blog.dm4.tw/"/>
       <outline text="Carrot Blog" type="rss" xmlUrl="https://carrot.tw/index.xml" htmlUrl="https://carrot.tw/" description="Recent content on Carrot Blog"/>
       <outline text="Chang,Shih-Ting" type="rss" xmlUrl="https://chang-shih-ting.com/index.xml" htmlUrl="https://chang-shih-ting.com/" description="Recent content on Chang,Shih-Ting"/>
       <outline text="Cheng-Chih" type="rss" xmlUrl="https://blog.chengchih.me/index.xml" htmlUrl="http://blog.chengchih.me/" description="Cheng-Chih 的所有文章"/>
@@ -83,46 +124,6 @@
       <outline text="YoZ Blog" type="rss" xmlUrl="https://www.yozblog.com/index.xml" htmlUrl="https://www.yozblog.com/" description="Recent content on YoZ Blog"/>
       <outline text="Yu Blog Blog" type="rss" xmlUrl="https://chienyuc.blog/blog/rss.xml" htmlUrl="https://chienyuc.blog/blog" description="Yu Blog Blog"/>
       <outline text="yunColorBlog.com" type="rss" xmlUrl="https://yuncolorblog.com/index.xml" htmlUrl="https://yuncolorblog.com/" description="Recent content on yunColorBlog.com"/>
-      <outline text="【The Last Child】" type="rss" xmlUrl="https://zuzuthink.blogspot.com/feeds/posts/default" htmlUrl="https://zuzuthink.blogspot.com/" description="追漫　/　創作　/　紀錄　/　音樂"/>
-      <outline text="ㄅlog ⟆‧ ͠⎼ ‧⟅" type="rss" xmlUrl="https://plog.bearblog.dev/feed/" htmlUrl="https://plog.bearblog.dev/" description="胡言亂語百變怪 ⟆‧ ͠⎼ ‧⟅"/>
-      <outline text="一起和 Yoon 聊心事" type="rss" xmlUrl="https://yoon.club/feed/" htmlUrl="https://yoon.club/" description="這是我的部落格。&#13;&#10;&#13;&#10;有想說的人生故事嗎？寫信給我吧～&#13;&#10;&#13;&#10;✉️ yoonverse.diary@gmail.com &#13;&#10;&#13;&#10;&lt;br&gt;&#13;&#10;&#13;&#10;📡 訂閱 RSS&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;..."/>
-      <outline text="伊果的沒人看筆記本" type="rss" xmlUrl="https://igouist.github.io/index.xml" htmlUrl="https://igouist.github.io/" description="Recent content on 伊果的沒人看筆記本"/>
-      <outline text="冰室花园" type="rss" xmlUrl="https://blog.mattuy.top/blog/rss.xml" htmlUrl="https://blog.mattuy.top/blog/" description="冰室花园 - Haven Mattuy"/>
-      <outline text="右衣" type="rss" xmlUrl="https://yoe1.bearblog.dev/feed/" htmlUrl="https://yoe1.bearblog.dev/" description="如果歸屬是人性所需，那麼，追求智識是我的必須；因此，達爾文這位上帝，靠著演化之手，把我隨機拋在沒有靈魂的世界，賦予了我使命，把熟悉事物，變得陌生。&#13;&#10;&#13;&#10;我的詩歌已經寫了 20 首以上，如果你不知道該看哪個，可以先入手這些：&#13;&#10;&#13;&#10;〈他死了，但她活了〉&#13;&#10;&#13;&#10;〈那雙在夜晚星空下的眼睛〉&#13;&#10;&#13;&#10;〈我感到疑惑〉&#13;&#10;&#13;..."/>
-      <outline text="唐宋的數位工坊 - TSDY Lab - 全部更新" type="rss" xmlUrl="https://tsdylab.com/feed/all/" htmlUrl="https://tsdylab.com/" description="唐宋的數位工坊，記錄生活、技術、興趣與各種支線。"/>
-      <outline text="安娜的自我探索與成長筆記" type="rss" xmlUrl="https://blog.anna-yufeng.com/rss.xml" htmlUrl="https://blog.anna-yufeng.com/" description="這裡會紀錄我復原自律神經、探索日常、偶爾回顧職場經驗和心情的過程。如果你偶爾想知道怎麼慢慢恢復生活，也歡迎一起來這裡晃晃。"/>
-      <outline text="家醫科 陳文學醫師" type="rss" xmlUrl="https://fm-chen.tw/index.xml" htmlUrl="https://fm-chen.tw/" description="Recent content on 家醫科 陳文學醫師"/>
-      <outline text="小空間" type="rss" xmlUrl="https://mia.piccina.casa/atom.xml" htmlUrl="https://mia.piccina.casa/" description="我偏愛牢記此一可能——存在的理由不假外求"/>
-      <outline text="小麥的第二世界 Blog" type="rss" xmlUrl="https://my-blog.worldofwheat.cc/feed.xml" htmlUrl="https://blog2.worldofwheat.cc/blog" description="小麥的第二世界 Blog"/>
-      <outline text="幽星隨想" type="rss" xmlUrl="https://yuusei.bearblog.dev/feed/" htmlUrl="https://yuusei.bearblog.dev/" description="只是我的一點不知所云。&#13;&#10;我的貼文&#13;&#10;詩歌隨筆&#13;&#10;筆記區&#13;&#10;聯絡方式        &#13;&#10;Email: Divibear&#13;&#10;Signal: &lt;kbd&gt;yuusei2024.10&lt;/kbd&gt;&#13;&#10;&#13;&#10;&#13;&#10;&#13;&#10;..."/>
-      <outline text="朝八晚八 Blog" type="rss" xmlUrl="https://from8to8.com/happy/rss.xml" htmlUrl="https://from8to8.com/happy" description="朝八晚八 Blog"/>
-      <outline text="极客死亡计划 ｜ 極客死亡計劃" type="rss" xmlUrl="https://www.geedea.pro/index.xml" htmlUrl="https://www.geedea.pro/" description="極客死亡計劃：在「极客死亡计划」分区下的最新内容"/>
-      <outline text="樹懶得小天地" type="rss" xmlUrl="https://sloth-nook.bearblog.dev/feed/" htmlUrl="https://sloth-nook.bearblog.dev/" description="大家好！我是樹懶，一位全盲的視障者，也是一名中樞聽覺處理障礙（CAPD）個案，同時也患有相對嚴重的氣喘。在這裡，我會分享我對CAPD的理解、視障者在醫療與用藥上的實際經驗，以及生活中那些真實又有趣的片段。&#13;&#10;為什麼要開始寫這個部落格呢？ #&#13;&#10;因為在學習、研究和生活中，我發現許多議題似乎長期被忽視，例如，聽覺處理..." frss:unicityCriteria="sha1:link_published"/>
-      <outline text="歡迎來到我的部落格 on PuzeLee" type="rss" xmlUrl="https://puzelee.cc/index.xml" htmlUrl="https://puzelee.cc/" description="Recent content in 歡迎來到我的部落格 on PuzeLee"/>
-      <outline text="水壺翔" type="rss" xmlUrl="https://water-bottle-fly.bearblog.dev/feed/" htmlUrl="https://water-bottle-fly.bearblog.dev/" description="部落卷 過度速成班&#13;&#10;&#10;各位平安，我是愛喝水的「水壺翔」，也是個先天失明的視障者！&#13;&#10;為甚麼叫「水壺翔」？ #&#13;&#10;&#13;&#10; 水：常見。 地球 70% 的組成，也是人體 70% 的成分。 此外，水也是聖經中，第一個提到的有形物件！&#13;&#10; 壺：樸實。 相對來說，大家更愛喝飲料，有時唾手可得（裝）的水，反而不受青睞。 但我不..."/>
-      <outline text="沒事BlogBlogBlog" type="rss" xmlUrl="https://nfbbb.ddns.net/index.xml" htmlUrl="https://nfbbb.ddns.net/" description="Recent content in 首頁 on 沒事BlogBlogBlog"/>
-      <outline text="烏龜漫遊 2.0" type="rss" xmlUrl="https://lankudot.airfishlab.com/feed.xml" htmlUrl="https://lankudot.airfishlab.com/" description="記錄分享在 Unity 上製作遊戲的筆記與心得"/>
-      <outline text="無糧殿" type="rss" xmlUrl="https://wuliangdian.com/index.xml" htmlUrl="https://wuliang.netlify.app/" description="無糧殿"/>
-      <outline text="生活中的心理學博士" type="rss" xmlUrl="https://psylifephd.com/feed/" htmlUrl="https://psylifephd.com/" description="這個網站是由輔仁大學心理學系副教授黃揚名維護的，希望透過這個網站來跟大家談論怎麼用心理學讓生活更美好"/>
-      <outline text="皆米的記事本" type="rss" xmlUrl="https://jai33snotes.com/feed/" htmlUrl="https://jai33snotes.com/" description="ت Jaime’s Notes"/>
-      <outline text="綠橄欖筆記" type="rss" xmlUrl="https://oliveassignment.xyz/rss.xml" htmlUrl="https://oliveassignment.xyz/" description="Hi 我是 YC！正努力在所剩不多的下班時間，探索一些「不實用」的有趣事物，讓生活沒那麼枯燥。&#13;&#10;&#13;&#10;分享我喜愛、受啟發的內容，是探索樂趣時，路上留下的麵包屑。&#13;&#10;&#13;&#10;有任何想法歡迎來信：green.olive.assignment@gmail.com..."/>
-      <outline text="羊大的部落格" type="rss" xmlUrl="https://blog.lamb.tw/atom.xml" htmlUrl="http://blog.lamb.tw/" description="一個名為羊大的視障者架設的部落格，記錄著生活瑣事，和可能不曾跟別人說過的小秘密"/>
-      <outline text="羊毛的可愛小窩" type="rss" xmlUrl="https://yomo-kawaii.idv.tw/rss2.xml" htmlUrl="https://yomo-kawaii.idv.tw/" description=".w."/>
-      <outline text="范剛哲的部落格" type="rss" xmlUrl="https://fgzblog.com/zh-tw/index.xml" htmlUrl="https://fgzblog.com/zh-tw/" description="Recent content on 范剛哲的部落格"/>
-      <outline text="蘇果的部落格" type="rss" xmlUrl="https://soogoino.com/index.xml" htmlUrl="https://soogoino.com/" description="Recent content on 蘇果的部落格"/>
-      <outline text="蛋餅的競程隨筆" type="rss" xmlUrl="https://omeletwithoutegg.github.io/index.xml" htmlUrl="https://omeletwithoutegg.github.io/" description="Recent content on 蛋餅的競程隨筆"/>
-      <outline text="蟬噪林愈靜" type="rss" xmlUrl="https://blog.linyuchin.com/feed/" htmlUrl="https://blog.linyuchin.com/" description="早安 (•ᴗ•)/&#13;&#10;&#13;&#10;這是林育瑨的 blog。&#13;&#10;&#13;&#10;減少使用主流社群網站幾年後，我選擇在這裡留下一些自己想留下的數位足跡。主要是一些生活觀察和想法，希望以後的自己看到會覺得有趣。&#13;&#10;使用說明&#13;&#10;用你最喜歡的裝置[^1] 閱讀此網站&#13;&#10;把這個網站存起來，或把這個網站加入 RSS 訂閱（怎麼做）&#13;&#10;如果讀完文章..."/>
-      <outline text="西瓜生長日記 🍉" type="rss" xmlUrl="https://watermelon.bearblog.dev/feed/" htmlUrl="https://watermelon.bearblog.dev/" description="Melon’s blog..."/>
-      <outline text="這裡很多字" type="rss" xmlUrl="https://duajj.me/writing/rss.xml" htmlUrl="https://duajj.me/" description="寫一些我，和我以外的。"/>
-      <outline text="鍵盤美食家週記" type="rss" xmlUrl="https://roakuo.com/feed" htmlUrl="https://roakuo.com/" description="關於Hi-Fi音響、美食、旅行與攝影"/>
-      <outline text="鏡想的頭腦反射" type="rss" xmlUrl="https://johnworker.bearblog.dev/feed/" htmlUrl="https://johnworker.bearblog.dev/" description="&lt;marquee&gt;這裡是鏡想的部落格  歡迎你的到來&lt;/marquee&gt;&#13;&#10;關於我的部落格：&#13;&#10;嗨，我是鏡想，平時在國營事業上班做職安衛管理，下班時則是一名業餘小說家，另外也喜歡讀書、玩魔術與花式切牌以及研究心理學。&#13;&#10;&#13;&#10;這裡是本人發布小說和故事以外的讀書筆記、靈感發想或隨言隨語的地方。如果這裡有甚麼內容，能讓..."/>
-      <outline text="閱讀前哨站" type="rss" xmlUrl="https://readingoutpost.com/feed/" htmlUrl="https://readingoutpost.com/" description="Reading Outpost"/>
-      <outline text="阿標 ilovemovie" type="rss" xmlUrl="https://ilovemovie.pika.page/posts_feed" htmlUrl="https://ilovemovie.pika.page/"/>
-      <outline text="陳依琳 YI-LIN CHEN" type="rss" xmlUrl="https://im1010ioio.dev/rss.xml" htmlUrl="https://im1010ioio.dev/" description="A simple theme for personal blog sites, created for Astro framework"/>
-      <outline text="陳彥宇的部落格" type="rss" xmlUrl="https://www.polaris2o19.com/rss.xml" htmlUrl="https://www.polaris2o19.com/" description="在人工智慧產出內容的時代筆耕"/>
-      <outline text="雪榕 From Taiwan" type="rss" xmlUrl="https://srfromtaiwan.bearblog.dev/feed/" htmlUrl="https://srfromtaiwan.bearblog.dev/" description="Shue-Rong | Born in Taiwan. Shaped by Edinburgh, Frankfurt, Tokyo. Living on stage.&#13;&#10;喜歡彈琴跟漂泊的喜劇女子📍🇹🇼🏴󠁧󠁢󠁳󠁣󠁴󠁿🇩🇪🇯🇵..."/>
-      <outline text="點擊此處返回首頁" type="rss" xmlUrl="https://togetoge.cc/feed.xml" htmlUrl="https://togetoge.cc/"/>
-      <outline text="１１０號道路" type="rss" xmlUrl="https://route110.blog/index.xml" htmlUrl="https://route110.blog/" description="Recent content on １１０號道路"/>
     </outline>
     <outline text="English Blog">
       <outline text="Derek Sivers" type="rss" xmlUrl="https://sive.rs/podcast.rss" htmlUrl="https://sivers.org/" description="me reading my best work"/>
@@ -131,6 +132,25 @@
       <outline text="Seth's Blog" type="rss" xmlUrl="https://seths.blog/feed/" htmlUrl="https://seths.blog/" description="Seth Godin's Blog on marketing, tribes and respect"/>
     </outline>
     <outline text="Fun Blog">
+      <outline text="小米紀錄簿。" type="rss" xmlUrl="https://hjhmi89.bearblog.dev/feed/" htmlUrl="https://hjhmi89.bearblog.dev/" description="這是一個關於我日常碎語的記錄簿&#13;&#10;因為擁有一顆金魚腦，所以用文字和照片紀錄那些吃過喝過聚過經過路過拍過讀過看過聽過的各種（？&#13;&#10;&#13;&#10;&lt;div class=&quot;live-feed&quot;&gt;&#13;&#10;    &lt;div class=&quot;live-header&quot;&gt;&#13;&#10;        &lt;div class=&quot;header-left&quot;&gt;&#13;&#10;..."/>
+      <outline text="卡美桑的家" type="rss" xmlUrl="https://kamesun.com/index.xml" htmlUrl="https://kamesun.com/" description="Recent content on 卡美桑的家"/>
+      <outline text="只贏" type="rss" xmlUrl="https://www.onlywin.work/feed" htmlUrl="https://onlywin.substack.com/" description="💫在速食資訊橫行的時代，長文成了奢侈品，但我依然熱愛文字間的留白，與標點符號裡的自由。"/>
+      <outline text="我的部落格" type="rss" xmlUrl="https://e89295.com/blog/atom.xml" htmlUrl="https://e89295.com/blog/"/>
+      <outline text="那些沒人在乎的事" type="rss" xmlUrl="https://travlog.wei-lee.me/feeds/all.atom.xml" htmlUrl="https://travlog.wei-lee.me/" description="動畫、電影、音樂、料理與旅遊的觀後感與生活紀錄"/>
+      <outline text="侃侃而談。" type="rss" xmlUrl="https://blogg.ttheng.com/index.xml" htmlUrl="https://blogg.ttheng.com/" description="Recent content on 侃侃而談。"/>
+      <outline text="刷比小廢報 Scrubby Scraps" type="rss" xmlUrl="https://scrubbyinabox.substack.com/feed" htmlUrl="https://scrubbyinabox.substack.com/" description="雖然廢廢，但我很喜歡。"/>
+      <outline text="是 Ray 不是 Array" type="rss" xmlUrl="https://israynotarray.com/atom.xml" htmlUrl="https://israynotarray.com/" description="I'm a Software Engineer, and blogger."/>
+      <outline text="首頁 on AngeCI’s Blog" type="rss" xmlUrl="https://angeci.github.io/blog/zh/index.xml" htmlUrl="https://angeci.github.io/blog/zh/" description="Recent content in 首頁 on AngeCI’s Blog"/>
+      <outline text="粉红路" type="rss" xmlUrl="https://pinkway.mataroa.blog/rss/" htmlUrl="https://pinkway.mataroa.blog/"/>
+      <outline text="停止思考的話，" type="rss" xmlUrl="https://againitsme.wordpress.com/feed/" htmlUrl="https://againitsme.wordpress.com/" description="會不知道別人是用ChatGPT來唬弄你唷。（2025版本）"/>
+      <outline text="维基百科“历史上的今天”供稿" type="rss" xmlUrl="https://zh.wikipedia.org/w/api.php?action=featuredfeed&amp;feed=onthisday&amp;feedformat=atom" htmlUrl="https://zh.wikipedia.org/wiki/Wikipedia:%E9%A6%96%E9%A1%B5" description="这一天的历史事件"/>
+      <outline text="陳建中｜Tân Kiàn-tiong" type="rss" xmlUrl="https://kiantiong.com/index.xml" htmlUrl="https://www.kiantiong.com/" description="Recent content on 陳建中｜Tân Kiàn-tiong"/>
+      <outline text="資工小廢物 - JN" type="rss" xmlUrl="https://blog.giveanornot.com/index.xml" htmlUrl="https://blog.giveanornot.com/" description="Recent content on 資工小廢物 - JN"/>
+      <outline text="達二的基地" type="rss" xmlUrl="https://da2base.com/feed/" htmlUrl="https://da2base.com/"/>
+      <outline text="雷歐 Revol.C 的部落格" type="rss" xmlUrl="https://revolc.blog/index.xml" htmlUrl="https://revolc.blog/" description="Recent content on 雷歐 Revol.C 的部落格"/>
+      <outline text="銓chuan的生活手札" type="rss" xmlUrl="https://www.chuan0418.com/feed/" htmlUrl="https://www.chuan0418.com/" description="日常分享｜程式學習"/>
+      <outline text="廢文小天地 RSS" type="rss" xmlUrl="https://trashposts.com/rss.xml" htmlUrl="https://trashposts.com/" description="最新文章更新"/>
+      <outline text="樂樂人生" type="rss" xmlUrl="https://lelelife.bearblog.dev/feed/" htmlUrl="https://lelelife.bearblog.dev/" description="我在大學教書。這裡寫狗、教書，還有生活中的觀察。 最新文章 關於樂樂人生 對我來說，寫 Blog 像是在世界的某個地方挖一個小小的洞穴，門口有一面小小的旗子。 總有一天，會有人路過。"/>
       <outline text="Alex Hsu 徐小翔" type="rss" xmlUrl="https://alexhsu.com/rss.xml" htmlUrl="https://alexhsu.com/" description="關於獨立開發、生活和更多三分鐘熱度的個人網站"/>
       <outline text="Alice Hsu's Blog" type="rss" xmlUrl="https://alicehsu.blog/zh-tw/index.xml" htmlUrl="http://alicehsu.blog/zh-tw/" description="Recent content on Alice Hsu's Blog"/>
       <outline text="All posts | 所有貼文 on ttheng's microblog. | 侃侃而隨想極短文。" type="rss" xmlUrl="https://microblog.ttheng.com/index.xml" htmlUrl="https://microblog.ttheng.com/" description="Recent content in All posts | 所有貼文 on ttheng's microblog. | 侃侃而隨想極短文。"/>
@@ -154,7 +174,6 @@
       <outline text="noeBlog" type="rss" xmlUrl="https://noefly.cc/blog/rss.xml" htmlUrl="https://noefly.cc/" description="專屬於 noeFly 的部落格，會分享一些日常生活...... 和一些些抱怨。"/>
       <outline text="ordinarykuma的blog" type="rss" xmlUrl="https://ordinarykuma.bearblog.dev/feed/" htmlUrl="https://ordinarykuma.bearblog.dev/" description="　　這裡是ordinarykuma的天地，主要是發表電腦、個人想法相關的文章，通常的性質是作爲自己的筆記，有時也會發表其他類型的文章以及我的小小拙見。&#13;&#10;&#13;&#10;　　我是站長XJD，很高興大家可以看我的部落格（首頁就當作是自我介紹好了），我是一個喜歡用電腦的物理系學生（應該畢得了也業吧？我不知道大一上普物就上傅里葉轉..."/>
       <outline text="paullai.com" type="rss" xmlUrl="https://paullai.com/index.xml" htmlUrl="https://paullai.com/" description="Recent content on paullai.com"/>
-      <outline text="Pokan Art Gallery" type="rss" xmlUrl="https://www.pokanart.gallery/u/pokanart/rss.xml" htmlUrl="https://www.pokanart.gallery/" description="Pokan Art Gallery"/>
       <outline text="RayrrrrrR" type="rss" xmlUrl="https://rayrrrrrrr.bearblog.dev/feed/" htmlUrl="https://rayrrrrrrr.bearblog.dev/" description="在這個宏大宇宙中，如果有人碰巧遇上了我這顆漂流在太空的探測器，&#13;&#10;想向我發射訊號的話，請寄到此信箱: ruidewang546@gmail.com (我不定時會看)..."/>
       <outline text="Shuyu Pixelart" type="rss" xmlUrl="https://shuyulin1127.com/feed/" htmlUrl="https://shuyulin1127.com/" description="這是 Shuyu 的 Bear Blog&#13;&#10;&#13;&#10;&#13;&#10;kusudamered224&#13;&#10;&#13;&#10;&#13;&#10;這是本站的 RSS&#13;&#10;&#13;&#10;&#13;&#10;&lt;br&gt;&#13;&#10;最新文章&#13;&#10;{{ posts|limit:3 }}&#13;&#10;&#13;&#10;&lt;br&gt;&#13;&#10;&#13;&#10;shuyuart_88x31&#13;&#10;shuyulin1127_88x31&#13;&#10;shuyuicons_88x31&#13;..."/>
       <outline text="So!azy" type="rss" xmlUrl="https://blog.solazy.me/feed/" htmlUrl="https://blog.solazy.me/" description="Just a Lazy Sol..."/>
@@ -166,47 +185,26 @@
       <outline text="Wiwi.Blog Blog" type="rss" xmlUrl="https://wiwi.blog/blog/rss.xml" htmlUrl="https://wiwi.blog/blog" description="Wiwi.Blog Blog"/>
       <outline text="YangBear'Blog ᓚᘏᗢ" type="rss" xmlUrl="https://yangbear.bearblog.dev/feed/" htmlUrl="https://yangbear.bearblog.dev/" description="ただのB l o g&#13;&#10;&#13;&#10;就只是一個紀錄個人想法的地方..."/>
       <outline text="ローズ" type="rss" xmlUrl="https://note.com/rosenonote/rss" htmlUrl="https://note.com/rosenonote" description="日本文化が大好きな台湾人"/>
-      <outline text="侃侃而談。" type="rss" xmlUrl="https://blogg.ttheng.com/index.xml" htmlUrl="https://blogg.ttheng.com/" description="Recent content on 侃侃而談。"/>
-      <outline text="停止思考的話，" type="rss" xmlUrl="https://againitsme.wordpress.com/feed/" htmlUrl="https://againitsme.wordpress.com/" description="會不知道別人是用ChatGPT來唬弄你唷。（2025版本）"/>
-      <outline text="刷比小廢報 Scrubby Scraps" type="rss" xmlUrl="https://scrubbyinabox.substack.com/feed" htmlUrl="https://scrubbyinabox.substack.com/" description="雖然廢廢，但我很喜歡。"/>
-      <outline text="卡美桑的家" type="rss" xmlUrl="https://kamesun.com/index.xml" htmlUrl="https://kamesun.com/" description="Recent content on 卡美桑的家"/>
-      <outline text="只贏" type="rss" xmlUrl="https://www.onlywin.work/feed" htmlUrl="https://onlywin.substack.com/" description="💫在速食資訊橫行的時代，長文成了奢侈品，但我依然熱愛文字間的留白，與標點符號裡的自由。"/>
-      <outline text="小米紀錄簿。" type="rss" xmlUrl="https://hjhmi89.bearblog.dev/feed/" htmlUrl="https://hjhmi89.bearblog.dev/" description="這是一個關於我日常碎語的記錄簿&#13;&#10;因為擁有一顆金魚腦，所以用文字和照片紀錄那些吃過喝過聚過經過路過拍過讀過看過聽過的各種（？&#13;&#10;&#13;&#10;&lt;div class=&quot;live-feed&quot;&gt;&#13;&#10;    &lt;div class=&quot;live-header&quot;&gt;&#13;&#10;        &lt;div class=&quot;header-left&quot;&gt;&#13;&#10;..."/>
-      <outline text="廢文小天地 RSS" type="rss" xmlUrl="https://trashposts.com/rss.xml" htmlUrl="https://trashposts.com/" description="最新文章更新"/>
-      <outline text="我的部落格" type="rss" xmlUrl="https://e89295.com/blog/atom.xml" htmlUrl="https://e89295.com/blog/"/>
-      <outline text="是 Ray 不是 Array" type="rss" xmlUrl="https://israynotarray.com/atom.xml" htmlUrl="https://israynotarray.com/" description="I'm a Software Engineer, and blogger."/>
-      <outline text="樂樂人生" type="rss" xmlUrl="https://lelelife.bearblog.dev/feed/" htmlUrl="https://lelelife.bearblog.dev/" description="我在大學教書。這裡寫狗、教書，還有生活中的觀察。 最新文章 關於樂樂人生 對我來說，寫 Blog 像是在世界的某個地方挖一個小小的洞穴，門口有一面小小的旗子。 總有一天，會有人路過。"/>
-      <outline text="粉红路" type="rss" xmlUrl="https://pinkway.mataroa.blog/rss/" htmlUrl="https://pinkway.mataroa.blog/"/>
-      <outline text="维基百科“历史上的今天”供稿" type="rss" xmlUrl="https://zh.wikipedia.org/w/api.php?action=featuredfeed&amp;feed=onthisday&amp;feedformat=atom" htmlUrl="https://zh.wikipedia.org/wiki/Wikipedia:%E9%A6%96%E9%A1%B5" description="这一天的历史事件"/>
-      <outline text="資工小廢物 - JN" type="rss" xmlUrl="https://blog.giveanornot.com/index.xml" htmlUrl="https://blog.giveanornot.com/" description="Recent content on 資工小廢物 - JN"/>
-      <outline text="達二的基地" type="rss" xmlUrl="https://da2base.com/feed/" htmlUrl="https://da2base.com/"/>
-      <outline text="那些沒人在乎的事" type="rss" xmlUrl="https://travlog.wei-lee.me/feeds/all.atom.xml" htmlUrl="https://travlog.wei-lee.me/" description="動畫、電影、音樂、料理與旅遊的觀後感與生活紀錄"/>
-      <outline text="銓chuan的生活手札" type="rss" xmlUrl="https://www.chuan0418.com/feed/" htmlUrl="https://www.chuan0418.com/" description="日常分享｜程式學習"/>
-      <outline text="陳建中｜Tân Kiàn-tiong" type="rss" xmlUrl="https://kiantiong.com/index.xml" htmlUrl="https://www.kiantiong.com/" description="Recent content on 陳建中｜Tân Kiàn-tiong"/>
-      <outline text="雷歐 Revol.C 的部落格" type="rss" xmlUrl="https://revolc.blog/index.xml" htmlUrl="https://revolc.blog/" description="Recent content on 雷歐 Revol.C 的部落格"/>
-      <outline text="首頁 on AngeCI’s Blog" type="rss" xmlUrl="https://angeci.github.io/blog/zh/index.xml" htmlUrl="https://angeci.github.io/blog/zh/" description="Recent content in 首頁 on AngeCI’s Blog"/>
     </outline>
     <outline text="My blog">
+      <outline text="誰提到 shuojen.com｜IndiePing" type="rss" xmlUrl="https://indieping.giveanornot.com/feed/shuojen.com" htmlUrl="https://indieping.giveanornot.com/shuojen.com" description="IndiePing 新發現的 backlinks，目標 domain: shuojen.com"/>
       <outline text="Shuo-jen Blog" type="rss" xmlUrl="https://shuojen.com/blog/rss.xml" htmlUrl="https://shuojen.com/blog" description="訂閱追蹤最新的貼文！"/>
       <outline text="Shuo-jen Photography" type="rss" xmlUrl="https://shuojen.com/photoblog/rss.xml" htmlUrl="https://shuojen.com/photoblog" description="訂閱我的攝影紀錄。"/>
-      <outline text="誰提到 shuojen.com｜IndiePing" type="rss" xmlUrl="https://indieping.giveanornot.com/feed/shuojen.com" htmlUrl="https://indieping.giveanornot.com/shuojen.com" description="IndiePing 新發現的 backlinks，目標 domain: shuojen.com"/>
     </outline>
     <outline text="News"/>
     <outline text="Tech Blog">
+      <outline text="土石流防災－陳振宇的公職記事" type="rss" xmlUrl="https://cychen59.blogspot.com/feeds/posts/default" htmlUrl="https://cychen59.blogspot.com/" description="如果我的公務生涯上半場可以用「土石流防災」總結&lt;br&gt;&#10;那麼下半場我希望是「資料治理」"/>
+      <outline text="毛哥EM資訊密技" type="rss" xmlUrl="https://emtech.cc/rss.xml" htmlUrl="https://emtech.cc/" description="分享各種程式及軟體"/>
+      <outline text="魚之魷魂 SquidSpirit" type="rss" xmlUrl="https://squidspirit.com/feed.xml" htmlUrl="https://squidspirit.com/" description="大家好，我是 Squid 魷魚，身為一位軟體工程師，平常最喜歡埋首於程式碼的世界，鑽研各種新奇有趣的技術，在這裡，我會分享我的技術筆記、開發心得，還有各式各樣實用工具的評測與介紹，一起探索數位世界的無限可能吧！"/>
+      <outline text="愷開的部落格" type="rss" xmlUrl="https://blog.kalan.dev/rss.xml" htmlUrl="https://blog.kalan.dev/" description="好的技術文章不只傳遞知識，也傳遞觀點。這裡是我思考與書寫的地方。"/>
+      <outline text="綠角財經筆記" type="rss" xmlUrl="https://greenhornfinancefootnote.blogspot.com/feeds/2873928536745730786/comments/default" htmlUrl="http://greenhornfinancefootnote.blogspot.com/"/>
       <outline text="August Blue Games Blog" type="rss" xmlUrl="https://augustblue.games/zh/blog/rss.xml" htmlUrl="https://augustblue.games/zh/blog" description="August Blue Games Blog"/>
       <outline text="Chongxiの咖啡屋" type="rss" xmlUrl="https://xice.cx/rss.xml" htmlUrl="https://xice.cx/" description="Coffee, Code and Night. 在信息洪流之外，为思想留一张桌子。不追热点，只记录真正想留下的东西。"/>
       <outline text="Code and Me" type="rss" xmlUrl="https://blog.kyomind.tw/atom.xml" htmlUrl="https://blog.kyomind.tw/" description="Kyo 的程式與學習心得"/>
-      <outline text="Duran 的技術冶煉廠" type="rss" xmlUrl="https://dog0416.blogspot.com/feeds/posts/default?alt=rss" htmlUrl="https://dog0416.blogspot.com/" description="Program / Fitness / Travel / Photography / Life"/>
       <outline text="Home on ClixTW's Blog" type="rss" xmlUrl="https://clixtw.github.io/index.xml" htmlUrl="https://clixtw.github.io/" description="Recent content in 首頁 on ClixTW's Blog"/>
       <outline text="Ivon的部落格" type="rss" xmlUrl="https://ivonblog.com/index.xml" htmlUrl="https://ivonblog.com/" description="Recent content on Ivon的部落格"/>
       <outline text="Today I Learned Blog" type="rss" xmlUrl="https://til.trashposts.com/blog/rss.xml" htmlUrl="https://til.trashposts.com/blog" description="Today I Learned Blog"/>
       <outline text="Zeroplex 生活隨筆" type="rss" xmlUrl="https://blog.zeroplex.tw/feed/" htmlUrl="https://blog.zeroplex.tw/" description="軟體開發和生活瑣事"/>
-      <outline text="土石流防災－陳振宇的公職記事" type="rss" xmlUrl="https://cychen59.blogspot.com/feeds/posts/default" htmlUrl="https://cychen59.blogspot.com/" description="如果我的公務生涯上半場可以用「土石流防災」總結&lt;br&gt;&#10;那麼下半場我希望是「資料治理」"/>
-      <outline text="愷開的部落格" type="rss" xmlUrl="https://blog.kalan.dev/rss.xml" htmlUrl="https://blog.kalan.dev/" description="好的技術文章不只傳遞知識，也傳遞觀點。這裡是我思考與書寫的地方。"/>
-      <outline text="毛哥EM資訊密技" type="rss" xmlUrl="https://emtech.cc/rss.xml" htmlUrl="https://emtech.cc/" description="分享各種程式及軟體"/>
-      <outline text="綠角財經筆記" type="rss" xmlUrl="https://greenhornfinancefootnote.blogspot.com/feeds/2873928536745730786/comments/default" htmlUrl="http://greenhornfinancefootnote.blogspot.com/"/>
-      <outline text="魚之魷魂 SquidSpirit" type="rss" xmlUrl="https://squidspirit.com/feed.xml" htmlUrl="https://squidspirit.com/" description="大家好，我是 Squid 魷魚，身為一位軟體工程師，平常最喜歡埋首於程式碼的世界，鑽研各種新奇有趣的技術，在這裡，我會分享我的技術筆記、開發心得，還有各式各樣實用工具的評測與介紹，一起探索數位世界的無限可能吧！"/>
     </outline>
-    <outline text="未分類"/>
   </body>
 </opml>
