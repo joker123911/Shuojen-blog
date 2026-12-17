@@ -12,8 +12,6 @@ tags: [fun, note, rubiks, toy]
 
 剛開始想要玩魔術方塊的朋友這篇可能不適合，如果只是想學會，可以參考我之前寫的[學習資源](/docs/rubiks_cube/start#學習資源)，看我最愛的 Jperm 拍的[初心者教學](https://www.youtube.com/watch?v=7Ron6MN45LY&t=113s)一定沒問題的。
 
----
-
 ## TPS
 TPS 意指 turn / sec （步數/秒數），稍微移項一下，得到 sec = turn / tps，大方向就是你想要等號左側秒數越低，你 turn 就要越低，tps 就要越高。
 

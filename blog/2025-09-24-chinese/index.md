@@ -80,7 +80,6 @@ tags: [blog, fun]
 文中的拼音無法表示 2.5 聲的聲調於是沿用 2 聲代替。
 :::
 
----
 [^1]: [聲調學補充資料](https://www.ifreesite.com/pinyin-edu-8.htm)
 
 

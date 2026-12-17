@@ -1,0 +1,7 @@
+# Cloudflare Pages 轉址規則：https://developers.cloudflare.com/pages/configuration/redirects/
+# 建置時 static/ 會原封不動複製到 build/，Pages 讀取 build/_redirects。
+#
+# 2014 年（含）以前的舊文已下架（備份另存），舊網址導回貼文列表，避免 404。
+/blog/2012/* /blog/archive 301
+/blog/2013/* /blog/archive 301
+/blog/2014/* /blog/archive 301

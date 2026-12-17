@@ -17,8 +17,6 @@ import ChessStudy, { ChessStudyBlack } from '@site/src/components/Chess/ChessStu
 
 車兵對單車是實戰很常出現的殘局，可以看 Carlsen 示範如何簡單棄兵形成 Lucena position 獲勝，[《Magnus Carlsen Explains the Lucena Position (Building the Bridge)》](https://youtu.be/n-Or_qz30hI?t=508)。
 
----
-
 ## 第一課：王的位置
 
 最關鍵的判斷：
@@ -35,8 +33,6 @@ import ChessStudy, { ChessStudyBlack } from '@site/src/components/Chess/ChessStu
 
 簡單說：**防守方的王在兵前 → Philidor（和）；防守方的王被切開、兵在第 7 → Lucena（勝）。**
 
----
-
 ## 第二課：判斷流程
 
 看到一個車兵對單車的局面，依序判斷：
@@ -52,8 +48,6 @@ import ChessStudy, { ChessStudyBlack } from '@site/src/components/Chess/ChessStu
    - 還沒 → 攻方的目標就是把局面推進成 Lucena。
 4. **最後檢查：是不是邊兵（a、h 兵）？**
    - 是 → **Lucena 的搭橋不成立**，王會被關在角落，常常是和棋（第五課）。
-
----
 
 ## 第三課：Philidor 防守（守方和棋）
 
@@ -73,8 +67,6 @@ import ChessStudy, { ChessStudyBlack } from '@site/src/components/Chess/ChessStu
 :::warning[常見錯誤]
 守方最容易犯的錯是把車**縮在自己的底線**（第 8 橫線）被動防守。白王一旦上到第 6 橫線，黑王會同時面對底線殺棋和兵升變的威脅，通常就輸了。**車要積極，守在第六橫線。**
 :::
-
----
 
 ## 第四課：Lucena 搭橋（攻方必勝）
 
@@ -98,8 +90,6 @@ import ChessStudy, { ChessStudyBlack } from '@site/src/components/Chess/ChessStu
 **「四線搭橋」** 車放的橫線要讓王走到下一橫線時剛好能擋，所以兵在第 7 → 車放第 4。
 :::
 
----
-
 ## 第五課：例外，邊兵
 
 邊兵（a、h 兵）的 Lucena **不成立**。白王在 a8、白兵在 a7，只要黑王守在 c7/c8，白王永遠走不出角落：b 線一直被黑車或黑王控制，白車又沒辦法替王開路。
@@ -109,8 +99,6 @@ import ChessStudy, { ChessStudyBlack } from '@site/src/components/Chess/ChessStu
   pgn={`[FEN "K7/P1k5/8/8/8/8/7R/1r6 w - - 0 1"]
 1. Rc2+ {把黑王趕走。 [%csl Ra8]} 1... Kd7 2. Rc4 Kd6 {黑王隨時可以回到 c7，黑車守住 b 線，白王出不來，和棋。 [%cal Gd6c7] [%csl Rb8,Rb7]} *`}
 />
-
----
 
 ## 判斷練習
 
@@ -181,8 +169,6 @@ import ChessStudy, { ChessStudyBlack } from '@site/src/components/Chess/ChessStu
 黑兵一推到 e3，就佔掉了黑王原本可以躲將軍的位置，白車馬上跑到第 8 橫線從後面將軍，黑王沒地方躲。
 
 </details>
-
----
 
 ## 複習重點
 
