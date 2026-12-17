@@ -98,7 +98,7 @@ import Link from '@docusaurus/Link';
 
 <p className="abC-intro">網路應該是全人類共享的公共資源。我想要在我的網域，說我想說的話，做我想做的事。</p>
 
-<p className="abC-muted">不知道該怎麼開始嗎？請看<a href="https://blogblog.club/resources/">這裡</a>架設一個屬於自己的網站吧。</p>
+<p className="abC-intro abC-muted">（不知道該怎麼開始嗎？請看<a href="https://blogblog.club/resources/">這裡</a>架設一個屬於自己的網站吧。）</p>
 
 <div className="abC-marquee">
   <Marquee gradient={false} speed={50}>
