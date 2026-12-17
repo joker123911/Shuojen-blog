@@ -2,7 +2,7 @@
 <opml xmlns:frss="https://freshrss.org/opml" version="2.0">
   <head>
     <title>FreshRSS</title>
-    <dateCreated>Thu, 17 Dec 2026 18:47:52 +0800</dateCreated>
+    <dateCreated>Thu, 17 Dec 2026 20:15:17 +0800</dateCreated>
   </head>
   <body>
     <outline text="未分類"/>
@@ -32,6 +32,7 @@
       <outline text="唐宋的數位工坊 - TSDY Lab - 全部更新" type="rss" xmlUrl="https://tsdylab.com/feed/all/" htmlUrl="https://tsdylab.com/" description="唐宋的數位工坊，記錄生活、技術、興趣與各種支線。"/>
       <outline text="家醫科 陳文學醫師" type="rss" xmlUrl="https://fm-chen.tw/index.xml" htmlUrl="https://fm-chen.tw/" description="Recent content on 家醫科 陳文學醫師"/>
       <outline text="烏龜漫遊 2.0" type="rss" xmlUrl="https://lankudot.airfishlab.com/feed.xml" htmlUrl="https://lankudot.airfishlab.com/" description="記錄分享在 Unity 上製作遊戲的筆記與心得"/>
+      <outline text="第三夏尔 | Third Shire" type="rss" xmlUrl="https://thirdshire.com/index.xml" htmlUrl="https://thirdshire.com/" description="Recent content on 第三夏尔 | Third Shire feedId:41147805272531990+userId:77815577132853248"/>
       <outline text="蛋餅的競程隨筆" type="rss" xmlUrl="https://omeletwithoutegg.github.io/index.xml" htmlUrl="https://omeletwithoutegg.github.io/" description="Recent content on 蛋餅的競程隨筆"/>
       <outline text="這裡很多字" type="rss" xmlUrl="https://duajj.me/writing/rss.xml" htmlUrl="https://duajj.me/" description="寫一些我，和我以外的。"/>
       <outline text="陳依琳 YI-LIN CHEN" type="rss" xmlUrl="https://im1010ioio.dev/rss.xml" htmlUrl="https://im1010ioio.dev/" description="A simple theme for personal blog sites, created for Astro framework"/>
