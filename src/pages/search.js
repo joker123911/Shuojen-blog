@@ -321,7 +321,7 @@ export default function SearchPage() {
                   handleClear();
                 }
               }}
-              placeholder="輸入關鍵字（空白分隔多個詞進行比對）..."
+              placeholder="輸入關鍵字"
               style={{
                 width: '100%',
                 padding: '0.65rem 2.2rem 0.65rem 1rem',
@@ -518,10 +518,10 @@ export default function SearchPage() {
             }}
           >
             <p style={{ fontSize: '1.05rem', marginBottom: '0.5rem' }}>
-              💡 中文全文逐字檢索，支援多關鍵字（用空白隔開）
+              多個關鍵字以空白分隔
             </p>
             <p style={{ fontSize: '0.9rem' }}>
-              可檢索全站部落格貼文、攝影集、興趣清單與讀者留言。
+              範圍包含貼文、攝影、興趣與留言
             </p>
           </div>
         )}
