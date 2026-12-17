@@ -22,6 +22,7 @@ import Link from '@docusaurus/Link';
   .abC .abC-card .abC-mail { font-family: var(--ifm-font-family-monospace); font-size: 0.9rem; user-select: all; margin: 0; }
 
   .abC .abC-intro { margin: 2.5rem 0 0; line-height: 1.9; font-size: 1.05rem; }
+  .abC .abC-intro + .abC-intro { margin-top: 1rem; }
 
   .abC .abC-title {
     font-size: 1.15rem !important; font-weight: 600 !important;
@@ -93,7 +94,9 @@ import Link from '@docusaurus/Link';
   </div>
 </div>
 
-<p className="abC-intro">這裡是我記錄生活和興趣的地方，我支持開放自由的數位世界，大家應該享受沒有<strong>商業廣告</strong>、沒有<strong>演算法</strong>、沒有<strong>登入限制</strong>的社群自由，而不是限縮在大公司的框架下，等著它們隨時對你予取予求。</p>
+<p className="abC-intro">這裡是我記錄生活和興趣的地方。我認為個人網頁是最好的社群平台，不需要遷就廣告、演算法、服務條款。這些是科技公司幫大家訂的規矩。</p>
+
+<p className="abC-intro">網路應該是全人類共享的公共資源。我想要在我的網域，說我想說的話，做我想做的事。</p>
 
 <p className="abC-muted">不知道該怎麼開始嗎？請看<a href="https://blogblog.club/resources/">這裡</a>架設一個屬於自己的網站吧。</p>
 
