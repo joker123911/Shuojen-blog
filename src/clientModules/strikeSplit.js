@@ -6,6 +6,7 @@
  *
  * Docusaurus 是單頁應用，站內換頁不會觸發 DOMContentLoaded，
  * 所以除了首次載入、字型載入完成、視窗寬度改變之外，每次換頁後也要重跑。
+ * 留言是頁面載入後才從 API 抓回來畫的，所以也用 MutationObserver 盯著：有新的刪除線出現或內容變了就重跑。
  */
 import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
 
@@ -89,8 +90,22 @@ function split(el) {
   });
 }
 
+let observer = null;
+
 function run() {
   document.querySelectorAll(SELECTOR).forEach(split);
+  // 拆段本身也會改 DOM，把這些異動紀錄丟掉，不然會被自己觸發、一直重跑
+  if (observer) observer.takeRecords();
+}
+
+// 這筆異動跟刪除線有關嗎：新加進來的元素本身是或含有刪除線，或是刪除線裡面的內容變了
+function touchesStrike(record) {
+  const target = record.target.nodeType === 1 ? record.target : record.target.parentElement;
+  if (target && target.closest(SELECTOR)) return true;
+  for (const node of record.addedNodes) {
+    if (node.nodeType === 1 && (node.matches(SELECTOR) || node.querySelector(SELECTOR))) return true;
+  }
+  return false;
 }
 
 let raf = 0;
@@ -113,6 +128,13 @@ if (ExecutionEnvironment.canUseDOM) {
     }).observe(document.documentElement);
   } else {
     window.addEventListener('resize', later);
+  }
+
+  if (window.MutationObserver) {
+    observer = new MutationObserver((records) => {
+      if (records.some(touchesStrike)) later();
+    });
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 
   window.strikeSplit = run;
