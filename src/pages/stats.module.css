@@ -161,10 +161,42 @@
 
 .pathLink {
   position: relative;
-  display: block;
+  display: flex;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+/* 前綴（/blog/2026/12/16/）淡一點，而且先被截掉 */
+.pathHead {
+  flex: 0 1 auto;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
+  opacity: 0.6;
+}
+
+/* slug 不縮，除非它自己就比整格還長 */
+.pathTail {
+  flex: 0 0 auto;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 手機：數字欄窄一點，把空間留給路徑 */
+@media (max-width: 600px) {
+  .pageTable th,
+  .pageTable td {
+    padding: 6px 6px;
+  }
+
+  .pageTable th:nth-child(2) {
+    width: 3.2em;
+  }
+
+  .pageTable th:nth-child(3) {
+    width: 4.2em;
+  }
 }
 
 .axis {

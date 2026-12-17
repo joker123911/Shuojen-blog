@@ -293,6 +293,20 @@ function PageBreakdown({ adminKey, from, to, label }) {
   );
 }
 
+// 路徑拆成「前綴」和最後一段（slug）：寬度不夠時先把前綴（/blog/2026/12/16/）截成…，slug 盡量完整顯示
+function PathLabel({ path }) {
+  const full = displayPath(path);
+  const cut = full.lastIndexOf('/');
+  const head = cut > 0 ? full.slice(0, cut + 1) : '';
+  const tail = cut > 0 ? full.slice(cut + 1) : full;
+  return (
+    <a href={path} className={styles.pathLink} title={full}>
+      {head && <span className={styles.pathHead}>{head}</span>}
+      <span className={styles.pathTail}>{tail}</span>
+    </a>
+  );
+}
+
 function PageTable({ data }) {
   const { pages, total, pathCount, firstDay } = data;
   if (!pages.length) {
@@ -319,9 +333,7 @@ function PageTable({ data }) {
             <tr key={p.path}>
               <td className={styles.pathCell}>
                 <span className={styles.pathBar} style={{ width: `${(p.count / top) * 100}%` }} aria-hidden="true" />
-                <a href={p.path} className={styles.pathLink}>
-                  {displayPath(p.path)}
-                </a>
+                <PathLabel path={p.path} />
               </td>
               <td className={styles.num}>{fmt(p.count)}</td>
               <td className={styles.num}>{((p.count / total) * 100).toFixed(1)}%</td>
