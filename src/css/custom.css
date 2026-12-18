@@ -55,7 +55,6 @@
   --ifm-font-family-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", "Huninn", monospace;
 
   --ifm-code-font-size: 95%;
-  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.08); /* 程式碼區塊固定深底，所以用淺色疊加 */
 }
 
 /* 淺色模式背景與文字調優（方案 C：一體化平光灰） */
@@ -89,7 +88,6 @@
   --ifm-color-primary-light: #969696;
   --ifm-color-primary-lighter: #9c9c9c;
   --ifm-color-primary-lightest: #b1b1b1;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
 
 /* 表單元件預設不繼承頁面字型（瀏覽器會用系統字型），統一改為繼承粉圓 */
@@ -258,47 +256,113 @@ article img {
 }
 
 /* =========================================
-   8. 程式碼區塊繽紛高亮 (Vibrant Code Highlight)
+   8. 程式碼區塊：簡約灰階 (Minimal Code Block)
+   跟著淺色／深色模式切換；只留少量低彩度的語法色，其餘都是灰階。
+   Prism 主題的顏色是寫在行內 style 上的，所以這裡要用 !important 蓋過。
    ========================================= */
+:root,
+[data-theme='light'] {
+  --code-bg: #ececee;
+  --code-border: #dddde1;
+  --code-fg: #2b2b30;
+  --code-muted: #8e8e95;   /* 註解、行號 */
+  --code-punct: #77777e;   /* 括號、運算子 */
+  --code-keyword: #1f1f23; /* 關鍵字：不上色，只加粗 */
+  --code-string: #4f6b55;  /* 字串：灰綠 */
+  --code-number: #8a5f45;  /* 數字、常數：灰棕 */
+  --code-func: #3f5674;    /* 函式、標籤：灰藍 */
+  --code-attr: #6b5a7a;    /* 屬性：灰紫 */
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.05);
+}
 
-/* 1. 調整程式碼區塊的背景色與外觀 */
+[data-theme='dark'] {
+  --code-bg: #1d1d20;
+  --code-border: #2c2c31;
+  --code-fg: #d6d6da;
+  --code-muted: #6c6c74;
+  --code-punct: #8d8d95;
+  --code-keyword: #f0f0f2;
+  --code-string: #a7bfa9;
+  --code-number: #d2ab8f;
+  --code-func: #a9bbd4;
+  --code-attr: #c2b0d0;
+  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.06);
+}
+
 div[class*='codeBlockContainer_'] {
-  background-color: #1e1e24 !important; /* 如果想要對方那種帶紅的深褐底色，可以改成 #251a1a */
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  --prism-background-color: var(--code-bg);
+  --prism-color: var(--code-fg);
+  background-color: var(--code-bg) !important;
+  color: var(--code-fg) !important;
+  border: 1px solid var(--code-border);
+  border-radius: 6px;
+  box-shadow: none;
 }
 
-/* 2. 複製對方的繽紛配色（針對 Prism.js 標籤高亮） */
-
-/* 【草莓粉】用於：Markdown 括號內的文字、HTML 標籤名 (如 img) */
-.token.string,
-.token.tag,
-.token.keyword {
-  color: #ff557f !important; 
+div[class*='codeBlockContainer_'] pre {
+  background-color: transparent !important;
+  color: var(--code-fg) !important;
 }
 
-/* 【螢光綠】用於：網址 (URL)、HTML 屬性名稱 (如 src, alt) */
-.token.url,
-.token.attr-name,
-.token.property {
-  color: #a6e22e !important; 
+/* 有 title="..." 時的標題列 */
+div[class*='codeBlockTitle_'] {
+  background-color: transparent !important;
+  border-bottom: 1px solid var(--code-border) !important;
+  color: var(--code-muted);
+  font-size: 0.85em;
 }
 
-/* 【亮黃色】用於：HTML 屬性裡面的雙引號數值 */
-.token.attr-value {
-  color: #f1fa8c !important; 
+/* 行號 */
+span[class*='codeLineNumber_'] {
+  color: var(--code-muted) !important;
+  opacity: 0.7;
 }
 
-/* 【淺色】用於：驚嘆號、中括號、圓括號等符號 (!, [, ], (, )) */
-.token.punctuation,
-.token.operator {
-  color: #f8f8f2 !important; 
+/* 先把所有 token 歸回基本文字色，再挑幾種上色 */
+div[class*='codeBlockContainer_'] .token {
+  color: var(--code-fg) !important;
 }
 
-/* 【行號微調】讓左側的程式碼行號顏色不會太刺眼 */
-div[class*='codeBlockLines_'] {
-  color: #6272a4 !important;
+div[class*='codeBlockContainer_'] :is(.token.comment, .token.prolog, .token.doctype, .token.cdata) {
+  color: var(--code-muted) !important;
+  font-style: italic;
+}
+
+div[class*='codeBlockContainer_'] :is(.token.punctuation, .token.operator) {
+  color: var(--code-punct) !important;
+}
+
+div[class*='codeBlockContainer_'] :is(.token.keyword, .token.important, .token.selector, .token.atrule) {
+  color: var(--code-keyword) !important;
+  font-weight: 600;
+}
+
+div[class*='codeBlockContainer_'] :is(.token.string, .token.char, .token.template-string, .token.url, .token.regex) {
+  color: var(--code-string) !important;
+}
+
+div[class*='codeBlockContainer_'] :is(.token.number, .token.boolean, .token.constant, .token.symbol, .token.entity) {
+  color: var(--code-number) !important;
+}
+
+div[class*='codeBlockContainer_'] :is(.token.function, .token.class-name, .token.tag, .token.builtin) {
+  color: var(--code-func) !important;
+}
+
+div[class*='codeBlockContainer_'] :is(.token.attr-name, .token.property, .token.variable) {
+  color: var(--code-attr) !important;
+}
+
+div[class*='codeBlockContainer_'] .token.attr-value {
+  color: var(--code-string) !important;
+}
+
+/* 複製、換行按鈕：跟著底色走，不要突兀的框 */
+div[class*='codeBlockContainer_'] button[class*='copyButton'],
+div[class*='codeBlockContainer_'] button[class*='wordWrapButton'] {
+  background: var(--code-bg);
+  border-color: var(--code-border);
+  color: var(--code-muted);
 }
 
 /* =========================================

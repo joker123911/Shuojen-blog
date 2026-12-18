@@ -8,7 +8,7 @@ tags: [blog, note, tool]
 
 {/* truncate */}
 
-**算了，滑到什麼就看什麼吧，我希望只是個梗，不要變成現實阿！**
+**算了，滑到什麼就看什麼吧，我希望只是個哏，不要變成現實阿！**
 
 現今網路世界的內容，終其一生都看不完，選擇閱讀內容的好壞，我相信絕對是這個 AI 時代最重要的一件事。
 
@@ -32,6 +32,12 @@ RSS 閱讀器的選擇 [wiwi.video](https://wiwi.video/w/o6Y681m26yoUUuYWcAnEsL)
 
 ## 我的 RSS
 目前我的網站也剛設定好了 RSS 網址，在首頁下方的更多也可以找到，分別是
+
+全站 RSS（貼文＋攝影）：
+
+```
+https://shuojen.com/rss.xml
+```
 
 Blog 貼文 RSS：
 

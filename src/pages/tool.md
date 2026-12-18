@@ -147,4 +147,9 @@ description: 乾淨自由又無廣告的網頁小工具和小遊戲
     <p>底十字最佳解產生器，訓練魔術方塊很有用</p>
   </a>  
 
+  <a href="/seismic/" class="interest-card">
+    <h3>耐震規範閱讀器</h3>
+    <p>我最喜歡研讀耐震規範第 32 頁</p>
+  </a>
+
 </div>

@@ -2,7 +2,7 @@
 <opml xmlns:frss="https://freshrss.org/opml" version="2.0">
   <head>
     <title>FreshRSS</title>
-    <dateCreated>Thu, 17 Dec 2026 20:15:17 +0800</dateCreated>
+    <dateCreated>Fri, 18 Dec 2026 10:44:32 +0800</dateCreated>
   </head>
   <body>
     <outline text="未分類"/>
@@ -111,6 +111,7 @@
       <outline text="Sheracaolity" type="rss" xmlUrl="https://sheracaolity.ghost.io/rss/" htmlUrl="https://sheracaolity.ghost.io/" description="凡是自然捲的傢伙都是好人"/>
       <outline text="Skychoapth." type="rss" xmlUrl="https://skyhong.tw/rss/" htmlUrl="https://skyhong.tw/" description="Sky Hong 洪軾凱, a psychopath fallen from the sky. Blogging, backlogging, and exploring things that interest me."/>
       <outline text="StoryinSpirit - 遊樂靈的和平發源地" type="rss" xmlUrl="https://storyinspirit.com/blog/rss.xml" htmlUrl="https://storyinspirit.com/blog" description="分享扭轉世界景氣的核心"/>
+      <outline text="Taiwan 2.0" type="rss" xmlUrl="https://taiwan.chtsai.org/feed/" htmlUrl="https://taiwan.chtsai.org/" description="展望一個更美好的台灣"/>
       <outline text="Taxodium" type="rss" xmlUrl="https://taxodium.ink/rss.xml" htmlUrl="https://taxodium.ink/" description="That the powerful play goes on, and you may contribute a verse."/>
       <outline text="Those aren't written down are meant to be forgotten" type="rss" xmlUrl="https://blog.wei-lee.me/feeds/all.atom.xml" htmlUrl="https://blog.wei-lee.me/" description="開源、技術、閱讀，以及日常"/>
       <outline text="Ting Blog" type="rss" xmlUrl="https://aa10200809-svg.github.io/blog/rss.xml" htmlUrl="https://aa10200809-svg.github.io/blog" description="關於音樂、生活與技術的隨筆"/>

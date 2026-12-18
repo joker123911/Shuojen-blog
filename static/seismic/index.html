@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>202103231523320.pdf</title>
+<style>
+  :root { --k: 1; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body { background: #525659; font-family: "Segoe UI", "Microsoft JhengHei", sans-serif; overflow: hidden; }
+
+  /* ---- 工具列（仿瀏覽器內建 PDF 檢視器） ---- */
+  #bar { position: fixed; top: 0; left: 0; right: 0; height: 48px; background: #323639; color: #f1f1f1;
+         display: flex; align-items: center; padding: 0 16px; gap: 16px; font-size: 13px; z-index: 10;
+         box-shadow: 0 1px 4px rgba(0,0,0,.35); user-select: none; }
+  #bar .name { flex: 1 1 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
+  #bar .mid { display: flex; align-items: center; gap: 10px; }
+  #bar .right { flex: 1 1 0; display: flex; justify-content: flex-end; align-items: center; gap: 14px; }
+  #bar input#pg { width: 34px; background: #191b1c; color: #f1f1f1; border: 0; text-align: center;
+                  font: inherit; padding: 3px 0; border-radius: 2px; }
+  #bar .sep { width: 1px; height: 18px; background: rgba(255,255,255,.25); }
+  #bar button, #bar select { background: none; border: 0; color: #f1f1f1; font: inherit; cursor: pointer;
+                             border-radius: 50%; }
+  #bar button.ic { width: 30px; height: 30px; font-size: 18px; line-height: 30px; padding: 0; }
+  #bar button.ic:hover { background: rgba(255,255,255,.12); }
+  #bar #zv { min-width: 42px; text-align: center; background: #191b1c; padding: 3px 4px; border-radius: 2px; }
+  #bar select { border-radius: 2px; background: #323639; padding: 2px 0; }
+  #bar #status { cursor: pointer; opacity: .75; min-width: 46px; text-align: right; }
+  #bar svg { width: 20px; height: 20px; fill: #f1f1f1; vertical-align: middle; }
+
+  /* ---- 頁面 ---- */
+  #view { position: absolute; top: 48px; left: 0; right: 0; bottom: 0; overflow: auto; }
+  #pages { padding: 12px 0 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .page { position: relative; background: #fff; flex: none; overflow: hidden;
+          width: calc(var(--pw) * var(--k) * 1pt); height: calc(var(--ph) * var(--k) * 1pt);
+          box-shadow: 0 2px 6px rgba(0,0,0,.4); color: #000;
+          font-family: "Times New Roman", "DFKai-SB", "標楷體", "BiauKai", "Kaiti TC", serif; }
+  .page img { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
+  /* 閱讀頁上蓋掉被框壓到的原文 */
+  #mask { position: absolute; background: #fff; }
+
+  /* ---- 藏在頁面裡的閱讀框：字型、字級、行距與內文相同 ---- */
+  #memo { position: absolute; display: block; margin: 0; padding: 0; border: 0; outline: none; resize: none;
+          background: #fff; color: #000; overflow-y: scroll; scrollbar-width: none;
+          font-family: "Times New Roman", "DFKai-SB", "標楷體", "BiauKai", "Kaiti TC", serif;
+          font-size: calc(12 * var(--k) * 1pt); line-height: calc(24 * var(--k) * 1pt);
+          letter-spacing: calc(0.23 * var(--k) * 1pt);
+          white-space: pre-wrap; word-break: break-all; tab-size: 2; }
+  #memo::-webkit-scrollbar { display: none; }
+  #decoy { position: absolute; display: none; overflow: hidden; background: #fff; color: #000;
+           font-family: "Times New Roman", "DFKai-SB", "標楷體", "BiauKai", "Kaiti TC", serif;
+           font-size: calc(12 * var(--k) * 1pt); line-height: calc(24 * var(--k) * 1pt);
+           letter-spacing: calc(0.23 * var(--k) * 1pt); white-space: pre-wrap; word-break: break-all;
+           text-align: justify; user-select: text; }
+  #decoy .b { font-weight: bold; }
+  body.boss #decoy { display: block; }
+  body.boss #memo { visibility: hidden; }
+  #memo::selection { background: #b4d5fe; }
+</style>
+</head>
+<body>
+<div id="bar">
+  <div class="name">202103231523320.pdf</div>
+  <div class="mid">
+    <span><input id="pg" value="1"> / <span id="pt"></span></span>
+    <span class="sep"></span>
+    <button class="ic" id="zo" title="縮小">−</button>
+    <span id="zv">100%</span>
+    <button class="ic" id="zi" title="放大">+</button>
+  </div>
+  <div class="right">
+    <span id="status" title="點一下：存書籤">已儲存</span>
+    <select id="memo-rows" title="行數"></select>
+    <button class="ic" id="memo-load" title="開啟檔案"><svg viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg></button>
+    <input type="file" id="memo-file" accept=".txt,.epub,text/plain,application/epub+zip" hidden>
+  </div>
+</div>
+<div id="view"><div id="pages"></div></div>
+
+<script>
+var DATA = {"imgs":["001.webp","002.png","003.webp","004.png","005.png","006.png","007.png","008.png","009.png","010.png","011.png","012.png","013.png","014.png","015.png","016.png","017.png","018.png","019.png","020.png","021.png","022.png","023.png","024.png","025.png","026.png","027.png","028.png","029.png","030.png","031.png","032.png","033.png","034.png","035.png","036.png","037.png","038.png","039.png","040.png","041.png","042.png","043.png","044.png","045.png","046.png","047.png","048.png","049.png","050.png","051.png","052.png","053.png","054.png","055.png","056.png","057.png","058.png","059.png","060.png","061.png","062.png","063.png","064.png","065.png","066.png","067.png","068.png","069.png","070.png","071.png","072.png","073.png","074.png","075.png","076.png","077.png","078.png","079.png","080.png","081.png","082.png","083.png","084.png","085.png","086.png","087.png","088.png","089.png","090.png","091.png","092.png","093.png","094.png","095.png","096.png","097.png","098.png","099.png","100.png","101.png","102.png","103.png","104.png","105.png","106.png","107.png","108.png","109.png","110.png","111.png","112.png","113.png","114.png","115.png","116.png","117.png","118.png","119.png","120.png","121.png","122.png","123.png","124.png","125.png","126.png","127.png","128.png","129.png","130.png","131.png","132.png","133.png","134.png","135.png","136.png","137.png","138.png","139.png","140.png","141.png","142.png","143.png","144.png","145.png","146.png","147.png","148.png","149.png","150.png","151.png","152.png","153.png","154.png","155.png","156.png","157.png","158.png","159.png","160.png","161.png","162.png","163.png","164.png","165.png","166.png","167.png","168.png","169.png","170.webp","171.png","172.png","173.png","174.png","175.png","176.png","177.webp","178.png","179.png","180.png","181.png","182.png","183.png","184.png","185.png","186.png","187.png","188.webp","189.webp","190.webp","191.webp","192.webp","193.png","194.webp","195.webp","196.webp","197.png","198.webp","199.png","200.png","201.webp","202.webp","203.png","204.webp","205.webp","206.webp","207.png","208.png","209.png","210.png","211.png","212.png","213.png","214.png","215.png","216.png","217.webp","218.webp","219.png"],"lines":{"54":[{"x":89.9,"y":80.5,"s":12.0,"t":"檢查表與定性定量評估方式，篩選排序時尚須合併考量橋梁重要性指標等因素。","b":0},{"x":113.9,"y":105.6,"s":12.0,"t":"耐震能力詳細評估須配合現場實際調查檢測、結構體耐震容量之計算，及","b":0},{"x":89.9,"y":128.5,"s":12.0,"t":"訂定之耐震需求等綜合判斷橋梁之耐震能力。","b":0},{"x":113.9,"y":153.6,"s":12.0,"t":"耐震補強應根據現場檢測調查與耐震評估結果，釐定橋梁之補強策略、方案","b":0},{"x":89.9,"y":176.5,"s":12.0,"t":"與工法。","b":0},{"x":89.9,"y":216.7,"s":14.0,"t":"C1.2 耐震性能目標","b":1},{"x":89.9,"y":251.6,"s":12.0,"t":"C1.2.1 地震等級","b":1},{"x":113.9,"y":276.6,"s":12.0,"t":"耐震性能目標之地震等級以地震回歸期表示。回歸期之訂定係基於均布危害","b":0},{"x":89.9,"y":299.6,"s":12.0,"t":"度分析，考慮工址周圍約200 公里以內過去發生地震之規模、震央、震源深度以","b":0},{"x":89.9,"y":324.6,"s":12.0,"t":"及活動斷層之地震規模潛勢，並利用地震水平地表加速度以及結構水平譜加速度，","b":0},{"x":89.9,"y":347.6,"s":12.0,"t":"隨距離、地震規模變化之衰減律及其他地體構造等資料，經或然率理論分析而得。","b":0},{"x":113.9,"y":371.6,"s":12.0,"t":"等級Ⅱ地震定義為其水平譜加速度係數在50 年內被超越之機率為10%之地","b":0},{"x":89.9,"y":395.6,"s":12.0,"t":"震，此等級地震之回歸期約為475 年；等級Ⅲ地震定義為其水平譜加速度係數在","b":0},{"x":89.9,"y":419.6,"s":12.0,"t":"50 年內被超越之機率為2%之地震，此等級地震之回歸期約為2500 年。有關工","b":0},{"x":89.9,"y":444.7,"s":12.0,"t":"址堅實地盤短週期與一秒週期之水平譜加速度係數，及工址地盤分類，詳見第二","b":0},{"x":89.9,"y":467.6,"s":12.0,"t":"章規定。","b":0},{"x":89.9,"y":500.6,"s":12.0,"t":"C1.2.2 性能目標","b":1},{"x":113.9,"y":525.7,"s":12.0,"t":"本規範定義之性能目標可視為基本之性能要求，主管機關或設計者可依橋","b":0},{"x":89.9,"y":549.7,"s":12.0,"t":"梁重要性、橋齡、橋梁現況與補強經費等因素綜合考量訂定不同之耐震性能目","b":0},{"x":89.9,"y":572.6,"s":12.0,"t":"標。","b":0},{"x":114.0,"y":597.7,"s":12.0,"t":"本節所述為不同地震等級下之性能目標，至於橋梁該進行何種等級地震之","b":0},{"x":89.9,"y":620.6,"s":12.0,"t":"檢核則依1.2.3 節之規定。","b":0},{"x":113.9,"y":644.6,"s":12.0,"t":"本性能目標亦適用於隔震橋梁。","b":0},{"x":113.9,"y":668.6,"s":12.0,"t":"橋梁依其採用之設計規範年代分為兩類，分別為：","b":0},{"x":104.1,"y":692.6,"s":12.0,"t":"(1) 採用84 年版或其後部頒橋梁耐震設計規範設計之橋梁。","b":0},{"x":104.1,"y":716.6,"s":12.0,"t":"(2) 採用76 年版部頒規範或之前設計之橋梁。","b":0},{"x":104.1,"y":741.7,"s":12.0,"t":"橋梁依其重要性分為兩個類別，其規定依公路之種類、交通狀況、經濟性等因","b":0},{"x":291.6,"y":767.3,"s":12.0,"t":"32","b":0}],"55":[{"x":89.9,"y":80.5,"s":12.0,"t":"素決定，其重要程度之考慮因素，主要有下列數項：","b":0},{"x":104.1,"y":104.5,"s":12.0,"t":"(1) 地震後之救災、復舊工作對該橋梁之依賴程度。","b":0},{"x":104.1,"y":128.5,"s":12.0,"t":"(2) 橋梁受損後對其他結構物或其他設施所造成之影響程度。","b":0},{"x":104.1,"y":152.5,"s":12.0,"t":"(3) 橋梁機能喪失後，有無可替代其機能之構造物或設施。","b":0},{"x":104.1,"y":176.5,"s":12.0,"t":"(4) 橋梁修復所需之時間與費用。","b":0},{"x":89.9,"y":209.5,"s":12.0,"t":"C1.2.3 耐震性能檢核規定","b":1},{"x":113.9,"y":233.5,"s":12.0,"t":"為達成第1.2.2 節所預期之耐震性能要求，針對整體結構系統及局部構材之","b":0},{"x":89.9,"y":257.6,"s":12.0,"t":"變形，採用定量分析進行橋梁耐震性能檢核。","b":0},{"x":113.9,"y":281.6,"s":12.0,"t":"橋梁之耐震性能檢核，係為確保等級II 地震至等級III 地震所引致之結構變","b":0},{"x":89.9,"y":305.6,"s":12.0,"t":"形需求，均小於限定之位移容量。","b":0},{"x":356.1,"y":328.5,"s":11.9,"t":"","b":0},{"x":389.2,"y":329.6,"s":12.0,"t":"之比值，如表1-3 所示，","b":0},{"x":331.6,"y":329.8,"s":11.9,"t":"(","b":0},{"x":336.1,"y":329.8,"s":11.9,"t":"S","b":0},{"x":365.0,"y":329.8,"s":11.9,"t":"S","b":0},{"x":383.4,"y":329.8,"s":11.9,"t":")","b":0},{"x":113.9,"y":330.6,"s":12.0,"t":"另規定非彈性譜位移與非彈性譜位移容量","b":0},{"x":342.6,"y":337.2,"s":6.8,"t":"d u","b":0},{"x":347.1,"y":337.2,"s":6.8,"t":",","b":0},{"x":371.4,"y":337.2,"s":6.8,"t":"d y","b":0},{"x":375.9,"y":337.2,"s":6.8,"t":",","b":0},{"x":89.9,"y":354.6,"s":12.0,"t":"用以限制等級Ⅱ和等級Ⅲ地震作用下所允許之最大非彈性位移。非彈性位移容量","b":0},{"x":89.9,"y":377.6,"s":12.0,"t":"可經由第5.6 節獲得。","b":0},{"x":113.9,"y":402.7,"s":12.0,"t":"相較於一般震區，台北盆地因盆地效應顯著，橋梁結構物反覆變形次數較多，","b":0},{"x":89.9,"y":425.6,"s":12.0,"t":"故性能要求較一般震區嚴格，容許非彈性變形程度較小。","b":0},{"x":113.9,"y":450.7,"s":12.0,"t":"等級Ⅱ及等級Ⅲ地震之檢核目的，則為確保橋梁具備足夠韌性展現非線性變","b":0},{"x":89.9,"y":474.7,"s":12.0,"t":"形與消散能力，相關耐震性能檢核依第五章辦理。單一構材之韌性檢核，為方便","b":0},{"x":89.9,"y":497.6,"s":12.0,"t":"計算，以塑鉸區集中塑性鉸之轉角韌性檢核替代。","b":0},{"x":113.9,"y":522.7,"s":12.0,"t":"等級Ⅱ及等級Ⅲ地震作用下，橋墩或基樁單一構材之韌性需求，不得大於表","b":0},{"x":89.9,"y":545.6,"s":12.0,"t":"1-4 所列之韌性容量。表1-4 係以單柱式橋墩極限韌性容量為6.0；壁式橋墩強軸","b":0},{"x":89.9,"y":569.6,"s":12.0,"t":"方向 （撓曲或撓剪破壞）之極限韌性容量為3.0；壁式橋墩強軸方向（剪力破壞）","b":0},{"x":89.9,"y":593.6,"s":12.0,"t":"之極限韌性容量為1.0 當基準，並根據表1-3 之關係推算各工址之韌性容量上限","b":0},{"x":450.4,"y":616.2,"s":12.2,"t":"為1/2，","b":0},{"x":89.9,"y":617.6,"s":12.0,"t":"值。舉例而言，工址位於一般震區之重要橋梁，在等級II 地震所允許之","b":0},{"x":458.2,"y":625.2,"s":7.1,"t":"II","b":0},{"x":221.7,"y":637.0,"s":14.2,"t":"","b":1},{"x":244.6,"y":637.0,"s":14.2,"t":"","b":1},{"x":187.0,"y":639.9,"s":12.5,"t":"","b":0},{"x":249.6,"y":639.9,"s":12.5,"t":"","b":0},{"x":279.8,"y":639.9,"s":12.5,"t":"","b":0},{"x":206.3,"y":641.3,"s":12.5,"t":"1","b":0},{"x":226.5,"y":641.3,"s":12.5,"t":"6 1","b":0},{"x":234.2,"y":641.3,"s":12.5,"t":"-","b":0},{"x":256.5,"y":641.3,"s":12.5,"t":"1 2","b":0},{"x":264.3,"y":641.3,"s":12.5,"t":"/","b":0},{"x":288.8,"y":641.3,"s":12.5,"t":"3.5","b":0},{"x":303.3,"y":641.6,"s":12.0,"t":"；壁式橋墩強軸方向（撓曲或撓剪破壞）","b":0},{"x":89.9,"y":642.7,"s":12.0,"t":"故對於單柱式橋墩","b":0},{"x":125.7,"y":661.0,"s":14.2,"t":"","b":1},{"x":148.0,"y":661.0,"s":14.2,"t":"","b":1},{"x":91.0,"y":663.9,"s":12.5,"t":"","b":0},{"x":153.1,"y":663.9,"s":12.5,"t":"","b":0},{"x":183.3,"y":663.9,"s":12.5,"t":"","b":0},{"x":376.6,"y":664.2,"s":12.2,"t":"為1/3，故對於單柱式","b":0},{"x":110.3,"y":665.3,"s":12.5,"t":"1","b":0},{"x":130.3,"y":665.3,"s":12.5,"t":"3 1","b":0},{"x":137.6,"y":665.3,"s":12.5,"t":"-","b":0},{"x":160.0,"y":665.3,"s":12.5,"t":"1 2","b":0},{"x":167.7,"y":665.3,"s":12.5,"t":"/","b":0},{"x":192.6,"y":665.3,"s":12.5,"t":"2.0","b":0},{"x":209.6,"y":666.7,"s":12.0,"t":"。同理，如工址為台北盆地時，","b":0},{"x":384.4,"y":673.2,"s":7.1,"t":"II","b":0},{"x":155.5,"y":685.0,"s":14.2,"t":"","b":1},{"x":178.4,"y":685.0,"s":14.2,"t":"","b":1},{"x":120.9,"y":687.9,"s":12.5,"t":"","b":0},{"x":150.0,"y":687.9,"s":12.5,"t":"","b":0},{"x":189.2,"y":687.9,"s":12.5,"t":"","b":0},{"x":221.5,"y":687.9,"s":12.5,"t":"","b":0},{"x":140.2,"y":689.3,"s":12.5,"t":"1","b":0},{"x":163.2,"y":689.3,"s":12.5,"t":"6 1","b":0},{"x":168.0,"y":689.3,"s":12.5,"t":"-","b":0},{"x":199.0,"y":689.3,"s":12.5,"t":"1","b":0},{"x":201.0,"y":689.3,"s":12.5,"t":"/","b":0},{"x":216.1,"y":689.3,"s":12.5,"t":"3","b":0},{"x":234.0,"y":689.3,"s":12.5,"t":".","b":0},{"x":236.6,"y":689.3,"s":12.5,"t":"2","b":0},{"x":248.7,"y":689.6,"s":12.0,"t":"; 壁式橋墩強軸方向（撓曲或撓剪破壞）","b":0},{"x":89.9,"y":690.7,"s":12.0,"t":"橋墩","b":0},{"x":125.6,"y":709.0,"s":14.2,"t":"","b":1},{"x":147.7,"y":709.0,"s":14.2,"t":"","b":1},{"x":91.0,"y":711.9,"s":12.5,"t":"","b":0},{"x":152.8,"y":711.9,"s":12.5,"t":"","b":0},{"x":182.1,"y":711.9,"s":12.5,"t":"","b":0},{"x":110.2,"y":713.3,"s":12.5,"t":"1","b":0},{"x":130.1,"y":713.3,"s":12.5,"t":"3 1","b":0},{"x":137.4,"y":713.3,"s":12.5,"t":"-","b":0},{"x":159.7,"y":713.3,"s":12.5,"t":"1 3 1.67","b":0},{"x":167.4,"y":713.3,"s":12.5,"t":"/","b":0},{"x":213.6,"y":713.6,"s":12.0,"t":"。","b":0},{"x":291.6,"y":767.3,"s":12.0,"t":"33","b":0}],"56":[{"x":113.9,"y":79.6,"s":12.0,"t":"等級II 和等級III 地震亦應進行P 效應檢核，以確保橋梁不會因二次彎","b":0},{"x":89.9,"y":103.6,"s":12.0,"t":"矩之不穩定產生破壞。等級II 地震作用時P 效應之穩定指數不得超過0.20；","b":0},{"x":89.9,"y":127.6,"s":12.0,"t":"等級III 地震作用時P 效應之穩定指數不得超過0.25，否則應進行可考慮大變","b":0},{"x":89.9,"y":150.7,"s":14.0,"t":"形之幾何非線性動力分析，以確保系統之穩定性。","b":1},{"x":89.9,"y":192.7,"s":14.0,"t":"C1.3 耐震能力初步評估原則","b":1},{"x":113.9,"y":219.6,"s":12.0,"t":"如果有大量橋梁須進行耐震評估補強工作，可行的方法是發展一套簡便、快","b":0},{"x":89.9,"y":243.6,"s":12.0,"t":"速之方法來進行耐震能力初步評估，其後再配合橋梁重要性指標（含橋寬指標、","b":0},{"x":89.9,"y":267.6,"s":12.0,"t":"橋梁跨越道路指標及附掛維生管線指標）予以加權平均後加以篩選排序，供橋梁","b":0},{"x":89.9,"y":290.6,"s":12.0,"t":"後續選擇進行耐震能力詳細評估之依據。耐震能力初步評估詳見第四章之規定。","b":0},{"x":89.9,"y":330.7,"s":14.0,"t":"C1.4 耐震能力詳細評估原則","b":1},{"x":113.9,"y":357.6,"s":12.0,"t":"橋梁耐震能力詳細評估務求能夠實際反映橋梁的耐震能力，因此應依據橋梁","b":0},{"x":89.9,"y":381.6,"s":12.0,"t":"竣工圖或現地檢測所得之各項紀錄如材料強度、斷面尺寸、鋼筋混凝土構材配筋","b":0},{"x":89.9,"y":405.7,"s":12.0,"t":"細節與材料劣化情形（如混凝土中性化、混凝土氯離子含量偏高或鹼骨材效應等），","b":0},{"x":89.9,"y":429.7,"s":12.0,"t":"作為構材結構力學之計算基準。橋梁結構模型之建立，應力求幾何形狀、質量分","b":0},{"x":89.9,"y":453.7,"s":12.0,"t":"佈、構材斷面性質、支承及土壤與基礎結構互制等之模擬能夠準確。耐震能力詳","b":0},{"x":89.9,"y":476.6,"s":12.0,"t":"細評估詳見第五章之規定。","b":0},{"x":89.9,"y":516.8,"s":14.0,"t":"C1.5 耐震補強原則與策略","b":1},{"x":89.9,"y":551.6,"s":12.0,"t":"C1.5.1 補強原則","b":1},{"x":113.9,"y":576.7,"s":12.0,"t":"本規範補強策略指耐震補強的整體計畫。補強方案指改善耐震性能的思考方","b":0},{"x":89.9,"y":600.7,"s":12.0,"t":"向，如提升強度即是一種方案。補強工法指實際用以改善構件性能的技術。補強","b":0},{"x":89.9,"y":624.7,"s":12.0,"t":"策略與方案應根據耐震評估與現場檢測調查結果綜合判斷決定，可採用系統改善","b":0},{"x":89.9,"y":648.7,"s":12.0,"t":"補強或部分結構補強等來進行，並宜結合維修方便性、使用功能性及美觀等考量。","b":0},{"x":89.9,"y":672.7,"s":12.0,"t":"耐震補強設計應便於施工，並應考慮對日常交通之影響。橋梁進行耐震補強時，","b":0},{"x":89.9,"y":696.7,"s":12.0,"t":"其耐震性能需求應詳定於補強設計中。進行補強設計與施工計畫前應進行現地勘","b":0},{"x":89.9,"y":719.6,"s":12.0,"t":"查。","b":0},{"x":291.6,"y":767.3,"s":12.0,"t":"34","b":0}],"57":[{"x":113.9,"y":81.6,"s":12.0,"t":"補強作業宜優先考量系統補強或更換支承系統，利用降低地震力傳遞至下部","b":0},{"x":89.9,"y":104.5,"s":12.0,"t":"結構為原則，以盡量減少基礎補強。","b":0},{"x":89.9,"y":137.5,"s":12.0,"t":"C1.5.2 補強策略","b":1},{"x":113.9,"y":162.6,"s":12.0,"t":"耐震補強的目標在於確保目標地震作用下結構能具有期望之性能表現。對於","b":0},{"x":89.9,"y":186.6,"s":12.0,"t":"不同橋齡之新舊橋，本規範之性能目標為只要不發生落橋和橋柱崩塌情況，均允","b":0},{"x":89.9,"y":209.5,"s":12.0,"t":"許產生結構之損壞，且舊橋的損壞情況可能比新橋嚴重。","b":0},{"x":113.9,"y":234.6,"s":12.0,"t":"為提供適當的耐震性能，耐震補強工程通常較新建工程複雜也較昂貴。在某","b":0},{"x":89.9,"y":258.6,"s":12.0,"t":"些情況，假設忽略間接損失，補強所投入的金額可能遠比震後修復一座未補強的","b":0},{"x":89.9,"y":282.6,"s":12.0,"t":"橋梁高出許多。另既有橋梁可能因老、劣化或車輛超載等因素而降低使用性，或","b":0},{"x":89.9,"y":306.6,"s":12.0,"t":"減少使用年限，此情況如同橋梁經歷地震一般，亦會增加耐震補強的經費。所以","b":0},{"x":89.9,"y":330.6,"s":12.0,"t":"允許不同橋齡與重要性之橋梁具有不同程度之損壞，對所有需補強之橋梁是很重","b":0},{"x":89.9,"y":353.6,"s":12.0,"t":"要的。","b":0},{"x":113.9,"y":377.6,"s":12.0,"t":"當補強所需經費過高或有其它原因時，得將拆除重建納入評估。","b":0},{"x":89.9,"y":410.6,"s":12.0,"t":"C1.5.2.1 補強方案","b":1},{"x":89.9,"y":432.8,"s":12.0,"t":"(1) 防落系統補強","b":0},{"x":113.9,"y":458.6,"s":12.0,"t":"防落設施補強方案包括：(i)加長防落長度、(ii)增設防止落橋裝置，與(iii)增","b":0},{"x":89.9,"y":483.7,"s":12.0,"t":"設變位限制裝置。國內早期橋梁興建時尚無防落設施之相關規範，即使有設置相","b":0},{"x":89.9,"y":507.7,"s":12.0,"t":"關防落設施，但尚無法符合目前耐震相關規定，故對於有落橋之虞的橋梁應檢核","b":0},{"x":89.9,"y":530.6,"s":12.0,"t":"其防落設施是否足夠，並採取適當的補強措施。","b":0},{"x":89.9,"y":552.8,"s":12.0,"t":"(2) 結構系統補強","b":0},{"x":113.9,"y":579.7,"s":12.0,"t":"結構系統補強方案包含慣性力分散、功能性支承系統補強、隔震補強和減震","b":0},{"x":89.9,"y":603.7,"s":12.0,"t":"補強等，其目的為提昇整體橋梁系統之耐震性能或降低地震力需求。為提高地震","b":0},{"x":89.9,"y":627.7,"s":12.0,"t":"時支承之消能功能，部分橋梁之人造橡膠支承墊可能需考量予以置換為隔減震支","b":0},{"x":89.9,"y":651.7,"s":12.0,"t":"承，惟應特別考量其橋墩頂施工空間之施工性及對現有交通維持之影響。利用改","b":0},{"x":89.9,"y":675.7,"s":12.0,"t":"變橋單元之鉸接端及活動端，橋墩經由重新調整結構系統，將原本集中於某些橋","b":0},{"x":89.9,"y":699.7,"s":12.0,"t":"墩之地震慣性力轉移至其它橋墩或橋台，以降低該橋單元橋墩之地震力，達到以","b":0},{"x":89.9,"y":722.6,"s":12.0,"t":"最適當且經濟的方式提昇耐震能力至足夠標準即維修最小化。","b":0},{"x":89.9,"y":744.8,"s":12.0,"t":"(3) 結構構件補強或置換","b":0},{"x":291.6,"y":767.3,"s":12.0,"t":"35","b":0}],"58":[{"x":113.9,"y":80.5,"s":12.0,"t":"結構桿件補強或置換方案包括：(i)增加強度、(ii)提高韌性。藉由橋柱、帽梁、","b":0},{"x":89.9,"y":105.6,"s":12.0,"t":"基礎等增加構件之強度，與增大構件之變形能力即提高韌性，使橋梁得以抵抗更","b":0},{"x":89.9,"y":128.5,"s":12.0,"t":"大之地震。","b":0},{"x":89.9,"y":150.7,"s":12.0,"t":"(4) 地盤改良","b":0},{"x":113.9,"y":177.6,"s":12.0,"t":"經土壤液化潛能評估分析後，對於橋梁基礎可能因土壤液化，造成支承力不","b":0},{"x":89.9,"y":201.6,"s":12.0,"t":"足，基礎產生沉陷、傾斜、側向流動而破壞，必須選定適宜之補強工法，進行基","b":0},{"x":89.9,"y":224.5,"s":12.0,"t":"礎結構補強或地盤改良，以確保橋梁基礎之安全性與穩定性。","b":0},{"x":89.9,"y":246.8,"s":12.0,"t":"(5) 其他可信之可行方案","b":0},{"x":113.9,"y":273.6,"s":12.0,"t":"配合材料與技術的改良與發展，其他採用新材料或新工法之補強方案，若經","b":0},{"x":89.9,"y":296.6,"s":12.0,"t":"可信之驗證認為有效且施工上可行者，亦可選用。","b":0},{"x":89.9,"y":329.6,"s":12.0,"t":"C1.5.2.2 補強工法","b":1},{"x":113.9,"y":354.6,"s":12.0,"t":"近年來，橋梁耐震補強工法不斷推陳出新，針對上部結構、支承、支承墊座、","b":0},{"x":89.9,"y":378.6,"s":12.0,"t":"橋柱、橋塔等，都已發展出諸多可用的工法；甚至包含橋台與基礎亦有不少工法","b":0},{"x":89.9,"y":402.7,"s":12.0,"t":"可供參考使用。常見補強工法包括：加長防落長度、增設止震塊、增設防落拉桿、","b":0},{"x":89.9,"y":426.7,"s":12.0,"t":"支承置換、換裝隔震支承、增設消能裝置、簡支梁橋上部結構連續化、橋柱補強、","b":0},{"x":89.9,"y":449.6,"s":12.0,"t":"帽梁補強、基礎增厚、補樁和地盤改良等。","b":0},{"x":291.6,"y":767.3,"s":12.0,"t":"36","b":0}],"59":[{"x":230.1,"y":75.2,"s":18.0,"t":"第二章 目標地震","b":1},{"x":89.9,"y":135.7,"s":14.0,"t":"C2.1 通則","b":1},{"x":113.9,"y":161.5,"s":12.0,"t":"本規範之目標地震等級依回歸期不同分兩級。每一個震區分別給定0.3 秒週","b":0},{"x":89.9,"y":185.5,"s":12.0,"t":"期之反應譜值當作短週期結構物地震反應之標準，以及1.0 秒週期之反應譜值當","b":0},{"x":89.9,"y":210.6,"s":12.0,"t":"作中、長週期結構物地震反應之標準，並提供設計者所需的工址堅實地盤短週期","b":0},{"x":89.9,"y":233.5,"s":12.0,"t":"與一秒週期之設計地震水平譜加速度係數。此兩個週期（0.3 秒與1.0 秒）的回","b":0},{"x":89.9,"y":258.6,"s":12.0,"t":"歸期均相同，表示對此不同週期之結構物而言，其地震風險為一致。此外，考量","b":0},{"x":89.9,"y":282.6,"s":12.0,"t":"土壤非線性放大效應之條件下，配合台灣地盤分類標準與小震幅震波之工址放大","b":0},{"x":89.9,"y":306.6,"s":12.0,"t":"係數值，依比例修正得不同震區譜加速度係數所對應之工址放大係數。針對活動","b":0},{"x":89.9,"y":330.6,"s":12.0,"t":"斷層近域，以斷層近域調整因子修正斷層近域工址堅實地盤之震區水平譜加速度","b":0},{"x":89.9,"y":353.6,"s":12.0,"t":"係數。","b":0},{"x":89.9,"y":393.7,"s":14.0,"t":"C2.2 工址之地盤分類","b":1},{"x":113.9,"y":420.7,"s":12.0,"t":"本規範有關地盤之分類係依據公路橋梁耐震設計規範訂定。係參照美國","b":0},{"x":89.9,"y":443.6,"s":12.0,"t":"IBC2000[C2.1]，藉由工址地表面下30 公尺內之土層平均剪力波速","b":0},{"x":435.8,"y":443.6,"s":12.3,"t":"V","b":0},{"x":457.7,"y":444.7,"s":12.0,"t":"作為決定","b":0},{"x":442.9,"y":451.2,"s":7.1,"t":"S 30","b":0},{"x":89.9,"y":468.7,"s":12.0,"t":"工址地盤放大係數之地盤分類指標。除臺北盆地外，將臺灣地區之地盤分為三類。","b":0},{"x":89.9,"y":492.7,"s":12.0,"t":"若無法提供場址實際量測之土壤剪力波速值時，本規範參照日本道路橋梁示方書","b":0},{"x":488.2,"y":515.6,"s":12.0,"t":"uq 及","b":0},{"x":89.9,"y":516.7,"s":12.0,"t":"之波速換算公式，規定土壤剪力波波速除了可使用實際量測值外，亦可利用","b":0},{"x":435.9,"y":538.7,"s":12.5,"t":"N ","b":0},{"x":92.3,"y":539.6,"s":12.0,"t":"N 值換算而得。由於公路橋梁耐震設計規範（84 年版）[C2.2]係以","b":0},{"x":457.5,"y":540.0,"s":12.5,"t":"25","b":0},{"x":469.8,"y":540.7,"s":12.0,"t":"（黏性","b":0},{"x":138.9,"y":562.7,"s":12.5,"t":"N ","b":0},{"x":160.1,"y":564.0,"s":12.5,"t":"50","b":0},{"x":89.9,"y":564.7,"s":12.0,"t":"土層）或","b":0},{"x":172.6,"y":564.7,"s":12.0,"t":"（砂質土層）作為基盤面，而藉由經驗公式換算所得之土壤剪力","b":0},{"x":139.5,"y":586.2,"s":12.2,"t":"V ","b":0},{"x":287.6,"y":586.2,"s":12.2,"t":"","b":0},{"x":164.3,"y":587.6,"s":12.2,"t":"290m/s","b":0},{"x":264.7,"y":587.6,"s":12.2,"t":"V","b":0},{"x":297.0,"y":587.6,"s":12.2,"t":"270m/s","b":0},{"x":89.9,"y":588.7,"s":12.0,"t":"波速約為","b":0},{"x":202.7,"y":588.7,"s":12.0,"t":"；本規範以","b":0},{"x":334.6,"y":588.7,"s":12.0,"t":"作為第一類地盤與第二類地盤之","b":0},{"x":146.6,"y":595.2,"s":7.1,"t":"S","b":0},{"x":271.7,"y":595.2,"s":7.1,"t":"S 30","b":0},{"x":89.9,"y":611.6,"s":12.0,"t":"分界。","b":0},{"x":461.5,"y":635.6,"s":12.0,"t":"uq 及N 值","b":0},{"x":113.9,"y":636.7,"s":12.0,"t":"黏性或砂質之土壤剪力波波速除可使用實際量測值外，亦可利用","b":0},{"x":89.9,"y":659.6,"s":12.0,"t":"換算而得，但對於卵礫石層建議採實測資料較為可靠。","b":0},{"x":113.9,"y":684.7,"s":12.0,"t":"在許多地震事件中皆可觀察到所謂地盤場址效應，亦即地表運動特性受各個","b":0},{"x":89.9,"y":708.7,"s":12.0,"t":"工址局部土壤狀況之影響，且不同之搖晃程度將改變地盤週期，進而改變短週期","b":0},{"x":89.9,"y":731.6,"s":12.0,"t":"結構與長週期結構之譜加速度放大倍率。Idriss 利用1985 年墨西哥地震及1989","b":0},{"x":291.6,"y":767.3,"s":12.0,"t":"37","b":0}]},"w":595.3,"h":841.9,"reader":{"page":54,"bottom":765.7,"x":90,"w":416,"line":24},"total":219};
+</script>
+<script>
+(function () {
+  'use strict';
+  // 閱讀框內容存本機 IndexedDB（不受 localStorage 5MB 限制），捲動位置存 localStorage；頁面原始碼不含內文
+  var NS = 'bridge_memo_';
+  var KEY_SEL = NS + 'sel', KEY_ROWS = NS + 'rows', KEY_ZOOM = NS + 'zoom', KEY_VIEW = NS + 'view';
+
+  var view = document.getElementById('view');
+  var pagesEl = document.getElementById('pages');
+  var status = document.getElementById('status');
+  var R = DATA.reader;
+  var HELP = '', hasBook = false, disguised = false;
+
+  // ---------- 畫出規範頁面：原 PDF 頁面圖（pages/ 資料夾），捲到附近才下載 ----------
+  var pageEls = [], readerLines = DATA.lines[R.page];
+  var frag = document.createDocumentFragment();
+  var io = new IntersectionObserver(function (ents) {
+    ents.forEach(function (e) {
+      var img = e.target.firstChild;
+      if (e.isIntersecting) { if (!img.src) img.src = '/seismic/pages/' + DATA.imgs[+e.target.dataset.i]; }
+      else if (img.src && Math.abs(+e.target.dataset.i - curPage()) > 12) img.removeAttribute('src');
+    });
+  }, { root: document.getElementById('view'), rootMargin: '1200px 0px' });
+  DATA.imgs.forEach(function (_, pi) {
+    var p = document.createElement('div');
+    p.className = 'page';
+    p.dataset.i = pi;
+    p.style.cssText = '--pw:' + DATA.w + ';--ph:' + DATA.h;
+    var img = document.createElement('img');
+    img.alt = '';
+    img.decoding = 'async';
+    img.draggable = false;
+    p.appendChild(img);
+    pageEls.push(p);
+    frag.appendChild(p);
+  });
+  pagesEl.appendChild(frag);
+  pageEls.forEach(function (p) { io.observe(p); });
+  document.getElementById('pt').textContent = DATA.total;
+
+  var memo = document.createElement('textarea');
+  memo.id = 'memo';
+  memo.spellcheck = false;
+  memo.setAttribute('autocomplete', 'off');
+  var maskEl = document.createElement('div');
+  maskEl.id = 'mask';
+  pageEls[R.page].appendChild(maskEl);
+  pageEls[R.page].appendChild(memo);
+  var decoyEl = document.createElement('div');   // Enter 時蓋在閱讀框上的規範內文
+  decoyEl.id = 'decoy';
+  pageEls[R.page].appendChild(decoyEl);
+
+  // 版面行 → 段落（標題獨立一段、縮排行起新段）
+  function toParas(lines) {
+    var out = [], cur = null;
+    lines.forEach(function (l) {
+      if (l.s !== 12 || l.y > 760 || l.y < 60) return;   // 頁首頁尾
+      var indent = l.x >= 105;
+      if (l.b || indent || /^[(（]/.test(l.t) || !cur) {
+        if (cur) out.push(cur);
+        cur = { t: (indent ? '　　' : '') + l.t, b: l.b };
+      } else cur.t += l.t;
+      if (l.b) { out.push(cur); cur = null; }
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+  var restLines = [];
+  for (var pi2 = R.page + 1; DATA.lines[pi2]; pi2++) restLines = restLines.concat(DATA.lines[pi2]);
+  var decoyText = '';
+
+  // ---------- 縮放 ----------
+  var ZOOMS = [50, 67, 75, 80, 90, 100, 110, 125, 150, 175, 200];
+  var zoom = +localStorage.getItem(KEY_ZOOM) || 0;
+  if (!zoom) {   // 第一次：配合視窗寬度
+    var fit = Math.floor((window.innerWidth - 40) / (DATA.w * 4 / 3) * 100);
+    zoom = ZOOMS.filter(function (z) { return z <= fit; }).pop() || 50;
+    if (zoom > 125) zoom = 125;
+  }
+  function lineH() { return parseFloat(getComputedStyle(memo).lineHeight) || 32; }
+  function setZoom(z, keep) {
+    var line = memo.scrollTop / lineH();
+    var rel = view.scrollTop / (view.scrollHeight || 1);
+    zoom = z;
+    document.documentElement.style.setProperty('--k', z / 100);
+    document.getElementById('zv').textContent = z + '%';
+    localStorage.setItem(KEY_ZOOM, z);
+    layoutMemo();
+    memo.scrollTop = Math.round(line) * lineH();
+    if (keep) view.scrollTop = rel * view.scrollHeight;
+  }
+  document.getElementById('zi').onclick = function () {
+    var n = ZOOMS.filter(function (z) { return z > zoom; })[0]; if (n) setZoom(n, true);
+  };
+  document.getElementById('zo').onclick = function () {
+    var n = ZOOMS.filter(function (z) { return z < zoom; }).pop(); if (n) setZoom(n, true);
+  };
+
+  // ---------- 閱讀框行數：框底固定在頁面內文最後一行，往上長 ----------
+  var rowsSel = document.getElementById('memo-rows');
+  for (var r = 6; r <= 15; r++) rowsSel.add(new Option(r, r));
+  var rows = Math.min(15, Math.max(6, +localStorage.getItem(KEY_ROWS) || 8));
+  function layoutMemo() {
+    var k = 'var(--k)';
+    // 框頂：字的頂端對齊內文行（24pt 行高中 12pt 字置中，往上補半格）
+    var boxTop = R.bottom - rows * R.line - 5.5;
+    [memo, decoyEl].forEach(function (el) {
+      el.style.left = 'calc(' + R.x + ' * ' + k + ' * 1pt)';
+      el.style.top = 'calc(' + boxTop + ' * ' + k + ' * 1pt)';
+      el.style.width = 'calc(' + R.w + ' * ' + k + ' * 1pt)';
+      el.style.height = 'calc(' + (rows * R.line) + ' * ' + k + ' * 1pt)';
+    });
+    // 只要有一點點會被框蓋到的行就整行藏起來，接進框內（標題前後行距不是 24pt，不能只看行首）
+    var hidden = readerLines.filter(function (l) {
+      return l.y + l.s * 1.15 > boxTop && l.y < R.bottom;
+    });
+    // 白底遮住這些行（從第一行被藏的行上緣到框底，不會碰到上一行）
+    var mTop = Math.min(boxTop, hidden.length ? hidden[0].y - 3 : boxTop);
+    var mBot = R.bottom - 2;
+    maskEl.style.left = 'calc(70 * ' + k + ' * 1pt)';
+    maskEl.style.width = 'calc(460 * ' + k + ' * 1pt)';
+    maskEl.style.top = 'calc(' + mTop + ' * ' + k + ' * 1pt)';
+    maskEl.style.height = 'calc(' + (mBot - mTop) + ' * ' + k + ' * 1pt)';
+    var paras = toParas(hidden.concat(restLines));
+    decoyText = paras.map(function (p) { return p.t; }).join('\n');
+    decoyEl.textContent = '';
+    paras.forEach(function (p) {
+      var d = document.createElement('div');
+      if (p.b) d.className = 'b';
+      d.textContent = p.t;
+      decoyEl.appendChild(d);
+    });
+    if (typeof hasBook !== 'undefined' && !hasBook && HELP) memo.value = HELP + decoyText;
+  }
+  function setRows(n) {
+    rows = Math.min(15, Math.max(6, n | 0));
+    rowsSel.value = rows;
+    localStorage.setItem(KEY_ROWS, rows);
+    layoutMemo();
+  }
+  rowsSel.addEventListener('change', function () { setRows(+rowsSel.value); rowsSel.blur(); });
+  setRows(rows);
+  setZoom(zoom);
+
+  // ---------- 頁碼 ----------
+  var pgIn = document.getElementById('pg');
+  function curPage() {
+    var mid = view.scrollTop + view.clientHeight / 3;
+    for (var i = pageEls.length - 1; i >= 0; i--) if (pageEls[i].offsetTop <= mid) return i;
+    return 0;
+  }
+  var viewTimer;
+  view.addEventListener('scroll', function () {
+    if (document.activeElement !== pgIn) pgIn.value = curPage() + 1;
+    clearTimeout(viewTimer);
+    viewTimer = setTimeout(function () {
+      localStorage.setItem(KEY_VIEW, view.scrollTop / view.scrollHeight);
+    }, 500);
+  });
+  pgIn.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter') return;
+    var n = Math.min(DATA.total, Math.max(1, parseInt(pgIn.value, 10) || 1));
+    view.scrollTop = pageEls[n - 1].offsetTop - 12;
+    pgIn.blur();
+  });
+  pgIn.addEventListener('focus', function () { pgIn.select(); });
+
+  // ---------- 本機儲存（IndexedDB） ----------
+  var dbP = new Promise(function (ok, bad) {
+    var q = indexedDB.open('bridge-memo', 1);
+    q.onupgradeneeded = function () { q.result.createObjectStore('kv'); };
+    q.onsuccess = function () { ok(q.result); };
+    q.onerror = function () { bad(q.error); };
+  });
+  // 瀏覽器不給用 IndexedDB 時（部分瀏覽器開本機檔案）退回 localStorage
+  function dbGet(k) {
+    return dbP.then(function (db) {
+      return new Promise(function (ok, bad) {
+        var q = db.transaction('kv').objectStore('kv').get(k);
+        q.onsuccess = function () { ok(q.result); }; q.onerror = function () { bad(q.error); };
+      });
+    }).catch(function () { return localStorage.getItem(NS + k); });
+  }
+  function dbSet(k, v) {
+    return dbP.then(function (db) {
+      return new Promise(function (ok, bad) {
+        var t = db.transaction('kv', 'readwrite');
+        t.objectStore('kv').put(v, k);
+        t.oncomplete = function () { ok(); }; t.onerror = function () { bad(t.error); };
+      });
+    }, function () { localStorage.setItem(NS + k, v); });
+  }
+
+  function flash(txt) { status.textContent = txt; }
+
+  // ---------- 內文：沒書就顯示規範解說當偽裝 ----------
+  HELP = '【操作】點框外任一處後按 ← → 翻 4 行；Enter 切換偽裝／書本；右上資料夾圖示載入 txt / epub；點「已儲存」存書籤\n\n';
+
+  function savePosNow() {
+    if (disguised) return;
+    localStorage.setItem(KEY_SEL, JSON.stringify({
+      top: Math.round(memo.scrollTop / lineH()), start: memo.selectionStart, end: memo.selectionEnd
+    }));
+  }
+  function restorePos() {
+    var saved = localStorage.getItem(KEY_SEL);
+    if (!saved) { memo.scrollTop = 0; return; }
+    try {
+      var p = JSON.parse(saved);
+      memo.scrollTop = (p.top || 0) * lineH();
+      if (typeof p.start === 'number') { memo.selectionStart = p.start; memo.selectionEnd = p.end; }
+      memo.scrollTop = (p.top || 0) * lineH();
+    } catch (e) {}
+  }
+
+  dbGet('text').catch(function () { return null; }).then(function (t) {
+    if (typeof t === 'string') { hasBook = true; memo.value = t; }
+    else memo.value = HELP + decoyText;
+    restorePos();
+    // 檢視位置：上次的位置；第一次開就捲到閱讀框那頁
+    var v = localStorage.getItem(KEY_VIEW);
+    if (v !== null) view.scrollTop = +v * view.scrollHeight;
+    else view.scrollTop = pageEls[R.page].offsetTop + memo.offsetTop - view.clientHeight / 2;
+    pgIn.value = curPage() + 1;
+  });
+
+  // Enter：老闆鍵，在閱讀框上蓋一層排好版的規範內文；書本內容與位置完全不動
+  function toggleDisguise() {
+    if (!disguised) savePosNow();
+    disguised = !disguised;
+    document.body.classList.toggle('boss', disguised);
+    if (disguised) memo.blur();
+  }
+
+  // ---------- 載入 txt / epub（只需一次，之後存在本機） ----------
+  var fileIn = document.getElementById('memo-file');
+  document.getElementById('memo-load').addEventListener('click', function () { fileIn.click(); });
+  fileIn.addEventListener('change', function () {
+    var f = fileIn.files[0];
+    if (!f) return;
+    var isEpub = /\.epub$/i.test(f.name) || f.type === 'application/epub+zip';
+    flash(isEpub ? '解析中…' : '讀取中…');
+    f.arrayBuffer().then(function (buf) {
+      return isEpub ? readEpub(buf) : decodeText(new Uint8Array(buf));
+    }).then(applyBook).catch(function (err) {
+      console.error(err);
+      flash(isEpub ? 'epub 讀取失敗' : '讀取失敗');
+    });
+    fileIn.value = '';
+  });
+
+  function applyBook(text) {
+    text = text.replace(/\r\n?/g, '\n');
+    if (disguised) toggleDisguise();
+    hasBook = true;
+    memo.value = text;
+    localStorage.removeItem(KEY_SEL);   // 新書從頭
+    memo.scrollTop = 0;
+    memo.selectionStart = memo.selectionEnd = 0;
+    return dbSet('text', text).then(function () {
+      flash('已儲存 ✓');
+      setTimeout(function () { flash('已儲存'); }, 1200);
+    }, function () { flash('存不下'); });
+  }
+
+  // 文字檔編碼：BOM → UTF-8 → Big5 → GB18030
+  function decodeText(u8) {
+    if (u8[0] === 0xEF && u8[1] === 0xBB && u8[2] === 0xBF) return new TextDecoder('utf-8').decode(u8);
+    if (u8[0] === 0xFF && u8[1] === 0xFE) return new TextDecoder('utf-16le').decode(u8);
+    if (u8[0] === 0xFE && u8[1] === 0xFF) return new TextDecoder('utf-16be').decode(u8);
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(u8); } catch (e) {}
+    var best = null, bestBad = Infinity;
+    ['big5', 'gb18030'].forEach(function (enc) {
+      var t = new TextDecoder(enc).decode(u8);
+      var bad = (t.match(/\uFFFD/g) || []).length;
+      if (bad < bestBad) { best = t; bestBad = bad; }
+    });
+    return best;
+  }
+
+  // ---------- epub：自己解 zip（瀏覽器內建 DecompressionStream），依 spine 抽各章純文字 ----------
+  function unzip(buf) {
+    var dv = new DataView(buf), u8 = new Uint8Array(buf), i;
+    for (i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) if (dv.getUint32(i, true) === 0x06054b50) break;
+    if (i < 0 || dv.getUint32(i, true) !== 0x06054b50) throw new Error('not a zip');
+    var n = dv.getUint16(i + 10, true), off = dv.getUint32(i + 16, true);
+    var files = {}, utf8 = new TextDecoder('utf-8');
+    for (var k = 0; k < n; k++) {
+      if (dv.getUint32(off, true) !== 0x02014b50) break;
+      var method = dv.getUint16(off + 10, true), csize = dv.getUint32(off + 20, true);
+      var nl = dv.getUint16(off + 28, true), el = dv.getUint16(off + 30, true), cl = dv.getUint16(off + 32, true);
+      var lho = dv.getUint32(off + 42, true);
+      var name = utf8.decode(u8.subarray(off + 46, off + 46 + nl));
+      files[name] = { method: method, csize: csize, lho: lho };
+      off += 46 + nl + el + cl;
+    }
+    function read(name) {
+      var e = files[name];
+      if (!e) return Promise.resolve(null);
+      var start = e.lho + 30 + dv.getUint16(e.lho + 26, true) + dv.getUint16(e.lho + 28, true);
+      var raw = u8.subarray(start, start + e.csize);
+      if (e.method === 0) return Promise.resolve(utf8.decode(raw));
+      var ds = new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+      return new Response(ds).arrayBuffer().then(function (b) { return utf8.decode(b); });
+    }
+    return { read: read, names: Object.keys(files) };
+  }
+
+  function resolvePath(base, href) {
+    var parts = (base + href).split('/'), out = [];
+    parts.forEach(function (p) { if (p === '..') out.pop(); else if (p !== '.' && p !== '') out.push(p); });
+    return out.join('/');
+  }
+
+  function readEpub(buf) {
+    var zip = unzip(buf);
+    return zip.read('META-INF/container.xml').then(function (xml) {
+      var opfPath = new DOMParser().parseFromString(xml, 'application/xml')
+        .querySelector('rootfile').getAttribute('full-path');
+      var base = opfPath.indexOf('/') >= 0 ? opfPath.replace(/[^/]*$/, '') : '';
+      return zip.read(opfPath).then(function (opfXml) {
+        var opf = new DOMParser().parseFromString(opfXml, 'application/xml');
+        var href = {};
+        Array.prototype.forEach.call(opf.getElementsByTagNameNS('*', 'item'), function (it) {
+          href[it.getAttribute('id')] = it.getAttribute('href');
+        });
+        var order = [];
+        Array.prototype.forEach.call(opf.getElementsByTagNameNS('*', 'itemref'), function (ref) {
+          var h = href[ref.getAttribute('idref')];
+          if (h) order.push(resolvePath(base, decodeURIComponent(h.split('#')[0])));
+        });
+        return Promise.all(order.map(function (p) {
+          return zip.read(p).then(function (s) { return s ? htmlToText(s) : ''; });
+        })).then(function (ch) { return ch.filter(Boolean).join('\n\n\n'); });
+      });
+    });
+  }
+
+  function htmlToText(html) {
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    doc.querySelectorAll('script,style,rt,rp').forEach(function (n) { n.remove(); });
+    doc.querySelectorAll('p,br,div,h1,h2,h3,h4,h5,h6,li,tr').forEach(function (n) {
+      n.appendChild(doc.createTextNode('\n'));
+    });
+    return (doc.body ? doc.body.textContent : '')
+      .replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  }
+
+  // ---------- 編輯自動存、位置自動存 ----------
+  var saveTimer = null;
+  memo.addEventListener('input', function () {
+    if (disguised) return;
+    clearTimeout(saveTimer);
+    flash('編輯中…');
+    saveTimer = setTimeout(function () {
+      hasBook = true;
+      dbSet('text', memo.value).then(function () { flash('已儲存'); }, function () { flash('存不下'); });
+    }, 1000);
+  });
+  var posTimer = null;
+  function savePos() { clearTimeout(posTimer); posTimer = setTimeout(savePosNow, 1000); }
+  memo.addEventListener('scroll', savePos);
+  memo.addEventListener('keyup', savePos);
+  memo.addEventListener('click', savePos);
+
+  // 捲動停下後對齊整行，避免字被切一半
+  var snapTimer;
+  memo.addEventListener('scroll', function () {
+    clearTimeout(snapTimer);
+    snapTimer = setTimeout(function () {
+      var lh = lineH(), max = memo.scrollHeight - memo.clientHeight;
+      if (memo.scrollTop >= max - 1) return;
+      var t = Math.round(memo.scrollTop / lh) * lh;
+      if (Math.abs(memo.scrollTop - t) > 0.5) memo.scrollTop = t;
+    }, 150);
+  });
+
+  // Enter 偽裝切換（頁碼框內的 Enter 是跳頁；中文輸入法選字中的 Enter 不算）
+  // 在閱讀框內按 Enter 也是切換，不會插入換行；游標不在框內時 ← → 翻 4 行
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229 && e.target !== pgIn) {
+      e.preventDefault(); toggleDisguise(); return;
+    }
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    if (document.activeElement === memo || document.activeElement === pgIn) return;
+    e.preventDefault();
+    memo.scrollTop += (e.key === 'ArrowRight' ? 1 : -1) * lineH() * 4;
+    savePos();
+  });
+
+  // 點「已儲存」= 立即存書籤
+  status.addEventListener('click', function () {
+    if (disguised) return;
+    savePosNow();
+    if (hasBook) dbSet('text', memo.value);
+    flash('已儲存 ✓');
+    setTimeout(function () { flash('已儲存'); }, 1200);
+  });
+})();
+</script>
+</body>
+</html>

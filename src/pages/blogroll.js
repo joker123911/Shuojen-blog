@@ -45,6 +45,10 @@ export default function BlogrollPage() {
             padding-top: 1.5rem;
             border-top: 1px solid var(--ifm-color-emphasis-200);
           }
+          .blogroll-badge-link {
+            flex-shrink: 0;
+            line-height: 0;
+          }
           .blogroll-badge img {
             border-radius: 0;
             flex-shrink: 0;
@@ -99,7 +103,9 @@ export default function BlogrollPage() {
 
           {/* 部落格徽章 */}
           <div className="blogroll-badge">
-            <img src="/img/blogroll_logo.png" alt="shuojen 的徽章" />
+            <Link to="/blog/2026/04/21/blogroll_logo" className="blogroll-badge-link" title="部落卷徽章">
+              <img src="/img/blogroll_logo.png" alt="shuojen 的徽章" />
+            </Link>
             <div style={{ minWidth: 0 }}>
               <p>我的部落格徽章，歡迎自行取用或直連：</p>
               <pre className="blogroll-code-block">

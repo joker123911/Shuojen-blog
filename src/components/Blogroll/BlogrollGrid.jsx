@@ -357,7 +357,7 @@ export default function BlogrollGrid() {
 
       {filteredLinks.length === 0 && (
         <div style={{ textAlign: 'center', padding: '40px 0', color: 'var(--ifm-color-emphasis-600)' }}>
-          <p style={{ fontSize: '1.2rem', marginBottom: '8px' }}>😢 找不到符合條件的部落格</p>
+          <p style={{ fontSize: '1.2rem', marginBottom: '8px' }}>找不到符合條件的部落格</p>
           <p style={{ fontSize: '0.9rem' }}>嘗試清除搜尋關鍵字</p>
         </div>
       )}
